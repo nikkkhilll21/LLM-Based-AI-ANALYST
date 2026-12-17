@@ -147,8 +147,8 @@ After the full run, put the downloaded `runs_full.zip` contents into `runs/` (`r
 ```powershell
 .\.venv\Scripts\python.exe -m aianalyst.scoring.auto            # automatic scores -> results/auto_scores.csv
 .\.venv\Scripts\python.exe -m aianalyst.scoring.rubric make     # blinded sheets -> scoring/
-# fill scoring/rating_sheet.xlsx (and give scoring/second_rater.xlsx to a second rater)
-.\.venv\Scripts\python.exe scripts\align_second_rater.py          # second sheet came back shifted one column; writes second_rater_aligned.xlsx
+# fill scoring/rating_sheet.xlsx (and give scoring/second_rater.xlsx to a second rater phase)
+.\.venv\Scripts\python.exe scripts\align_second_rater.py          # second sheet came back shifted one column; 
 .\.venv\Scripts\python.exe -m aianalyst.scoring.rubric kappa    # inter-rater agreement
 .\.venv\Scripts\python.exe -m aianalyst.scoring.analyze         # results/summary.csv, hypotheses.csv, robustness.csv, report.md
 .\.venv\Scripts\python.exe scripts\threshold_sensitivity.py      # verifier labels at alpha 0.01 / n 50 (slow)
