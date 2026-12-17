@@ -1,0 +1,138 @@
+# Semantic layer: UCI Online Retail II.
+# Used by the pipeline (A1, P); the baselines see only `tables`, `business_rules`
+# and (B0) `export_sql`.
+dataset: retail
+database: data/online_retail/retail.duckdb
+currency: GBP
+description: >
+  Transactions of a UK-based online giftware retailer (many customers are wholesalers)
+  from 1 December 2009 to 9 December 2011.
+
+tables:
+  transactions: >
+    One row per invoice line. invoice is the invoice number; invoices starting with 'C'
+    are cancellations (negative quantity) and those starting with 'A' are bad-debt
+    adjustments. stock_code identifies the product; some codes are not products
+    (POST, DOT = postage, C2 = carriage, M/m = manual, D = discount, S = samples,
+    BANK CHARGES, AMAZONFEE, CRUK = commission, ADJUST, ADJUST2, B, TEST001, TEST002,
+    GIFT and gift_... vouchers). price is the unit price in GBP. customer_id may be NULL.
+    invoice_date is a timestamp. source_sheet is the Excel sheet the row came from.
+
+business_rules:
+  - "Net revenue = quantity x price over product lines, with cancellation invoices (starting 'C') included as negative amounts."
+  - "Exclude non-product stock codes (POST, DOT, C2, C3, M, m, D, S, BANK CHARGES, AMAZONFEE, CRUK, ADJUST, ADJUST2, B, TEST001, TEST002, GIFT, and codes starting 'gift_'), invoices starting 'A', and lines with price <= 0."
+  - "An order is a non-cancellation invoice with positive value; order value = sum of its product lines."
+  - "The data ends on 9 December 2011, so December 2011 is incomplete."
+
+export_sql: |
+  SELECT invoice, stock_code, description, quantity, invoice_date, price, customer_id, country
+  FROM transactions
+
+views:
+  sales_lines:
+    description: One row per product line (sales and cancellations) under the net-revenue rule.
+    time_column: day
+    unit_column: invoice
+    sql: |
+      SELECT invoice, stock_code, description AS product, quantity, price, invoice_date AS ts,
+             CAST(invoice_date AS DATE) AS day, customer_id, country,
+             quantity * price AS revenue, invoice LIKE 'C%' AS is_cancel
+      FROM transactions
+      WHERE invoice NOT LIKE 'A%'
+        AND price > 0
+        AND stock_code NOT IN ('POST', 'DOT', 'M', 'm', 'C2', 'C3', 'D', 'S', 'BANK CHARGES', 'ADJUST',
+                               'ADJUST2', 'AMAZONFEE', 'B', 'CRUK', 'TEST001', 'TEST002', 'GIFT')
+        AND NOT starts_with(stock_code, 'gift_')
+  sales_orders:
+    description: One row per order (non-cancellation invoice with positive value).
+    time_column: day
+    unit_column: invoice
+    sql: |
+      SELECT invoice, min(ts) AS ts, CAST(min(ts) AS DATE) AS day,
+             any_value(customer_id) AS customer_id, any_value(country) AS country,
+             sum(revenue) AS order_value, sum(quantity) AS units
+      FROM sales_lines
+      WHERE NOT is_cancel
+      GROUP BY invoice
+      HAVING sum(revenue) > 0
+  all_invoices:
+    description: One row per invoice, flagged if it is a cancellation (for cancellation rates).
+    time_column: day
+    unit_column: invoice
+    sql: |
+      SELECT invoice, CAST(min(ts) AS DATE) AS day, any_value(country) AS country,
+             bool_or(is_cancel)::INT AS is_cancelled
+      FROM sales_lines
+      GROUP BY invoice
+
+metrics:
+  revenue:
+    description: Net revenue - product sales minus cancellations (GBP).
+    view: sales_lines
+    sql: sum(revenue)
+    unit: gbp
+    kind: sum
+    value_column: revenue
+  gross_sales:
+    description: Product sales before cancellations (GBP).
+    view: sales_lines
+    sql: sum(revenue) FILTER (WHERE NOT is_cancel)
+    unit: gbp
+    kind: sum
+  cancelled_value:
+    description: Value of cancelled product lines (GBP, positive number).
+    view: sales_lines
+    sql: -sum(revenue) FILTER (WHERE is_cancel)
+    unit: gbp
+    kind: sum
+  order_count:
+    description: Number of orders.
+    view: sales_orders
+    sql: count(*)
+    unit: n
+    kind: count
+  average_order_value:
+    description: Average order value (GBP).
+    view: sales_orders
+    sql: avg(order_value)
+    unit: gbp
+    kind: mean
+    value_column: order_value
+  units:
+    description: Units sold, net of cancellations.
+    view: sales_lines
+    sql: sum(quantity)
+    unit: n
+    kind: sum
+    value_column: quantity
+  customers:
+    description: Number of distinct identified customers (customer_id not NULL).
+    view: sales_orders
+    sql: count(DISTINCT customer_id)
+    unit: n
+    kind: distinct
+  cancellation_rate:
+    description: Percentage of invoices that are cancellations.
+    view: all_invoices
+    sql: 100 * avg(is_cancelled)
+    unit: pct
+    kind: rate
+    value_column: is_cancelled
+
+dimensions:
+  country: {column: country, description: Customer country, views: [sales_lines, sales_orders, all_invoices]}
+  product: {column: product, description: Product description, views: [sales_lines]}
+  stock_code: {column: stock_code, description: Product stock code, views: [sales_lines]}
+
+confounders: [country]
+
+# Worked examples for the planner. Generic patterns, deliberately not benchmark questions.
+planner_examples:
+  - question: What was net revenue from Spain in 2011?
+    plan: {intent: fact, metric: revenue, breakdown: null, versus_rest: null, filters: [{dimension: country, values: [Spain]}], period: {start: "2011-01-01", end: "2011-12-31"}, compare_to: null, rank: null}
+  - question: How did the average order value in March 2011 compare with March 2010?
+    plan: {intent: fact, metric: average_order_value, breakdown: null, versus_rest: null, filters: [], period: {start: "2011-03-01", end: "2011-03-31"}, compare_to: {start: "2010-03-01", end: "2010-03-31"}, rank: null}
+  - question: Are orders from Germany bigger than orders from other countries?
+    plan: {intent: judgement, metric: average_order_value, breakdown: country, versus_rest: Germany, filters: [], period: {start: "2009-12-01", end: "2011-12-09"}, compare_to: null, rank: null}
+  - question: Which country placed the most orders in 2010?
+    plan: {intent: fact, metric: order_count, breakdown: country, versus_rest: null, filters: [], period: {start: "2010-01-01", end: "2010-12-31"}, compare_to: null, rank: top}

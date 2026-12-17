@@ -1,0 +1,9 @@
+[project]
+name = "aianalyst"
+version = "0.1.0"
+description = "A statistically-grounded LLM analyst for SME business intelligence (MSc thesis artefact)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

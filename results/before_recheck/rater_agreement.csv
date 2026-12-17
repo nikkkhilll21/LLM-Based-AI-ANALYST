@@ -1,0 +1,5 @@
+column,items,agreement,kappa,rate_rater1,rate_rater2
+conclusion_correct,94,0.787,0.541,0.426,0.255
+right_reason,63,0.889,0.703,0.286,0.206
+spurious_claim,55,0.727,0.463,0.527,0.364
+unneeded_caveat,39,0.769,0.354,0.308,0.128

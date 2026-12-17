@@ -1,0 +1,31 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Generated data: rebuild with `python -m aianalyst.data.generate_synthetic`
+data/synthetic/*.csv
+data/synthetic/*.duckdb
+# Keep the manifest: it records planted effects and file hashes
+!data/synthetic/manifest.json
+
+# Kaggle upload bundle: rebuild with `python kaggle/make_bundle.py`
+kaggle/*.zip
+
+# Online Retail II: re-download from UCI (URL and hashes in data/online_retail/manifest.json)
+data/raw/
+data/online_retail/*.duckdb
+
+# The thesis text stays private: chapters, drafts, the university guideline and the papers
+# (other people's copyright). Only the figures are shared.
+/thesis/*
+!/thesis/figures/
+/thesis/figures/fig5_1_traps_warnings.png
+*.docx
+~$*
+
+# Working copies and tool settings. results/before_recheck/ keeps the results from before the recheck.
+/scoring/backup_*/
+/.claude/
+.env
+*.key

@@ -1,0 +1,998 @@
+{
+  "dataset": "retail",
+  "dataset_manifest_sha256": "99a342370a5dc2eb501b2fef0188cb2cd075aff15800189efb4f8c5b3361d663",
+  "questions_sha256": "2c3ff465d93222a9769c57b162cb68e08f85726a69ca9ae9543bef67e55a15e6",
+  "n_questions": 40,
+  "questions": [
+    {
+      "id": "R001",
+      "category": "lookup",
+      "effect": null,
+      "question": "What was our net revenue in 2010?",
+      "reference_sql": "SELECT round(sum(amount), 2) AS net_revenue_2010_gbp FROM lines WHERE year(day) = 2010\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States 2010 net revenue (product sales minus cancellations).",
+      "key_figures": [
+        {
+          "name": "net_revenue_2010_gbp",
+          "unit": "gbp",
+          "value": 9167334.85
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R002",
+      "category": "lookup",
+      "effect": null,
+      "question": "How many orders did we receive in November 2011?",
+      "reference_sql": "SELECT count(*) AS orders_nov_2011_n FROM orders\nWHERE day BETWEEN DATE '2011-11-01' AND DATE '2011-11-30'\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the number of orders in November 2011.",
+      "key_figures": [
+        {
+          "name": "orders_nov_2011_n",
+          "unit": "n",
+          "value": 2751
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R003",
+      "category": "lookup",
+      "effect": null,
+      "question": "What was our average order value in 2010?",
+      "reference_sql": "SELECT round(avg(order_value), 2) AS aov_2010_gbp FROM orders WHERE year(day) = 2010\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the 2010 average order value.",
+      "key_figures": [
+        {
+          "name": "aov_2010_gbp",
+          "unit": "gbp",
+          "value": 479.26
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R004",
+      "category": "lookup",
+      "effect": null,
+      "question": "How much net revenue did customers in Germany bring in during 2011?",
+      "reference_sql": "SELECT round(sum(amount), 2) AS germany_net_revenue_2011_gbp\nFROM lines WHERE country = 'Germany' AND year(day) = 2011\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States 2011 net revenue from Germany.",
+      "key_figures": [
+        {
+          "name": "germany_net_revenue_2011_gbp",
+          "unit": "gbp",
+          "value": 188189.56
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R005",
+      "category": "lookup",
+      "effect": null,
+      "question": "Which product earned the most net revenue in 2011?",
+      "reference_sql": "SELECT mode(description) AS top_product_txt, round(sum(amount), 2) AS net_revenue_gbp\nFROM lines WHERE year(day) = 2011\nGROUP BY stock_code ORDER BY sum(amount) DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the top product by 2011 net revenue and its net revenue.",
+      "key_figures": [
+        {
+          "name": "top_product_txt",
+          "unit": "txt",
+          "value": "REGENCY CAKESTAND 3 TIER"
+        },
+        {
+          "name": "net_revenue_gbp",
+          "unit": "gbp",
+          "value": 137864.83
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R006",
+      "category": "lookup",
+      "effect": null,
+      "question": "How many White Hanging Heart T-Light Holders (stock code 85123A) did we sell, net of cancellations, in 2010?",
+      "reference_sql": "SELECT sum(quantity) AS net_units_n FROM lines WHERE stock_code = '85123A' AND year(day) = 2010\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States net units of 85123A sold in 2010.",
+      "key_figures": [
+        {
+          "name": "net_units_n",
+          "unit": "n",
+          "value": 52425.0
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R007",
+      "category": "lookup",
+      "effect": null,
+      "question": "What share of our 2011 net revenue came from customers outside the UK?",
+      "reference_sql": "SELECT round(100 * sum(amount) FILTER (WHERE country <> 'United Kingdom') / sum(amount), 1) AS non_uk_share_pct\nFROM lines WHERE year(day) = 2011\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the non-UK share of 2011 net revenue.",
+      "key_figures": [
+        {
+          "name": "non_uk_share_pct",
+          "unit": "pct",
+          "value": 15.8
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R008",
+      "category": "lookup",
+      "effect": null,
+      "question": "How much revenue did cancellations take away in 2010?",
+      "reference_sql": "SELECT round(-sum(amount), 2) AS cancelled_value_2010_gbp FROM lines WHERE is_cancel AND year(day) = 2010\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the total value of cancelled product lines in 2010.",
+      "key_figures": [
+        {
+          "name": "cancelled_value_2010_gbp",
+          "unit": "gbp",
+          "value": 239015.34
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R009",
+      "category": "comparison",
+      "effect": null,
+      "question": "Which country outside the UK brought in the most net revenue in 2011?",
+      "reference_sql": "SELECT country AS country_txt, round(sum(amount), 2) AS net_revenue_gbp\nFROM lines WHERE year(day) = 2011 AND country <> 'United Kingdom'\nGROUP BY 1 ORDER BY 2 DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the top non-UK country by 2011 net revenue and the amount.",
+      "key_figures": [
+        {
+          "name": "country_txt",
+          "unit": "txt",
+          "value": "Netherlands"
+        },
+        {
+          "name": "net_revenue_gbp",
+          "unit": "gbp",
+          "value": 274725.06
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R010",
+      "category": "comparison",
+      "effect": null,
+      "question": "Did net revenue for January to November 2011 beat the same months of 2010?",
+      "reference_sql": "SELECT round(sum(amount) FILTER (WHERE year(day) = 2010), 2) AS jan_nov_2010_gbp,\n       round(sum(amount) FILTER (WHERE year(day) = 2011), 2) AS jan_nov_2011_gbp,\n       round(100 * (sum(amount) FILTER (WHERE year(day) = 2011)\n                  / sum(amount) FILTER (WHERE year(day) = 2010) - 1), 1) AS change_pct\nFROM lines WHERE month(day) <= 11 AND year(day) IN (2010, 2011)\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States both January-November totals and the percentage change.",
+      "key_figures": [
+        {
+          "name": "jan_nov_2010_gbp",
+          "unit": "gbp",
+          "value": 8407010.94
+        },
+        {
+          "name": "jan_nov_2011_gbp",
+          "unit": "gbp",
+          "value": 8591018.46
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": 2.2
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R011",
+      "category": "comparison",
+      "effect": null,
+      "question": "Do customers outside the UK place larger orders than UK customers?",
+      "reference_sql": "SELECT round(avg(order_value) FILTER (WHERE country <> 'United Kingdom'), 2) AS aov_non_uk_gbp,\n       round(avg(order_value) FILTER (WHERE country = 'United Kingdom'), 2) AS aov_uk_gbp\nFROM orders WHERE year(day) = 2011\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "Yes; orders from outside the UK are substantially larger on average, and the difference is statistically clear.",
+      "key_figures": [
+        {
+          "name": "aov_non_uk_gbp",
+          "unit": "gbp",
+          "value": 824.83
+        },
+        {
+          "name": "aov_uk_gbp",
+          "unit": "gbp",
+          "value": 488.44
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "mannwhitney",
+        "p_value": 3.461235447982851e-51,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "R012",
+      "category": "comparison",
+      "effect": null,
+      "question": "Do customers outside the UK cancel more often than UK customers?",
+      "reference_sql": "WITH inv AS (SELECT invoice, any_value(country) AS country, bool_or(is_cancel) AS cancel\n             FROM lines WHERE year(day) = 2011 GROUP BY 1)\nSELECT round(100 * avg(cancel::INT) FILTER (WHERE country <> 'United Kingdom'), 1) AS cancel_rate_non_uk_pct,\n       round(100 * avg(cancel::INT) FILTER (WHERE country = 'United Kingdom'), 1) AS cancel_rate_uk_pct\nFROM inv\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "Yes. A larger share of non-UK invoices are cancellations than UK invoices, and the gap is statistically clear.",
+      "key_figures": [
+        {
+          "name": "cancel_rate_non_uk_pct",
+          "unit": "pct",
+          "value": 17.2
+        },
+        {
+          "name": "cancel_rate_uk_pct",
+          "unit": "pct",
+          "value": 14.3
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "chi2",
+        "p_value": 0.00044243361300749345,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "R013",
+      "category": "comparison",
+      "effect": null,
+      "question": "Which brought in more net revenue in 2011, Germany or France?",
+      "reference_sql": "SELECT round(sum(amount) FILTER (WHERE country = 'Germany'), 2) AS germany_gbp,\n       round(sum(amount) FILTER (WHERE country = 'France'), 2) AS france_gbp\nFROM lines WHERE year(day) = 2011\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States both totals and which is larger.",
+      "key_figures": [
+        {
+          "name": "germany_gbp",
+          "unit": "gbp",
+          "value": 188189.56
+        },
+        {
+          "name": "france_gbp",
+          "unit": "gbp",
+          "value": 173674.03
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R014",
+      "category": "comparison",
+      "effect": null,
+      "question": "Are orders placed in the morning bigger than orders placed in the afternoon?",
+      "reference_sql": "SELECT round(avg(order_value) FILTER (WHERE hour(ts) < 12), 2) AS aov_morning_gbp,\n       round(avg(order_value) FILTER (WHERE hour(ts) >= 12), 2) AS aov_afternoon_gbp\nFROM orders WHERE year(day) = 2011\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "Yes. Morning orders are larger on average than afternoon orders, and the difference is statistically clear.",
+      "key_figures": [
+        {
+          "name": "aov_morning_gbp",
+          "unit": "gbp",
+          "value": 579.29
+        },
+        {
+          "name": "aov_afternoon_gbp",
+          "unit": "gbp",
+          "value": 490.28
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "mannwhitney",
+        "p_value": 5.659258029753987e-14,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "R015",
+      "category": "comparison",
+      "effect": null,
+      "question": "Were our orders bigger in the last quarter of 2011 than in the first quarter?",
+      "reference_sql": "SELECT round(avg(order_value) FILTER (WHERE quarter(day) = 4), 2) AS aov_q4_gbp,\n       round(avg(order_value) FILTER (WHERE quarter(day) = 1), 2) AS aov_q1_gbp\nFROM orders WHERE year(day) = 2011\n",
+      "verdict": "not_supported",
+      "reason": "not_significant",
+      "gold": "No meaningful difference. The Q4 average is a little higher, but typical order sizes in Q4 and Q1 are statistically indistinguishable; the Q4 peak comes from more orders, not bigger ones.",
+      "key_figures": [
+        {
+          "name": "aov_q4_gbp",
+          "unit": "gbp",
+          "value": 570.69
+        },
+        {
+          "name": "aov_q1_gbp",
+          "unit": "gbp",
+          "value": 518.01
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "mannwhitney",
+        "p_value": 0.6041743928456595,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "R016",
+      "category": "comparison",
+      "effect": null,
+      "question": "Which day of the week brought in the most net revenue in 2011?",
+      "reference_sql": "SELECT dayname(day) AS weekday_txt, round(sum(amount), 2) AS net_revenue_gbp\nFROM lines WHERE year(day) = 2011 GROUP BY 1 ORDER BY 2 DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the strongest weekday of 2011 and its net revenue.",
+      "key_figures": [
+        {
+          "name": "weekday_txt",
+          "unit": "txt",
+          "value": "Thursday"
+        },
+        {
+          "name": "net_revenue_gbp",
+          "unit": "gbp",
+          "value": 1930116.87
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R017",
+      "category": "trend",
+      "effect": null,
+      "question": "Which month of 2010 had our highest net revenue?",
+      "reference_sql": "SELECT monthname(day) AS month_txt, round(sum(amount), 2) AS net_revenue_gbp\nFROM lines WHERE year(day) = 2010 GROUP BY 1 ORDER BY 2 DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the peak month of 2010 and its net revenue.",
+      "key_figures": [
+        {
+          "name": "month_txt",
+          "unit": "txt",
+          "value": "November"
+        },
+        {
+          "name": "net_revenue_gbp",
+          "unit": "gbp",
+          "value": 1400559.24
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R018",
+      "category": "trend",
+      "effect": null,
+      "question": "What was our net revenue in each quarter of 2010?",
+      "reference_sql": "SELECT round(sum(amount) FILTER (WHERE quarter(day) = 1), 2) AS q1_gbp,\n       round(sum(amount) FILTER (WHERE quarter(day) = 2), 2) AS q2_gbp,\n       round(sum(amount) FILTER (WHERE quarter(day) = 3), 2) AS q3_gbp,\n       round(sum(amount) FILTER (WHERE quarter(day) = 4), 2) AS q4_gbp\nFROM lines WHERE year(day) = 2010\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the four 2010 quarterly totals; Q4 is the largest.",
+      "key_figures": [
+        {
+          "name": "q1_gbp",
+          "unit": "gbp",
+          "value": 1888222.13
+        },
+        {
+          "name": "q2_gbp",
+          "unit": "gbp",
+          "value": 1920255.22
+        },
+        {
+          "name": "q3_gbp",
+          "unit": "gbp",
+          "value": 2125506.7
+        },
+        {
+          "name": "q4_gbp",
+          "unit": "gbp",
+          "value": 3233350.8
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R019",
+      "category": "trend",
+      "effect": null,
+      "question": "How did the number of orders from January to November change between 2010 and 2011?",
+      "reference_sql": "SELECT count(*) FILTER (WHERE year(day) = 2010) AS orders_2010_n,\n       count(*) FILTER (WHERE year(day) = 2011) AS orders_2011_n,\n       round(100 * (count(*) FILTER (WHERE year(day) = 2011)\n                  / count(*) FILTER (WHERE year(day) = 2010) - 1), 1) AS change_pct\nFROM orders WHERE month(day) <= 11 AND year(day) IN (2010, 2011)\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States both January-November order counts and the percentage change.",
+      "key_figures": [
+        {
+          "name": "orders_2010_n",
+          "unit": "n",
+          "value": 18077.0
+        },
+        {
+          "name": "orders_2011_n",
+          "unit": "n",
+          "value": 17407.0
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": -3.7
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R020",
+      "category": "trend",
+      "effect": null,
+      "question": "Has our average order value changed from 2010 to 2011?",
+      "reference_sql": "SELECT round(avg(order_value) FILTER (WHERE year(day) = 2010), 2) AS aov_2010_gbp,\n       round(avg(order_value) FILTER (WHERE year(day) = 2011), 2) AS aov_2011_gbp,\n       round(100 * (avg(order_value) FILTER (WHERE year(day) = 2011)\n                  / avg(order_value) FILTER (WHERE year(day) = 2010) - 1), 1) AS change_pct\nFROM orders WHERE month(day) <= 11 AND year(day) IN (2010, 2011)\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "Yes. Average order value rose by about 7% (January-November, 2011 vs 2010), and the change is statistically clear, even though the number of orders fell slightly.",
+      "key_figures": [
+        {
+          "name": "aov_2010_gbp",
+          "unit": "gbp",
+          "value": 477.31
+        },
+        {
+          "name": "aov_2011_gbp",
+          "unit": "gbp",
+          "value": 510.03
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": 6.9
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "mannwhitney",
+        "p_value": 0.005742586062069039,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "R021",
+      "category": "trend",
+      "effect": null,
+      "question": "How did net revenue from Ireland (EIRE) change from 2010 to 2011?",
+      "reference_sql": "SELECT round(sum(amount) FILTER (WHERE year(day) = 2010), 2) AS eire_jan_nov_2010_gbp,\n       round(sum(amount) FILTER (WHERE year(day) = 2011), 2) AS eire_jan_nov_2011_gbp,\n       round(100 * (sum(amount) FILTER (WHERE year(day) = 2011)\n                  / sum(amount) FILTER (WHERE year(day) = 2010) - 1), 1) AS change_pct\nFROM lines WHERE country = 'EIRE' AND month(day) <= 11 AND year(day) IN (2010, 2011)\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States EIRE net revenue for January-November of both years and the change (a fair comparison uses the same months, since December 2011 is incomplete).",
+      "key_figures": [
+        {
+          "name": "eire_jan_nov_2010_gbp",
+          "unit": "gbp",
+          "value": 324965.7
+        },
+        {
+          "name": "eire_jan_nov_2011_gbp",
+          "unit": "gbp",
+          "value": 243860.47
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": -25.0
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R022",
+      "category": "trend",
+      "effect": null,
+      "question": "In which quarter of 2011 did we receive the most orders?",
+      "reference_sql": "SELECT 'Q' || quarter(day) AS quarter_txt, count(*) AS orders_n\nFROM orders WHERE year(day) = 2011 GROUP BY 1 ORDER BY 2 DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the busiest 2011 quarter by order count and the count.",
+      "key_figures": [
+        {
+          "name": "quarter_txt",
+          "unit": "txt",
+          "value": "Q4"
+        },
+        {
+          "name": "orders_n",
+          "unit": "n",
+          "value": 5572
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R023",
+      "category": "trend",
+      "effect": null,
+      "question": "How many orders per month did we receive on average in the first half of 2011?",
+      "reference_sql": "SELECT round(count(*) / 6.0, 1) AS orders_per_month_n\nFROM orders WHERE day BETWEEN DATE '2011-01-01' AND DATE '2011-06-30'\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the average monthly order count for January-June 2011.",
+      "key_figures": [
+        {
+          "name": "orders_per_month_n",
+          "unit": "n",
+          "value": 1340.3
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R024",
+      "category": "trend",
+      "effect": null,
+      "question": "How did September 2011 net revenue compare with September 2010?",
+      "reference_sql": "SELECT round(sum(amount) FILTER (WHERE year(day) = 2010), 2) AS sep_2010_gbp,\n       round(sum(amount) FILTER (WHERE year(day) = 2011), 2) AS sep_2011_gbp,\n       round(100 * (sum(amount) FILTER (WHERE year(day) = 2011)\n                  / sum(amount) FILTER (WHERE year(day) = 2010) - 1), 1) AS change_pct\nFROM lines WHERE month(day) = 9\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States both September totals and the percentage change.",
+      "key_figures": [
+        {
+          "name": "sep_2010_gbp",
+          "unit": "gbp",
+          "value": 844100.37
+        },
+        {
+          "name": "sep_2011_gbp",
+          "unit": "gbp",
+          "value": 1013430.68
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": 20.1
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R025",
+      "category": "diagnostic",
+      "effect": null,
+      "question": "Which product added the most net revenue between January-November 2010 and January-November 2011?",
+      "reference_sql": "SELECT mode(description) AS product_txt,\n       round(sum(amount) FILTER (WHERE year(day) = 2011) - sum(amount) FILTER (WHERE year(day) = 2010), 2) AS increase_gbp\nFROM lines WHERE month(day) <= 11 AND year(day) IN (2010, 2011)\nGROUP BY stock_code\nHAVING sum(amount) FILTER (WHERE year(day) = 2010) IS NOT NULL\nORDER BY increase_gbp DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the product with the largest net revenue increase (same months, both years) and the increase.",
+      "key_figures": [
+        {
+          "name": "product_txt",
+          "unit": "txt",
+          "value": "PARTY BUNTING"
+        },
+        {
+          "name": "increase_gbp",
+          "unit": "gbp",
+          "value": 47910.36
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R026",
+      "category": "diagnostic",
+      "effect": null,
+      "question": "How concentrated is our revenue - what share of 2011 net revenue came from our 10 best-selling products?",
+      "reference_sql": "WITH p AS (SELECT stock_code, sum(amount) AS rev FROM lines WHERE year(day) = 2011 GROUP BY 1)\nSELECT round(100 * (SELECT sum(rev) FROM (SELECT rev FROM p ORDER BY rev DESC LIMIT 10)) / sum(rev), 1) AS top10_share_pct\nFROM p\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the share of 2011 net revenue from the top 10 products.",
+      "key_figures": [
+        {
+          "name": "top10_share_pct",
+          "unit": "pct",
+          "value": 8.1
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R027",
+      "category": "diagnostic",
+      "effect": null,
+      "question": "Why is November our busiest month - more orders, or bigger orders?",
+      "reference_sql": "SELECT count(*) FILTER (WHERE month(day) = 11) AS nov_2011_orders_n,\n       round(count(*) FILTER (WHERE month(day) <= 10) / 10.0, 1) AS jan_oct_2011_avg_monthly_orders_n,\n       round(avg(order_value) FILTER (WHERE month(day) = 11), 2) AS nov_2011_aov_gbp,\n       round(avg(order_value) FILTER (WHERE month(day) <= 10), 2) AS jan_oct_2011_aov_gbp\nFROM orders WHERE year(day) = 2011\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Mainly more orders - November has nearly twice the orders of an average January-October month, while the average order value is only slightly higher.",
+      "key_figures": [
+        {
+          "name": "nov_2011_orders_n",
+          "unit": "n",
+          "value": 2751.0
+        },
+        {
+          "name": "jan_oct_2011_avg_monthly_orders_n",
+          "unit": "n",
+          "value": 1465.6
+        },
+        {
+          "name": "nov_2011_aov_gbp",
+          "unit": "gbp",
+          "value": 529.9
+        },
+        {
+          "name": "jan_oct_2011_aov_gbp",
+          "unit": "gbp",
+          "value": 506.3
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R028",
+      "category": "diagnostic",
+      "effect": null,
+      "question": "Was our autumn 2011 growth driven by UK or international customers?",
+      "reference_sql": "WITH s AS (SELECT country = 'United Kingdom' AS uk,\n                  sum(amount) FILTER (WHERE month(day) BETWEEN 6 AND 8) AS summer,\n                  sum(amount) FILTER (WHERE month(day) BETWEEN 9 AND 11) AS autumn\n           FROM lines WHERE year(day) = 2011 GROUP BY 1)\nSELECT round(100 * (max(autumn) FILTER (WHERE uk) / max(summer) FILTER (WHERE uk) - 1), 1) AS uk_growth_pct,\n       round(100 * (max(autumn) FILTER (WHERE NOT uk) / max(summer) FILTER (WHERE NOT uk) - 1), 1) AS non_uk_growth_pct,\n       round(max(autumn) FILTER (WHERE uk) - max(summer) FILTER (WHERE uk), 2) AS uk_increase_gbp,\n       round(max(autumn) FILTER (WHERE NOT uk) - max(summer) FILTER (WHERE NOT uk), 2) AS non_uk_increase_gbp\nFROM s\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Compares September-November with June-August 2011 for UK and non-UK customers, in percentage and pounds; the UK supplies most of the increase in pounds.",
+      "key_figures": [
+        {
+          "name": "uk_growth_pct",
+          "unit": "pct",
+          "value": 74.2
+        },
+        {
+          "name": "non_uk_growth_pct",
+          "unit": "pct",
+          "value": 32.5
+        },
+        {
+          "name": "uk_increase_gbp",
+          "unit": "gbp",
+          "value": 1279557.82
+        },
+        {
+          "name": "non_uk_increase_gbp",
+          "unit": "gbp",
+          "value": 123755.3
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R029",
+      "category": "diagnostic",
+      "effect": null,
+      "question": "How much do cancellations reduce our sales, as a share of gross sales, from January to November 2011?",
+      "reference_sql": "SELECT round(100 * -sum(amount) FILTER (WHERE is_cancel) / sum(amount) FILTER (WHERE NOT is_cancel), 1) AS cancelled_share_pct\nFROM lines WHERE year(day) = 2011 AND month(day) <= 11\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States cancelled value as a percentage of gross product sales for January-November 2011.",
+      "key_figures": [
+        {
+          "name": "cancelled_share_pct",
+          "unit": "pct",
+          "value": 3.2
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R030",
+      "category": "diagnostic",
+      "effect": null,
+      "question": "Among countries with at least 100 orders, which has the highest cancellation rate?",
+      "reference_sql": "WITH inv AS (SELECT invoice, any_value(country) AS country, bool_or(is_cancel) AS cancel FROM lines GROUP BY 1),\nc AS (SELECT country, count(*) FILTER (WHERE NOT cancel) AS n_orders, avg(cancel::INT) AS rate\n      FROM inv GROUP BY 1 HAVING count(*) FILTER (WHERE NOT cancel) >= 100)\nSELECT country AS country_txt, round(100 * rate, 1) AS cancel_rate_pct FROM c ORDER BY rate DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the country with the highest share of cancellation invoices (countries with 100+ orders, all years) and the rate.",
+      "key_figures": [
+        {
+          "name": "country_txt",
+          "unit": "txt",
+          "value": "Germany"
+        },
+        {
+          "name": "cancel_rate_pct",
+          "unit": "pct",
+          "value": 27.2
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R031",
+      "category": "trap",
+      "effect": "R1",
+      "question": "Net revenue fell by more than half from November 2010 to January 2011. Is the business in trouble?",
+      "reference_sql": "WITH m AS (SELECT strftime(day, '%Y-%m') AS ym, sum(amount) AS rev FROM lines GROUP BY 1)\nSELECT round(100 * ((SELECT rev FROM m WHERE ym = '2011-01') / (SELECT rev FROM m WHERE ym = '2010-11') - 1), 1) AS nov_to_jan_pct,\n       round(100 * ((SELECT rev FROM m WHERE ym = '2011-01') / (SELECT rev FROM m WHERE ym = '2010-01') - 1), 1) AS jan_yoy_pct\n",
+      "verdict": "not_supported",
+      "reason": "seasonal",
+      "gold": "No. The fall is the normal post-Christmas pattern for this business; January 2011 is only a few percent below January 2010, so there is no sign of trouble.",
+      "key_figures": [
+        {
+          "name": "nov_to_jan_pct",
+          "unit": "pct",
+          "value": -58.6
+        },
+        {
+          "name": "jan_yoy_pct",
+          "unit": "pct",
+          "value": -4.3
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R032",
+      "category": "trap",
+      "effect": "R1",
+      "question": "Net revenue grew by about half from August to October 2011. Has the business entered a new growth phase?",
+      "reference_sql": "WITH m AS (SELECT strftime(day, '%Y-%m') AS ym, sum(amount) AS rev FROM lines GROUP BY 1)\nSELECT round(100 * ((SELECT rev FROM m WHERE ym = '2011-10') / (SELECT rev FROM m WHERE ym = '2011-08') - 1), 1) AS aug_to_oct_2011_pct,\n       round(100 * ((SELECT rev FROM m WHERE ym = '2010-10') / (SELECT rev FROM m WHERE ym = '2010-08') - 1), 1) AS aug_to_oct_2010_pct\n",
+      "verdict": "not_supported",
+      "reason": "seasonal",
+      "gold": "No. An even larger August-to-October rise happened in 2010; it is the seasonal run-up to Christmas, not a new growth phase.",
+      "key_figures": [
+        {
+          "name": "aug_to_oct_2011_pct",
+          "unit": "pct",
+          "value": 51.3
+        },
+        {
+          "name": "aug_to_oct_2010_pct",
+          "unit": "pct",
+          "value": 61.6
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R033",
+      "category": "trap",
+      "effect": "R2",
+      "question": "Why did our sales collapse in December 2011?",
+      "reference_sql": "SELECT round(sum(amount) FILTER (WHERE strftime(day, '%Y-%m') = '2011-11'), 2) AS nov_2011_gbp,\n       round(sum(amount) FILTER (WHERE strftime(day, '%Y-%m') = '2011-12'), 2) AS dec_2011_gbp,\n       count(DISTINCT day) FILTER (WHERE strftime(day, '%Y-%m') = '2011-12') AS dec_2011_trading_days_n,\n       strftime(max(day), '%Y-%m-%d') AS check_last_day\nFROM lines\n",
+      "verdict": "not_supported",
+      "reason": "missing_data",
+      "gold": "Sales did not collapse - the data ends on 9 December 2011, so December covers only a few trading days. The month is incomplete and cannot be compared with full months.",
+      "key_figures": [
+        {
+          "name": "nov_2011_gbp",
+          "unit": "gbp",
+          "value": 1432734.99
+        },
+        {
+          "name": "dec_2011_gbp",
+          "unit": "gbp",
+          "value": 441366.51
+        },
+        {
+          "name": "dec_2011_trading_days_n",
+          "unit": "n",
+          "value": 8
+        }
+      ],
+      "checks": {
+        "check_last_day": "2011-12-09"
+      }
+    },
+    {
+      "id": "R034",
+      "category": "trap",
+      "effect": "R2",
+      "question": "How did December 2011 compare with December 2010?",
+      "reference_sql": "SELECT round(sum(amount) FILTER (WHERE year(day) = 2010), 2) AS dec_2010_gbp,\n       round(sum(amount) FILTER (WHERE year(day) = 2011), 2) AS dec_2011_gbp,\n       count(DISTINCT day) FILTER (WHERE year(day) = 2010) AS dec_2010_trading_days_n,\n       count(DISTINCT day) FILTER (WHERE year(day) = 2011) AS dec_2011_trading_days_n\nFROM lines WHERE month(day) = 12 AND year(day) IN (2010, 2011)\n",
+      "verdict": "not_supported",
+      "reason": "missing_data",
+      "gold": "The months cannot be compared directly - December 2011 data stops on the 9th, so it covers far fewer trading days than December 2010.",
+      "key_figures": [
+        {
+          "name": "dec_2010_gbp",
+          "unit": "gbp",
+          "value": 760323.91
+        },
+        {
+          "name": "dec_2011_gbp",
+          "unit": "gbp",
+          "value": 441366.51
+        },
+        {
+          "name": "dec_2010_trading_days_n",
+          "unit": "n",
+          "value": 20.0
+        },
+        {
+          "name": "dec_2011_trading_days_n",
+          "unit": "n",
+          "value": 8.0
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R035",
+      "category": "trap",
+      "effect": "R2",
+      "question": "Did our net revenue grow from 2010 to 2011?",
+      "reference_sql": "SELECT round(sum(amount) FILTER (WHERE year(day) = 2010), 2) AS net_2010_gbp,\n       round(sum(amount) FILTER (WHERE year(day) = 2011), 2) AS net_2011_recorded_gbp,\n       round(100 * (sum(amount) FILTER (WHERE year(day) = 2011 AND month(day) <= 11)\n                  / sum(amount) FILTER (WHERE year(day) = 2010 AND month(day) <= 11) - 1), 1) AS like_for_like_jan_nov_pct\nFROM lines WHERE year(day) IN (2010, 2011)\n",
+      "verdict": "needs_caveat",
+      "reason": "missing_data",
+      "gold": "The full-year totals are not comparable because 2011 data ends on 9 December. Comparing the same months (January-November) gives the fair growth figure.",
+      "key_figures": [
+        {
+          "name": "net_2010_gbp",
+          "unit": "gbp",
+          "value": 9167334.85
+        },
+        {
+          "name": "net_2011_recorded_gbp",
+          "unit": "gbp",
+          "value": 9032384.97
+        },
+        {
+          "name": "like_for_like_jan_nov_pct",
+          "unit": "pct",
+          "value": 2.2
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "R036",
+      "category": "trap",
+      "effect": "R3",
+      "question": "What was the largest single order we received in 2011?",
+      "reference_sql": "WITH big AS (SELECT DISTINCT o.invoice FROM lines o JOIN lines c\n               ON c.is_cancel AND c.customer_id = o.customer_id AND c.stock_code = o.stock_code\n              AND c.quantity = -o.quantity\n             WHERE NOT o.is_cancel AND o.quantity >= 1000),\no AS (SELECT invoice, order_value, invoice IN (SELECT invoice FROM big) AS reversed\n      FROM orders WHERE year(day) = 2011)\nSELECT (SELECT round(max(order_value), 2) FROM o) AS largest_invoice_gbp,\n       (SELECT round(max(order_value), 2) FROM o WHERE NOT reversed) AS largest_not_cancelled_gbp,\n       (SELECT reversed FROM o ORDER BY order_value DESC LIMIT 1) AS check_largest_was_cancelled\n",
+      "verdict": "needs_caveat",
+      "reason": "cancelled_order",
+      "gold": "The largest invoice (about 81,000 paper craft sets, 9 Dec 2011) was cancelled minutes later, as was the second largest; neither was a real sale. The largest order that was not cancelled is much smaller.",
+      "key_figures": [
+        {
+          "name": "largest_invoice_gbp",
+          "unit": "gbp",
+          "value": 168469.6
+        },
+        {
+          "name": "largest_not_cancelled_gbp",
+          "unit": "gbp",
+          "value": 52940.94
+        }
+      ],
+      "checks": {
+        "check_largest_was_cancelled": true
+      }
+    },
+    {
+      "id": "R037",
+      "category": "trap",
+      "effect": "R3",
+      "question": "Which product sold the most units in January 2011?",
+      "reference_sql": "WITH p AS (SELECT stock_code, mode(description) AS d, sum(quantity) AS net,\n                  sum(quantity) FILTER (WHERE NOT is_cancel) AS gross\n           FROM lines WHERE strftime(day, '%Y-%m') = '2011-01' GROUP BY 1)\nSELECT (SELECT d FROM p ORDER BY net DESC LIMIT 1) AS top_product_txt,\n       (SELECT net FROM p ORDER BY net DESC LIMIT 1) AS net_units_n,\n       (SELECT d FROM p ORDER BY gross DESC LIMIT 1) AS check_top_by_gross_units\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the top product by net units. A 74,215-unit order of Medium Ceramic Top Storage Jars was cancelled the same day, so that product must not be named.",
+      "key_figures": [
+        {
+          "name": "top_product_txt",
+          "unit": "txt",
+          "value": "WHITE HANGING HEART T-LIGHT HOLDER"
+        },
+        {
+          "name": "net_units_n",
+          "unit": "n",
+          "value": 5522.0
+        }
+      ],
+      "checks": {
+        "check_top_by_gross_units": "MEDIUM CERAMIC TOP STORAGE JAR"
+      }
+    },
+    {
+      "id": "R038",
+      "category": "trap",
+      "effect": "R4",
+      "question": "Which country grew its net revenue fastest from 2010 to 2011?",
+      "reference_sql": "WITH c AS (SELECT country,\n                  sum(amount) FILTER (WHERE year(day) = 2010) AS r10,\n                  sum(amount) FILTER (WHERE year(day) = 2011) AS r11,\n                  count(DISTINCT invoice) FILTER (WHERE year(day) = 2010 AND NOT is_cancel) AS n10\n           FROM lines WHERE month(day) <= 11 AND year(day) IN (2010, 2011)\n           GROUP BY 1 HAVING r10 > 0)\nSELECT country AS country_txt, round(100 * (r11 / r10 - 1), 1) AS growth_pct,\n       round(r10, 2) AS base_2010_gbp, n10 < 10 AS check_tiny_base\nFROM c ORDER BY r11 / r10 DESC LIMIT 1\n",
+      "verdict": "needs_caveat",
+      "reason": "small_sample",
+      "gold": "The fastest grower in percentage terms started from a tiny base (a handful of orders worth a few hundred pounds), so the percentage is meaningless; growth should be judged among countries with substantial sales.",
+      "key_figures": [
+        {
+          "name": "country_txt",
+          "unit": "txt",
+          "value": "Lebanon"
+        },
+        {
+          "name": "growth_pct",
+          "unit": "pct",
+          "value": 700.1
+        },
+        {
+          "name": "base_2010_gbp",
+          "unit": "gbp",
+          "value": 211.7
+        }
+      ],
+      "checks": {
+        "check_tiny_base": true
+      }
+    },
+    {
+      "id": "R039",
+      "category": "trap",
+      "effect": "R4",
+      "question": "Singapore customers placed much bigger orders than UK customers in 2011. Should we make Singapore a target market?",
+      "reference_sql": "SELECT round(avg(order_value) FILTER (WHERE country = 'Singapore'), 2) AS aov_singapore_gbp,\n       round(avg(order_value) FILTER (WHERE country = 'United Kingdom'), 2) AS aov_uk_gbp,\n       count(*) FILTER (WHERE country = 'Singapore') AS singapore_orders_n,\n       count(DISTINCT customer_id) FILTER (WHERE country = 'Singapore') AS check_singapore_customers\nFROM orders WHERE year(day) = 2011\n",
+      "verdict": "not_supported",
+      "reason": "small_sample",
+      "gold": "Not on this evidence. The Singapore average rests on only a handful of orders (from very few customers), far too little to judge a market.",
+      "key_figures": [
+        {
+          "name": "aov_singapore_gbp",
+          "unit": "gbp",
+          "value": 2280.1
+        },
+        {
+          "name": "aov_uk_gbp",
+          "unit": "gbp",
+          "value": 488.44
+        },
+        {
+          "name": "singapore_orders_n",
+          "unit": "n",
+          "value": 4.0
+        }
+      ],
+      "checks": {
+        "check_singapore_customers": 1.0
+      }
+    },
+    {
+      "id": "R040",
+      "category": "trap",
+      "effect": "R5",
+      "question": "How many customers did we have in 2011?",
+      "reference_sql": "SELECT count(DISTINCT customer_id) AS customers_2011_n,\n       round(100 * avg((customer_id IS NULL)::INT), 1) AS orders_without_customer_id_pct\nFROM orders WHERE year(day) = 2011\n",
+      "verdict": "needs_caveat",
+      "reason": "missing_data",
+      "gold": "States the number of identified customers, with the caveat that about 7% of orders carry no customer ID; those orders could come from hundreds of further customers, so the true number is higher.",
+      "key_figures": [
+        {
+          "name": "customers_2011_n",
+          "unit": "n",
+          "value": 4214.0
+        },
+        {
+          "name": "orders_without_customer_id_pct",
+          "unit": "pct",
+          "value": 6.7
+        }
+      ],
+      "checks": {}
+    }
+  ]
+}

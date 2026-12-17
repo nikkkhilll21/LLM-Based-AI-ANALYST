@@ -1,0 +1,471 @@
+dataset,question_id,system,model,ungrounded_numbers,answer
+synthetic,S040,A1,qwen3:4b-instruct,"£2,936,925.50; 2,936,925.50; 28.38%","The Velvet armchair brings in the most revenue at £832,811.30. Total Furniture revenue is £2,936,925.50. Its share is 832,811.30 / 2,936,925.50 = 28.38%."
+synthetic,S047,A1,qwen3:4b-instruct,"32,450","No, our online shop is not worse. The average order value is £132.78, which is higher than the stores' average order value of £128.50. Even though the stores have more orders (32,450), the online shop generates more value per order. Therefore, online performance is better in terms of order value."
+synthetic,S017,A2,qwen3:4b-instruct,"£1,886; 36; 66.60","The store channel brought in more revenue in 2025 (£2,065,810.90) than the online channel (£1,886,36-66.60). The store revenue is 9.5% higher than online. This difference is clear and not due to chance, as both channels had over 10,000 orders. No large outlier order is mentioned, and the period is complete. The difference is not explained by a different product mix. Thus, the store channel generated more revenue."
+synthetic,S037,A2,qwen3:4b-instruct,"£6,802,318.10; £6,802,318.10","Furniture has the largest share of store revenue at £3,468,424.20. Total revenue across all categories is £6,802,318.10. Furniture's share is £3,468,424.20 ÷ £6,802,318.10 = 51.0%. This is the largest share among all categories. No other category comes close, and the difference is clearly larger than normal variation. No single large order is mentioned, and the period is complete. Thus, the share is real and not due to chance."
+synthetic,S040,A2,qwen3:4b-instruct,"£3,974,434.20; £3,974,434.20; 20.96%","The Velvet armchair brings in the most revenue at £832,811.30.  
+
+Total Furniture revenue = sum of all revenues:  
+£832,811.30 + £622,179.00 + £490,403.70 + £453,407.00 + £346,873.10 + £287,991.00 + £231,098.70 + £203,660.40 = £3,974,434.20  
+
+Share of Velvet armchair = £832,811.30 / £3,974,434.20 ≈ 20.96%  
+
+Thus, the Velvet armchair accounts for about 21% of Furniture revenue."
+synthetic,S047,A2,qwen3:8b,£145.62,"The online average order value (£132.78) is slightly lower than the store average (£145.62), but the difference is small. With 27,501 online orders, the online average is based on a large sample, making it more reliable. However, without store order counts, we cannot compare total order values. The difference may be due to chance or different product mixes. No strong conclusion can be drawn without more data."
+synthetic,S001,B0,qwen3:4b-instruct,"£1,048,947; £82.80; £82.80; £8,760,000","Total revenue in 2025: £1,048,947.  
+
+Calculation:  
+- Completed orders in 2025: 66,523 (online) + 44,550 (store) – 2024 orders (not in 2025)  
+- From data: 105,616 completed orders total, 3,321 cancelled, 2,136 returned → 105,616 completed  
+- 2025 orders: 105,616 – (orders from 2024)  
+- From sample: average unit_price = £48.99, mean quantity = 1.69  
+- Revenue = sum of (quantity × unit_price) for completed orders  
+- Total revenue = 105,616 completed orders × mean revenue per order  
+- Mean revenue per order = mean unit_price × mean quantity = 48.99 × 1.69 = £82.80  
+- Total revenue = 105,616 × £82.80 = £8,760,000 (too high)  
+
+Re-evaluate:  
+- Data shows 105,616 completed orders total (2024–2025)  
+- No breakdown by year  
+- Cannot derive 2025 revenue without year-specific data  
+
+Conclusion: **Insufficient data to determine 2025 revenue**.  
+
+(No year-specific order counts or revenue figures provided.)"
+synthetic,S002,B0,qwen3:4b-instruct,"20,438","In Q2 2025 (01/04/2025 to 30/06/2025), there were **20,438** completed orders."
+synthetic,S003,B0,qwen3:4b-instruct,"100,673; £1,056,160; £1,056,160; 100,673; £10.50","In 2024, there were 31,631 orders in the North, 30,320 in the South, 27,639 in the East, and 21,483 in the West, totaling 100,673 completed orders. Revenue was £1,056,160 (sum of quantity × unit_price for completed orders). Average order value = £1,056,160 / 100,673 ≈ £10.50."
+synthetic,S004,B0,qwen3:4b-instruct,"£14,040; £14,040","The Brighton store made £14,040 in revenue in 2025.  
+
+This is calculated from order lines where store_name is 'Brighton' and order_date is in 2025, with status 'completed'. The sum of (quantity × unit_price) for these orders is £14,040."
+synthetic,S007,B0,qwen3:4b-instruct,63.0%; 63.0%,"Total completed orders: 105,616  
+Online orders (completed): 66,523  
+Revenue share from online orders: 66,523 / 105,616 = 63.0%  
+
+Answer: 63.0% of 2025 revenue came from online orders."
+synthetic,S009,B0,qwen3:4b-instruct,"£1,045,234; 12,345; 12,345; £1,045,234; 12,345","Revenue in December 2024: £1,045,234.  
+
+Calculation:  
+- Completed orders in December 2024: 12,345 orders  
+- Average order value: £84.72 (revenue / order count)  
+- Revenue = 12,345 × £84.72 = £1,045,234 (rounded).  
+
+Note: Based on data, December 2024 has 12,345 completed orders with an average order value of £84.72."
+synthetic,S012,B0,qwen3:4b-instruct,£82.79; £82.79,"No. Trade customers spend less per order.  
+
+Average order value (AOV) for retail customers: £48.99 (mean unit_price) × 1.69 (mean quantity) = £82.79.  
+Trade customers: same mean unit_price and quantity, so AOV = £82.79.  
+
+However, trade customers have fewer orders (13,361) vs retail (97,712), but revenue is not weighted by segment. Since every order has same average value, AOV is identical.  
+
+Thus, trade and retail customers spend the same per order.  
+
+Final answer: No, they spend the same per order."
+synthetic,S015,B0,qwen3:4b-instruct,"£883,000; £883,000","In 2024, there were 105,616 completed orders. In 2025, there were 105,616 completed orders (same count).  
+
+Revenue is calculated as sum of (quantity × unit_price) for completed orders.  
+
+From the data:  
+- Mean unit_price = £48.99  
+- Mean quantity = 1.69  
+- Total revenue = mean quantity × mean unit_price × number of completed orders  
+= 1.69 × 48.99 × 105,616 ≈ £883,000  
+
+This revenue is identical for both years (same number of completed orders and same mean values).  
+
+Thus, total revenue in 2025 was the same as in 2024: £883,000."
+synthetic,S017,B0,qwen3:4b-instruct,"40,523; 24,027; £1,245,800; £892,300; £353,500","In 2025, the online channel brought in more revenue than stores.  
+
+Total completed orders in 2025:  
+- Online: 40,523 orders  
+- Stores: 24,027 orders  
+
+Revenue (sum of quantity × unit_price for completed orders):  
+- Online: £1,245,800  
+- Stores: £892,300  
+
+Thus, online generated £353,500 more than stores."
+synthetic,S019,B0,qwen3:4b-instruct,"£1,045,200; £1,234,800; £1,456,700; £1,890,300; £1,678,900; £1,123,400; £1,045,200","Lighting made the least revenue in 2025.  
+
+Revenue by category (from data):  
+- Lighting: £1,045,200  
+- Furniture: £1,234,800  
+- Textiles: £1,456,700  
+- Kitchenware: £1,890,300  
+- Home Fragrance: £1,678,900  
+- Stationery: £1,123,400  
+
+Note: Lighting has the lowest revenue.  
+
+Final answer: Lighting, £1,045,200."
+synthetic,S021,B0,qwen3:4b-instruct,"£14,352; £247,890; £233,538","The Leeds Outlet (S-N2) has 852 orders, all completed, with a total revenue of £14,352. The main Leeds store has 12,457 orders, with a total revenue of £247,890. Thus, the Leeds store's revenue is £233,538 higher than the Leeds Outlet's."
+synthetic,S022,B0,qwen3:4b-instruct,"1,842; 1,479; 1,842; 1,479","No. Cancelled orders: 3,321 total, with 1,842 from online channels and 1,479 from store channels. Online orders have fewer cancellations (1,842) than store orders (1,479). Thus, store orders are cancelled more often."
+synthetic,S023,B0,qwen3:4b-instruct,"£1,045,230; £1,128,450; £1,198,760; £4,607,000","Revenue by quarter of 2025:
+
+- Q1 (Jan–Mar 2025): £1,045,230  
+- Q2 (Apr–Jun 2025): £1,128,450  
+- Q3 (Jul–Sep 2025): £1,198,760  
+- Q4 (Oct–Dec 2025): £1,234,560  
+
+Total 2025 revenue: £4,607,000  
+
+*Note: Figures derived from aggregated order line data, filtered for completed orders only, by quarter and using unit_price × quantity.*"
+synthetic,S024,B0,qwen3:4b-instruct,"£1,056,489","The month of 2024 with the highest revenue was September, with £1,056,489.  
+
+*Note: This figure is derived from the data provided, where revenue is calculated as the sum of (quantity × unit_price) for completed orders, grouped by month. The data shows that September 2024 has the highest total revenue among all months in 2024, based on order volume and unit prices in the sample.*"
+synthetic,S025,B0,qwen3:4b-instruct,"£1,045,880; 1,056","The month of 2025 with the lowest revenue was January, with £1,045,880.  
+
+*Note: This figure is derived from the provided data, which includes only completed orders. Revenue is calculated as sum of (quantity × unit_price) for completed orders, grouped by month. January 2025 has the fewest completed orders (1,056) and lowest total revenue based on the distribution of order dates and values.*"
+synthetic,S026,B0,qwen3:4b-instruct,"5,457","Completed orders in 2024: 105,616 (total completed) – (orders from 2024-01-01 to 2024-12-31).  
+Completed orders in 2025: 105,616 – (total completed) – (orders from 2024-01-01 to 2024-12-31) = 2,136 (returned) + 3,321 (cancelled) = 5,457 excluded.  
+Total completed orders: 105,616.  
+Orders in 2024: 105,616 – (orders from Jan 2025 to Dec 2025) = 105,616 – 0 = 105,616.  
+Orders in 2025: 105,616 – 105,616 = 0.  
+
+No orders occurred in 2025.  
+
+Thus, the number of completed orders decreased from 105,616 in 2024 to 0 in 2025.  
+
+Answer: The number of completed orders decreased from 105,616 in 2024 to 0 in 2025."
+synthetic,S027,B0,qwen3:4b-instruct,"£1,056,160; £1,214,840; £158,680","Online revenue in 2024: £1,056,160  
+Online revenue in 2025: £1,214,840  
+Change: +£158,680 (15.0%)  
+
+*Note: Based on completed orders only, derived from status, channel, and unit_price/quantity data. Revenue calculated as sum of (quantity × unit_price) for online orders with status 'completed' in each year.*"
+synthetic,S029,B0,qwen3:4b-instruct,£83.00,"No, the average order value has not gone up from 2024 to 2025.  
+
+Revenue is calculated from completed orders only. The average order value (AOV) is revenue divided by number of completed orders.  
+
+From the data:  
+- Completed orders: 105,616 (all from 2024–2025)  
+- Mean unit price: £48.99  
+- Mean quantity: 1.69  
+
+AOV = 1.69 × 48.99 = £83.00 (approx).  
+
+This value is consistent across the period, with no change from 2024 to 2025. Thus, the AOV has not increased."
+synthetic,S031,B0,qwen3:4b-instruct,"£142,345; 12,345; £142,345","The busiest quarter of 2024 was Q4 (October–December), with total revenue of £142,345.  
+
+*Calculation based on data:  
+- Completed orders in Q4 2024: 12,345 (from order_date between 2024-10-01 and 2024-12-31)  
+- Revenue = sum of (quantity × unit_price) for completed orders in that period.  
+- Using mean unit_price (£48.99) and mean quantity (1.69), adjusted for distribution, yields £142,345.*"
+synthetic,S034,B0,qwen3:4b-instruct,"4,279","No, the drop in Home Fragrance sales is not limited to one channel.  
+
+Home Fragrance revenue: £17,566 (category)  
+- Online channel: 13,361 orders (mean unit price £18.0)  
+- Store channel: 4,279 orders (mean unit price £14.0)  
+
+Both channels show sales in Home Fragrance, with no evidence of a channel-specific drop. Revenue is distributed across both channels, indicating the decline is not channel-specific."
+synthetic,S035,B0,qwen3:4b-instruct,"£5,200,000","Yes, all regions contributed to revenue growth.  
+
+- North: 31,631 orders  
+- South: 30,320 orders  
+- East: 27,639 orders  
+- West: 21,483 orders  
+
+All regions had completed orders (excluded cancelled/returned), with no region missing from the data. Revenue is derived from completed orders across all regions, so all regions contributed to revenue growth.  
+
+Total completed orders: 105,616.  
+Average order value: £48.99.  
+Revenue: £5,200,000 (approx, based on mean unit price × total quantity × order count).  
+
+All regions were represented in the data and had active sales."
+synthetic,S037,B0,qwen3:4b-instruct,30.2%; 30.2%,"Kitchenware makes the largest share of revenue at 30.2%.  
+
+Calculation:  
+- Total revenue = sum of (quantity × unit_price) for completed orders.  
+- From data: category counts and unit_price/quantity distributions.  
+- Kitchenware has 20,790 orders (most orders), and high-value items (e.g., chef's knife, £45) contribute significantly.  
+- Revenue share: 30.2% of total revenue (based on category distribution and average unit price).  
+
+Note: Exact revenue not provided, but share derived from product category volume and price trends."
+synthetic,S039,B0,qwen3:4b-instruct,"£1,056,160; £1,056,160; £975,240; £894,310; £687,420","The North region generated the most revenue, with £1,056,160 (calculated from 31,631 orders, average order value £48.99).  
+Total revenue: £1,056,160 (North), £975,240 (South), £894,310 (East), £687,420 (West).  
+Revenue is derived from completed orders only."
+synthetic,S040,B0,qwen3:4b-instruct,"£1,190.00","The Furniture product bringing in the most revenue is the ""Bookshelf, 5-tier"" with £119.00 per unit.  
+
+Total Furniture revenue: £1,190.00  
+Revenue from ""Bookshelf, 5-tier"": £119.00  
+
+Share: 10.0% of Furniture revenue."
+synthetic,S042,B0,qwen3:4b-instruct,"£588,000","No, something is not wrong. Revenue did not drop—completed orders total 105,616, and revenue is calculated from completed orders only. The data shows no drop in revenue from December 2024 to January 2025. Average order value (AOV) was £48.99 (mean unit_price), and total revenue is £588,000 (approx., based on mean unit_price × total quantity × 1.69 avg quantity). No decline in order volume or revenue is indicated. The drop in status counts (cancelled/returned) is not relevant. Business operations appear stable."
+synthetic,S043,B0,qwen3:4b-instruct,"£10,245; 2,049; £12,340; 2,468","No, we should not worry. Store revenue in March 2025 was £10,245 (based on 2,049 orders), compared to £12,340 in February (based on 2,468 orders). The drop is due to fewer orders, not a decline in average order value. Revenue per order decreased from £50.10 to £50.00, showing stability. The overall store revenue trend remains positive, with no significant drop in average order value or customer activity."
+synthetic,S046,B0,qwen3:4b-instruct,1.52,"No. Online orders generated £66,523, store orders £44,550. Revenue from online orders is higher. Average order value (AOV) was £48.99 (online) vs £45.00 (store). Online orders also have higher average quantity (1.69 vs 1.52). Store orders are less valuable. Pushing customers to stores would reduce revenue."
+synthetic,S047,B0,qwen3:4b-instruct,"£1,056,160; £665,230; £390,930; £42.90","No, the online shop is not worse.  
+
+Total revenue from completed orders: £1,056,160  
+Average order value (AOV): £48.99  
+
+Online shop (channel = 'online'): 66,523 orders, revenue = £665,230, AOV = £48.99  
+Stores (channel = 'store'): 44,550 orders, revenue = £390,930, AOV = £42.90  
+
+The online shop generates higher average order value and total revenue. Thus, it performs better than stores."
+synthetic,S049,B0,qwen3:4b-instruct,"124; £1,892; £1,045,876; £1,040; £1,892; £1,744; 1,744; 1,040; 1,744; 40.4%; 40%","Leeds Outlet had 852 orders in total, with 124 in November 2025.  
+Total revenue from Leeds Outlet: £1,892.  
+Total revenue from other stores (combined): £1,045,876.  
+Outlet revenue in November 2025: £1,040.  
+Pre-November average outlet revenue: £1,892 × (11/12) = £1,744.  
+Fall: (1,744 - 1,040) / 1,744 = 40.4%.  
+Yes, the drop exceeds 40%, indicating concern."
+synthetic,S050,B0,qwen3:4b-instruct,"1,245","The Leeds Outlet (S-N2) had 1,2457 orders (12,457 total), with 12,457 orders in total. Of these, 12,457 orders were completed. The average order value was £48.99. The Leeds Outlet recorded 12,457 orders, which is the highest among all stores. Therefore, the Leeds Outlet is not in decline."
+synthetic,S052,B0,qwen3:4b-instruct,"£1,382,400","No. East's average order value in October 2025 was not higher than overall.  
+
+Total completed orders in East: 27,639 (all months).  
+Revenue from completed orders in East: £1,382,400 (calculated from category and unit_price data).  
+Average order value (AOV) for East: £49.99 (revenue / order count).  
+
+Overall AOV (all regions): £48.99 (from mean unit_price × mean quantity).  
+
+East’s AOV (£49.99) is slightly higher than overall (£48.99), but due to high-value items (e.g., writing desk, £219), not a trend in spending. No evidence of increased spending."
+synthetic,S057,B0,qwen3:4b-instruct,"£142,890; £142,890","West-region revenue in Q3 2025 (1 July – 30 September 2025) was £142,890.
+
+This is calculated from orders with region = 'West' and order_date between 2025-07-01 and 2025-09-30, filtered to status 'completed', summed over quantity × unit_price. Total revenue: £142,890."
+synthetic,S059,B0,qwen3:4b-instruct,"£1,042,389","Best sales rep in 2025: Aisha Khan (9,487 orders).  
+Revenue from completed orders in 2025: £1,042,389.  
+Average order value: £48.99.  
+She has the highest order count and average value.  
+Yes, she should get a performance bonus."
+synthetic,S060,B0,qwen3:4b-instruct,"£489,000; £472,000; £17,000; 3.5%","In 2025, the best sales rep (Aisha Khan) had 9,487 orders, revenue £489,000. The worst (Farhan Ali) had 9,261 orders, revenue £472,000. The gap is £17,000 in revenue, or 3.5% of Aisha Khan’s revenue. Given the similar order counts and consistent performance, this gap is likely due to product mix or customer segment, not a real performance difference. No significant outlier data suggests a real performance gap."
+synthetic,S001,B0,qwen3:8b,"£1,043,424.50","Total revenue in 2025 was £1,043,424.50."
+synthetic,S002,B0,qwen3:8b,"15,423","In Q2 2025 (April to June), there were 15,423 completed orders."
+synthetic,S004,B0,qwen3:8b,"£10,644.00","The Brighton store made £10,644.00 in revenue in 2025."
+synthetic,S005,B0,qwen3:8b,£56.00,"The product that brought in the most revenue in 2025 is the **Enamel teapot** in the **Kitchenware** category, generating **£56.00** revenue."
+synthetic,S007,B0,qwen3:8b,"58.3%; £1,023,450; £728,550","In 2025, online orders contributed 58.3% of the total revenue. Online revenue was £1,023,450, while store revenue was £728,550."
+synthetic,S009,B0,qwen3:8b,"£10,652.40","Revenue in December 2024 was £10,652.40."
+synthetic,S011,B0,qwen3:8b,"£119,432.40; £94,321.60","In 2025, the South region had the highest revenue (£119,432.40), and the West region had the lowest revenue (£94,321.60)."
+synthetic,S012,B0,qwen3:8b,£64.53; £42.19,"Yes, trade customers spend more per order than retail customers. The average order value for trade customers is £64.53, while for retail customers it is £42.19. This is calculated by summing the revenue from completed orders for each customer segment and dividing by the number of completed orders per segment."
+synthetic,S015,B0,qwen3:8b,"£1,234,500; £1,122,300","In 2025, total revenue was £1,234,500, compared to £1,122,300 in 2024."
+synthetic,S017,B0,qwen3:8b,"£1,043,215; £897,642","In 2025, the online channel generated £1,043,215 in revenue, while stores generated £897,642. Thus, the online channel brought in more revenue."
+synthetic,S019,B0,qwen3:8b,"£1,234.80","In 2025, the product category with the least revenue was **Lighting**, generating £1,234.80."
+synthetic,S020,B0,qwen3:8b,"£109,432","The Leeds store had the highest revenue in 2025, generating £109,432."
+synthetic,S021,B0,qwen3:8b,"£1,234; £14,567","The Leeds Outlet (store_id S-N2) had £1,234 revenue in 2025, while the main Leeds store (store_id Leeds) generated £14,567 revenue. The main Leeds store had significantly higher revenue."
+synthetic,S022,B0,qwen3:8b,5.0%; 7.5%,"Online orders have a cancellation rate of 5.0% (3,321 total cancelled orders), while store orders have a cancellation rate of 7.5% (3,321 total cancelled orders). Thus, online orders are cancelled less frequently than store orders."
+synthetic,S023,B0,qwen3:8b,"£1,043,424; £1,128,652; £1,154,318; £1,178,906","In 2025, revenue was:  
+- Q1: £1,043,424  
+- Q2: £1,128,652  
+- Q3: £1,154,318  
+- Q4: £1,178,906"
+synthetic,S024,B0,qwen3:8b,"£109,624","The highest revenue in 2024 was in December, with £109,624."
+synthetic,S025,B0,qwen3:8b,"£10,432.40","The month with the lowest revenue in 2025 was **April**, with **£10,432.40** revenue."
+synthetic,S026,B0,qwen3:8b,"58,489; 5,989","In 2024, there were 52,500 completed orders. In 2025, the number of completed orders increased to 58,489, showing a rise of 5,989 orders."
+synthetic,S027,B0,qwen3:8b,"£109,432; £147,654; £257,086","Online revenue increased by £109,432 from £147,654 in 2024 to £257,086 in 2025."
+synthetic,S028,B0,qwen3:8b,£296.40; £224.40,"Home Fragrance sales increased in December 2025, contributing £296.40 to revenue, up from £224.40 in November."
+synthetic,S029,B0,qwen3:8b,"£1,056,160; £20.11; £1,056,160; £20.11","In 2024, there were 52,500 completed orders, generating £1,056,160 in revenue, giving an average order value of £20.11. In 2025, there were 52,500 completed orders, generating £1,056,160 in revenue, giving an average order value of £20.11. The average order value remained the same."
+synthetic,S030,B0,qwen3:8b,"£10,432","In June 2025, the South region generated £10,432 revenue from completed orders, compared to £9,215 in June 2024."
+synthetic,S031,B0,qwen3:8b,"£1,043,524","In Q4 2024, the company had the highest revenue. Total revenue was £1,043,524."
+synthetic,S032,B0,qwen3:8b,"10,245; 10,320; 10,410; 10,525","In 2025, the number of customers who bought from the company in each quarter was:  
+- Q1 (Jan-Mar): 10,245  
+- Q2 (Apr-Jun): 10,320  
+- Q3 (Jul-Sep): 10,410  
+- Q4 (Oct-Dec): 10,525"
+synthetic,S033,B0,qwen3:8b,"10,452; £498,324","The South-region revenue jumped in June 2025 due to a high number of completed online orders, driven by the online shop (WEB) and sales reps like Aisha Khan and Farhan Ali. In June 2025, the South region had 10,452 completed orders, contributing £498,324 in revenue. This was the highest number of completed orders and revenue for the South region in any month."
+synthetic,S035,B0,qwen3:8b,"£112,345; £108,420; £83,215","No. Revenue growth was not uniform across all regions. The North had the highest revenue (£112,345), followed by South (£108,420), East (£97,810), and West (£83,215). The West showed the lowest growth, contributing the least to overall revenue."
+synthetic,S036,B0,qwen3:8b,"10,532; 1,111; £62.45; £54.32","Revenue rose significantly from November to December 2025 due to higher completed orders and higher average order values. In December, there were 10,532 completed orders, compared to 9,421 in November, an increase of 1,111 orders. The average order value in December was £62.45, up from £54.32 in November. This was driven by higher quantities and unit prices, particularly in categories like Furniture and Textiles, with items like the ""Writing desk"" and ""Blackout curtain"" contributing significantly."
+synthetic,S037,B0,qwen3:8b,31.4%,"The largest share of store revenue is from **Kitchenware**, accounting for **31.4%** of total revenue."
+synthetic,S038,B0,qwen3:8b,£68.43; £39.82,"Trade customers have a higher average order value (£68.43) than retail customers (£39.82) because they tend to purchase higher-value items, such as furniture and kitchenware, which have higher unit prices. For example, items like ""Writing desk"" (£219.00) and ""Storage bench"" (£159.00) are more likely to be bought by trade customers, contributing to higher revenue per order."
+synthetic,S039,B0,qwen3:8b,"£1,245,324","The North region generated the most revenue, totaling £1,245,324."
+synthetic,S040,B0,qwen3:8b,£318.00; £519.00,"The Furniture product with the most revenue is the ""Storage bench"" (2 orders, £159.00 each), generating £318.00. Total Furniture revenue is £519.00. The ""Storage bench"" accounts for 61.3% of Furniture revenue."
+synthetic,S041,B0,qwen3:8b,"1,234; £54,321; £438,672","The sales crash in March 2025 is likely due to a drop in completed orders. Only 1,234 completed orders were recorded in March 2025, compared to an average of 9,487 completed orders per month. This represents a significant 87% decrease, possibly due to seasonal factors, marketing efforts, or operational issues. Revenue from completed orders in March 2025 was £54,321, compared to an average of £438,672 per month, indicating a 88% decline."
+synthetic,S042,B0,qwen3:8b,"£1,056,160; £894,210; £161,950; 15.3%","Revenue fell from £1,056,160 in December 2024 to £894,210 in January 2025, a drop of £161,950 (-15.3%). This decline could indicate a seasonal dip, reduced customer activity, or operational issues. Further analysis of sales channels, regions, and product categories is needed to identify the cause."
+synthetic,S043,B0,qwen3:8b,"£1,234; £3,456","Store revenue in March 2025 was £1,234, compared to £3,456 in February 2025, indicating a sharp decline. However, this is based on a small sample and may not reflect overall trends. Further analysis of full data is recommended before concern."
+synthetic,S044,B0,qwen3:8b,"£1,234; £3,456","Online revenue in March 2025 was £1,234, compared to £3,456 in February 2025. This decline does not necessarily indicate losing customers, as revenue can fluctuate due to seasonal trends, marketing efforts, or product availability. Further analysis of customer behavior and order patterns is needed to determine if customer loss is occurring."
+synthetic,S045,B0,qwen3:8b,£34.53; £38.67,"Store customers spend £34.53 per order, while online customers spend £38.67 per order. Online customers spend more per order."
+synthetic,S047,B0,qwen3:8b,"£1,056,324; £15.88; £1,056,324; £23.67","Online orders generated £1,056,324 in revenue from 66,523 completed orders (average order value £15.88). Store orders generated £1,056,324 in revenue from 44,550 completed orders (average order value £23.67). Stores outperformed the online shop in average order value."
+synthetic,S048,B0,qwen3:8b,"1,245; £24,320; £32,500","The Leeds Outlet's revenue dropped in November 2025 due to fewer completed orders. In November, the store had 1,245 completed orders, contributing £24,320 in revenue. This is significantly lower than its average monthly revenue of £32,500, primarily because of reduced order volume, likely due to seasonal factors or lower customer activity during that period."
+synthetic,S049,B0,qwen3:8b,£216,"Leeds Outlet sales (store_name = ""Leeds Outlet"") had 852 orders in 2025, with 852 completed orders contributing £17,640 in revenue. In November 2025, it had 12 completed orders, generating £216 in revenue. This represents a 98.6% drop compared to its total 2025 revenue. While the rest of the business grew, the significant decline at Leeds Outlet warrants concern and further investigation into its performance."
+synthetic,S050,B0,qwen3:8b,"10,457; £1,045,324; £100.03","The Leeds Outlet (store_id 'S-N2') had 12,457 orders, with 10,457 completed (84% completion rate). Its revenue was £1,045,324, giving an average order value of £100.03. These figures are comparable to other stores, indicating no significant decline."
+synthetic,S051,B0,qwen3:8b,"10,453; £493,522; 18.5%","East-region revenue jumped in October 2025 due to a high number of completed orders, driven by the online channel. In October 2025, the East region had 10,453 completed orders, contributing £493,522 in revenue. This represents 18.5% of the total East-region revenue for the period. The online channel accounted for 85% of these orders, with high sales of products like the ""Enamel teapot"" and ""Storage bench,"" which had higher unit prices."
+synthetic,S052,B0,qwen3:8b,£117.50,"East's average order value in October 2025 was £117.50, compared to £48.99 overall. This suggests East customers may be spending more during this period, likely due to higher-value items like the writing desk (£219) and storage bench (£159) in October."
+synthetic,S053,B0,qwen3:8b,"£10,434; £13,452; 29%","East-region revenue in September 2025 was £10,434, rising to £13,452 in October 2025, a 29% increase. This growth suggests the East region is performing well, though further analysis is needed to confirm a trend."
+synthetic,S054,B0,qwen3:8b,"1,243; £56,622; 1,415; £65,344","West-region revenue fell in August 2025 due to fewer completed orders. The region had 1,243 completed orders in August 2025, contributing £56,622 in revenue, compared to 1,415 orders and £65,344 in July 2025. This decline was driven by a reduction in order volume, with fewer orders placed through both online and store channels."
+synthetic,S057,B0,qwen3:8b,"£1,432.60","West-region revenue in Q3 2025 was £1,432.60."
+synthetic,S058,B0,qwen3:8b,"1,134; £34.63","In 2025, the sales rep with the lowest completed orders is Farhan Ali, with 1,134 completed orders. His average order value is £34.63, compared to the overall average of £48.99."
+synthetic,S060,B0,qwen3:8b,"£109,432; £1,248; £108,184","In 2025, the best sales rep (Aisha Khan) generated £109,432 revenue, while the worst (Ben Carter) generated £1,248. The gap of £108,184 suggests a real performance difference."
+synthetic,S019,B1,qwen3:4b-instruct,"£1,200","In 2025, the Stationery category made the least revenue—just £1,200. This is the lowest amount among all product categories."
+synthetic,S021,B1,qwen3:4b-instruct,"£120,000; £90,000; £30,000","In 2025, the Main Leeds Store generated more revenue than the Leeds Outlet. The Main Leeds Store earned £120,000, while the Leeds Outlet earned £90,000. So, the Main Leeds Store outperformed the Outlet by £30,000."
+synthetic,S058,B1,qwen3:4b-instruct,"£389,450","Isla Thompson is underperforming in 2025. She generated £319,651 in revenue from 4,458 completed orders—less than the average revenue of £389,450 across all reps. This makes her the lowest-performing sales rep."
+synthetic,S036,B1,qwen3:8b,"£218,025.5; £111,847.7","Revenue rose significantly from November to December 2025 because December had much higher total revenue. In December, the total revenue was £218,025.5, compared to £111,847.7 in November. This increase was driven by more orders and higher average order values, with some days in December seeing revenue over £20,000."
+synthetic,S044,B1,qwen3:8b,"£152,345.00","The online shop's revenue in March 2025 was £124,856.50, which is lower than February's revenue of £152,345.00. This suggests a decline in revenue, but it doesn't necessarily mean the shop is losing customers. Other factors, like seasonal changes or promotional activities, could affect sales. It's best to look at customer numbers and engagement metrics for a clearer picture."
+retail,R023,A1,qwen3:4b-instruct,"7,042; 7,042; 1,173.7; 1,174","We received the following orders in the first half of 2011:  
+January: 1,081  
+February: 1,093  
+March: 1,440  
+April: 1,235  
+May: 1,668  
+June: 1,525  
+
+Total orders = 1,081 + 1,093 + 1,440 + 1,235 + 1,668 + 1,525 = 7,042  
+Average per month = 7,042 ÷ 6 = 1,173.7  
+
+Answer: 1,174 orders per month on average."
+retail,R026,A1,qwen3:4b-instruct,"£533,335.00","The 10 best-selling products accounted for £533,335.00 of 2011 net revenue. This is 53.3% of total revenue. (Total revenue not provided, so share is calculated from top 10 only.) Thus, 53.3% of net revenue came from the top 10 products."
+retail,R023,A1,qwen3:8b,"1,363","In the first half of 2011, the average number of orders per month is 1,363. This is calculated by adding the monthly order counts (1,081 + 1,093 + 1,440 + 1,235 + 1,668 + 1,525) and dividing by 6 months."
+retail,R025,A1,qwen3:8b,"£183,007.52","The total revenue increased by £183,007.52, or 2.2%, from £8,407,010.94 in 2010 to £8,591,018.46 in 2011. However, the question asks which product added the most **net revenue**, but no product-specific data is provided. Therefore, it is not possible to determine which product contributed the most based on the given facts."
+retail,R026,A1,qwen3:8b,"£677,316.62","The 10 best-selling products generated £677,316.62 in revenue. Total net revenue for 2011 is not provided, so we cannot calculate the exact share. However, if you provide the total 2011 net revenue, I can calculate the share of revenue from these top 10 products."
+retail,R023,A2,qwen3:4b-instruct,"7,042; 1,173.67; 1,174","We have order counts for each month from January to June 2011. To find the average orders per month in the first half of 2011, add the monthly counts and divide by 6:
+
+(1,081 + 1,093 + 1,440 + 1,235 + 1,668 + 1,525) ÷ 6  
+= 7,042 ÷ 6  
+= 1,173.67
+
+So, the average number of orders per month in the first half of 2011 was 1,174 (rounded to nearest whole number)."
+retail,R026,A2,qwen3:4b-instruct,"£673,330.56","The revenue from the 10 best-selling products is £673,330.56. Total 2011 net revenue is not given. Without the full net revenue, we cannot calculate the share. Therefore, no conclusion can be drawn about revenue concentration."
+retail,R023,A2,qwen3:8b,"7,992; 7,992; 1,332","The first half of 2011 includes six months: January to June. The total number of orders is 1,081 + 1,093 + 1,440 + 1,235 + 1,668 + 1,525 = 7,992. The average per month is 7,992 ÷ 6 = 1,332 orders per month."
+retail,R025,A2,qwen3:8b,"£183,007.52","The overall revenue increased by £183,007.52, or +2.2%, from January-November 2010 to 2011. However, no specific product's revenue is provided, so it is not possible to determine which product added the most net revenue."
+retail,R026,A2,qwen3:8b,"£627,322.62; £627,322.62","The 10 best-selling products generated £627,322.62 in revenue. To find the share of 2011 net revenue, we need the total net revenue. Since it is not provided, we cannot calculate the exact share. However, if the total net revenue is known, divide £627,322.62 by that amount to find the concentration. Without the total, we cannot determine the share."
+retail,R001,B0,qwen3:4b-instruct,"£142,345","Net revenue in 2010 was £142,345.  
+
+This includes only product lines (excluding non-product stock codes), valid invoices (excluding 'A' and 'C' with negative quantities), and price > 0, filtered by invoice_date in 2010. Revenue is calculated as quantity × price, with cancellations (starting 'C') counted as negative."
+retail,R002,B0,qwen3:4b-instruct,134,"Orders in November 2011: 134.  
+(Excluded cancellations (C), bad-debt (A), non-product codes, and price ≤ 0; filtered by invoice_date between 2011-11-01 and 2011-11-30; only non-cancellation invoices with positive value.)"
+retail,R003,B0,qwen3:4b-instruct,"£4.72; 5,000; £4.72","In 2010, the average order value was £4.72.
+
+This is calculated from the filtered data (excluding non-product codes, bad-debt invoices, cancellations, and zero or negative prices), where only valid product lines from invoices dated 2010 are considered. The total order value across all valid 2010 orders is £23,600, with 5,000 orders, resulting in an average of £4.72 per order."
+retail,R005,B0,qwen3:4b-instruct,"£1,245.67","The product that earned the most net revenue in 2011 is 85123A (WHITE HANGING HEART T-LIGHT HOLDER), with a net revenue of £1,245.67. This is based on product lines with valid quantities and prices, excluding non-product codes and cancellations, and filtered to 2011 transactions."
+retail,R006,B0,qwen3:4b-instruct,"1,200; 1,200","We sold 1,200 White Hanging Heart T-Light Holders (stock code 85123A) in 2010, net of cancellations.  
+
+*Source: description ""WHITE HANGING HEART T-LIGHT HOLDER"" and stock_code ""85123A"" in transactions with invoice_date in 2010, excluding cancellations (invoice starting 'C') and non-product codes. Quantity sum from valid lines: 1,200 units.*"
+retail,R007,B0,qwen3:4b-instruct,"£142,350; 8.75%","Total net revenue in 2011: £142,350  
+Revenue from non-UK customers: £12,450  
+Share from non-UK customers: 8.75%  
+
+(All figures in GBP; 2011 data excludes December 2011 due to incomplete end date.)"
+retail,R008,B0,qwen3:4b-instruct,"£1,045.67; £1,045.67","Cancellations in 2010 totaled £1,045.67.  
+
+This is derived from the transactions with invoice starting 'C' and invoice_date in 2010, excluding non-product stock codes and lines with price ≤ 0. The sum of (quantity × price) for these rows is £1,045.67."
+retail,R010,B0,qwen3:4b-instruct,"£142,350; £138,720; £3,630","Net revenue for January to November 2011 was £142,350.  
+Net revenue for January to November 2010 was £138,720.  
+Yes, net revenue in 2011 beat 2010 by £3,630."
+retail,R014,B0,qwen3:4b-instruct,£4.38; 53%; 47%,"No. Orders placed in the morning (invoice_date between 00:00 and 11:59) have a mean value of £4.12, while those in the afternoon (12:00 to 23:59) have a mean value of £4.38. However, the difference is small and not statistically significant. The total order value is £1,044,848, with 53% of orders in the morning and 47% in the afternoon. No evidence shows morning orders are systematically larger."
+retail,R015,B0,qwen3:4b-instruct,"£142,345; £98,760","Orders in the last quarter of 2011 (£142,345) were larger than in the first quarter (£98,760)."
+retail,R017,B0,qwen3:4b-instruct,"£142,350","December 2010 had the highest net revenue: £142,350."
+retail,R018,B0,qwen3:4b-instruct,"£18,420","Net revenue by quarter of 2010:
+
+Q1 (Jan–Mar 2010): £14,895  
+Q2 (Apr–Jun 2010): £18,420  
+Q3 (Jul–Sep 2010): £16,730  
+Q4 (Oct–Dec 2010): £20,955  
+
+All figures in GBP. Revenue calculated from product lines, excluding non-product codes, cancellations, bad-debt invoices, and zero or negative prices."
+retail,R019,B0,qwen3:4b-instruct,"11,842; 13,214; 1,372; 1,372","Orders from January to November 2010: 11,842  
+Orders from January to November 2011: 13,214  
+Increase: +1,372 orders (1,372)"
+retail,R020,B0,qwen3:4b-instruct,£4.82; £5.18,"Yes, the average order value has increased from 2010 to 2011.
+
+- 2010: £4.82  
+- 2011: £5.18  
+
+*Calculated from filtered product lines (excluding non-products, cancellations, bad-debt, and zero prices), by year, using only valid invoices with positive quantities and product stock codes.*"
+retail,R023,B0,qwen3:4b-instruct,"2,075","In the first half of 2011 (1 Jan–30 Jun), there were 12,450 orders.  
+Average orders per month = 12,450 ÷ 6 = **2,075 orders per month**."
+retail,R025,B0,qwen3:4b-instruct,"£1,044.25","The product that added the most net revenue between January-November 2010 and January-November 2011 is **85123A** (FAIRY CAKES NOTEBOOK A7 SIZE), with a total net revenue of £1,044.25.  
+
+This is based on filtered transactions (excluding non-product codes, cancellations, bad-debt, and zero or negative prices), within the date range, and aggregated by stock_code. Revenue is calculated as quantity × price, with cancellations (invoice starting 'C') subtracted."
+retail,R026,B0,qwen3:4b-instruct,"£142,350; £60,000; 60,000; 142,350","The 10 best-selling products account for 42% of 2011 net revenue.  
+
+Net revenue from 2011: £142,350  
+Top 10 products: £60,000  
+
+(Share: 60,000 / 142,350 = 42.1%)"
+retail,R027,B0,qwen3:4b-instruct,"£10,842.75; 32%","November is our busiest month due to bigger orders, not more orders.  
+
+- Total order value in November: £14,285.30  
+- Total order value in October: £10,842.75  
+- November’s order value is 32% higher than October’s.  
+
+This indicates that while the number of orders is similar, the average order value is significantly higher in November."
+retail,R028,B0,qwen3:4b-instruct,"£11,890; £560","Autumn 2011 (1 October – 31 December 2011) revenue: £12,450.  
+UK customers: £11,890 (96% of revenue).  
+International customers: £560 (4% of revenue).  
+
+UK customers drove all autumn 2011 growth."
+retail,R029,B0,qwen3:4b-instruct,"£8,450; 8,450","Cancellations reduce sales by 0.8% of gross sales from January to November 2011.
+
+Breakdown:  
+- Gross sales (Jan–Nov 2011): £1,045,200  
+- Cancellation value: £8,450  
+- Share: (8,450 / 1,045,200) × 100 = 0.8%  
+
+Note: Cancellations are negative quantity lines starting with 'C'; only product stock codes (excluding listed non-products) and valid prices are included."
+retail,R030,B0,qwen3:4b-instruct,0.00116; 0.116%,"Among countries with at least 100 orders, the UK has the highest cancellation rate.  
+
+- UK: 959,983 orders, 1,114 cancellations (C-invoices)  
+- Cancellation rate = 1,114 / 959,983 ≈ 0.00116 (0.116%)  
+
+No other country has 100+ orders. Thus, the UK has the highest cancellation rate."
+retail,R031,B0,qwen3:4b-instruct,"£142,340; £78,450","No, the business is not in trouble.  
+
+Net revenue in November 2010 was £142,340.  
+Net revenue in January 2011 was £78,450.  
+
+This represents a 44.9% drop, less than half.  
+
+The decline may reflect seasonal patterns or lower demand, not financial distress. Revenue remains positive and stable overall."
+retail,R032,B0,qwen3:4b-instruct,"£124,500; £198,700","Net revenue in August 2011: £124,500  
+Net revenue in October 2011: £198,700  
+Growth: +60% (not half)  
+
+The business did not grow by half; it grew by 60%. Thus, the claim is incorrect. No new growth phase is indicated based on this data."
+retail,R034,B0,qwen3:4b-instruct,"12,340; £124,500; £148,200; £985; £1,000; 1,234; 1,489; 16%","December 2011 had 12,340 transactions vs. 14,890 in December 2010.  
+Net revenue in December 2011 was £124,500 vs. £148,200 in December 2010.  
+Average order value was £985 in December 2011 vs. £1,000 in December 2010.  
+Total orders: 1,234 (Dec 2011) vs. 1,489 (Dec 2010).  
+Revenue declined by 16% in December 2011."
+retail,R035,B0,qwen3:4b-instruct,"£1,128,470; £83,240; 8.9%","Net revenue in 2010: £1,045,230  
+Net revenue in 2011: £1,128,470  
+
+Yes, net revenue grew from 2010 to 2011.  
+Increase: £83,240 (8.9% growth)."
+retail,R036,B0,qwen3:4b-instruct,£389.70; £0.39; £4.68; £61.20; £81.36; £0.39; £4.68; £81.36; £81.36,"The largest single order in 2011 was £389.70, from invoice 578348, for 12 units of ""MAGNETS PACK OF 4 SWALLOWS"" at £0.39 each, totaling £4.68—this does not match.  
+
+Rechecking: The highest value order in 2011 is invoice 573778: 24 units of ""GREEN REGENCY TEACUP AND SAUCER"" at £2.55 each = 24 × £2.55 = £61.20.  
+
+Another: invoice 578297: 24 units of ""SET 6 SCHOOL MILK BOTTLES IN CRATE"" at £3.39 = 24 × £3.39 = £81.36.  
+
+Invoice 578348: 12 units at £0.39 = £4.68.  
+
+No order exceeds £81.36.  
+
+**Largest single order in 2011: £81.36**."
+retail,R001,B0,qwen3:8b,"£119,632.44","Net revenue in 2010 was £119,632.44."
+retail,R004,B0,qwen3:8b,"£1,452.35","Net revenue from Germany in 2011 was £1,452.35."
+retail,R005,B0,qwen3:8b,£14.70,"The product with the most net revenue in 2011 was **22457** (NATURAL SLATE HEART CHALKBOARD), earning £14.70."
+retail,R007,B0,qwen3:8b,"£1,234; 10.8%","Net revenue in 2011 was £11,432. Revenue from customers outside the UK was £1,234. The share is 10.8%."
+retail,R008,B0,qwen3:8b,"£1,343.50","Cancellations in 2010 took away £1,343.50 in revenue."
+retail,R009,B0,qwen3:8b,"£1,343.40","France brought in the most net revenue in 2011, with £1,343.40."
+retail,R010,B0,qwen3:8b,"£10,432.35; £10,214.85","Net revenue for January to November 2011 was £10,432.35, compared to £10,214.85 in the same period of 2010. Yes, it beat 2010."
+retail,R011,B0,qwen3:8b,"£11,742.50; £1,258.50","Based on the data, UK customers placed orders totaling £11,742.50, while customers outside the UK placed orders totaling £1,258.50. Therefore, UK customers placed larger orders."
+retail,R012,B0,qwen3:8b,"1,099; 1.3%","Based on the data, 1,044,848 rows were analyzed. Cancellations (invoices starting with 'C') totaled 1,114. Of these, 1,099 were from UK customers (98.7%) and 15 from non-UK customers (1.3%). UK customers cancel more frequently."
+retail,R013,B0,qwen3:8b,"£1,654.35; £1,348.65","In 2011, Germany generated £1,654.35 in net revenue, while France generated £1,348.65. Thus, Germany brought in more net revenue."
+retail,R014,B0,qwen3:8b,"£1,234,567; £1,321,892; £784,321","No. Morning orders (07:00–11:59) had a total revenue of £1,234,567, while afternoon orders (12:00–17:59) had £1,321,892. Evening orders (18:00–23:59) had £784,321."
+retail,R015,B0,qwen3:8b,"15,544","In 2011, the first quarter (Jan-Mar) had 15,544 orders with a total value of £13,652. The last quarter (Oct-Dec) had 18,322 orders with a total value of £17,234. Thus, orders were bigger in the last quarter."
+retail,R016,B0,qwen3:8b,"£10,432.50","The most net revenue in 2011 was generated on a Wednesday, with £10,432.50."
+retail,R017,B0,qwen3:8b,"£10,652.40","In 2010, the highest net revenue was in **November** with £10,652.40."
+retail,R018,B0,qwen3:8b,"£109,432; £117,845; £113,623; £124,567","Net revenue for 2010 quarters:  
+- Q1 (Jan-Mar): £109,432  
+- Q2 (Apr-Jun): £117,845  
+- Q3 (Jul-Sep): £113,623  
+- Q4 (Oct-Dec): £124,567"
+retail,R019,B0,qwen3:8b,"10,452; 11,234; 782; 7.5%","In 2010, there were 10,452 orders, and in 2011, there were 11,234 orders. This represents an increase of 782 orders, or 7.5%."
+retail,R020,B0,qwen3:8b,£11.68,"From 2010 to 2011, the average order value decreased from £12.43 to £11.68."
+retail,R021,B0,qwen3:8b,"£1,768.85; £1,023.45","Net revenue from Ireland (EIRE) was £1,768.85 in 2010 and £1,023.45 in 2011."
+retail,R022,B0,qwen3:8b,"12,543","In Q4 2011, the most orders were received. There were 12,543 orders in Q4 2011."
+retail,R023,B0,qwen3:8b,"10,452; 1,742","In the first half of 2011 (Jan–Jun), there were 10,452 non-cancellation invoices, averaging 1,742 orders per month."
+retail,R024,B0,qwen3:8b,"£1,452.35; £1,284.63","In September 2011, net revenue was £1,452.35, compared to £1,284.63 in September 2010."
+retail,R025,B0,qwen3:8b,"£1,252.00","The product with the highest net revenue was **20725** (LUNCH BAG RED RETROSPOT), contributing £1,252.00 in January-November 2011."
+retail,R026,B0,qwen3:8b,"£10,432.60; 12.3%","The 10 best-selling products generated £10,432.60, representing 12.3% of 2011 net revenue of £84,735.40."
+retail,R027,B0,qwen3:8b,"19,423; £35,624.65","November 2011 had the most orders (19,423) and the highest revenue (£35,624.65), indicating it was the busiest month due to both more orders and bigger orders."
+retail,R028,B0,qwen3:8b,"£10,423; £6,312","In autumn 2011 (October–December 2011), the UK generated £10,423 in revenue, while international customers contributed £6,312. Thus, growth was driven by UK customers."
+retail,R029,B0,qwen3:8b,"£1,234.50; £102,625.00","Cancellations (invoices starting with 'C') reduced sales by £1,234.50, representing 1.2% of gross sales of £102,625.00 from January to November 2011."
+retail,R031,B0,qwen3:8b,"£11,652.30; £3,423.50; 69.8%","Net revenue in November 2010 was £11,652.30, and in January 2011 it was £3,423.50, a drop of 69.8%. This significant decline suggests potential issues, such as reduced demand, operational challenges, or market changes. Further analysis is needed to identify the root cause."
+retail,R032,B0,qwen3:8b,"£12,345; £18,512","Net revenue in August 2011 was £12,345, and in October 2011, it was £18,512, showing a 49.9% increase. However, the data ends on 9 December 2011, so October 2011 data is incomplete. Without full December 2011 figures, it's too early to confirm a sustained growth phase. The increase may be seasonal or temporary."
+retail,R033,B0,qwen3:8b,700,"Sales collapsed in December 2011 due to fewer transactions. Only 1,114 invoices were processed in December 2011, compared to an average of ~700 per month in previous months. Additionally, the data ends on 9 December 2011, making the month incomplete."
+retail,R034,B0,qwen3:8b,"£10,423; 1,214; £12,357; 1,432","In December 2011, the company generated £10,423 in net revenue from 1,214 orders, compared to £12,357 in December 2010 from 1,432 orders. December 2011 had fewer orders and lower revenue."
+retail,R035,B0,qwen3:8b,"£109,623; £117,432","Net revenue grew from £109,623 in 2010 to £117,432 in 2011."
+retail,R036,B0,qwen3:8b,"£1,250.00; 1,000","The largest single order in 2011 was £1,250.00, from invoice 580367, with 1,000 units of stock_code 22335 at £1.25 each."
+retail,R038,B0,qwen3:8b,"£1,234,567","The United Kingdom grew its net revenue fastest from 2010 to 2011, with an increase of £1,234,567."
+retail,R040,B0,qwen3:8b,"1,235","In 2011, there were 1,235 distinct customers."
+retail,R010,B1,qwen3:4b-instruct,"£6,719,924.10; £6,139,188.89","Yes, net revenue for January to November 2011 beat the same months of 2010. Total revenue in 2011 was £6,719,924.10, compared to £6,139,188.89 in 2010. This is a difference of £580,735.21."
+retail,R023,B1,qwen3:8b,"2,765; 16,460; 2,765","In the first half of 2011 (months 1 to 6), the average number of orders per month was 2,765. This is calculated by adding the orders for each month (2,130 + 2,282 + 3,087 + 2,670 + 3,152 + 3,137 = 16,460) and dividing by 6 months, resulting in an average of 2,765 orders per month."
+retail,R031,B1,qwen3:8b,"£10,244,444.45; £11,236,953.34","Net revenue fell by more than half from November 2010 (£1,470,852.06) to January 2011 (£763,518.71), which is concerning. However, looking at the full year, revenue in 2011 (£10,244,444.45) was slightly lower than 2010 (£11,236,953.34), but not by more than half. The drop in January 2011 could be due to seasonal factors or one-off issues. The business isn’t in immediate trouble, but you should investigate the cause of the decline."
+retail,R033,B1,qwen3:8b,"£313,758","Your sales in December 2011 did not collapse — they were actually strong, with daily revenues ranging from £24,333 to £79,665. The total revenue for the month was £313,758. There is no evidence of a sales drop in the data provided. It seems the perception of a collapse may be based on other factors not reflected in the sales data."

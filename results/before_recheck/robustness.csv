@@ -1,0 +1,29 @@
+variant,hypothesis,outcome,a,b,alternative,pairs,rate_a,rate_b,n10,n01,p,diff_a_minus_b,diff_ci95,p_holm
+as rated,H1,M1 accuracy,A1 (qwen3:4b-instruct),B1 (qwen3:4b-instruct),two-sided,100,0.52,0.35,29,12,0.0115,0.17,0.050 to 0.290,0.1151
+as rated,H2a,M3 spurious claims (traps),P (qwen3:4b-instruct),A1 (qwen3:4b-instruct),two-sided,29,0.31,0.448,3,7,0.3438,-0.138,-0.345 to 0.069,1.0
+as rated,H2b,M3 spurious claims (traps),P (qwen3:4b-instruct),A2 (qwen3:4b-instruct),two-sided,29,0.31,0.345,4,5,1.0,-0.034,-0.241 to 0.172,1.0
+as rated,H1,M1 accuracy,A1 (qwen3:8b),B1 (qwen3:8b),two-sided,100,0.54,0.42,22,10,0.0501,0.12,0.010 to 0.230,0.4008
+as rated,H2a,M3 spurious claims (traps),P (qwen3:8b),A1 (qwen3:8b),two-sided,29,0.31,0.724,1,13,0.0018,-0.414,-0.621 to -0.207,0.0201
+as rated,H2b,M3 spurious claims (traps),P (qwen3:8b),A2 (qwen3:8b),two-sided,29,0.31,0.517,3,9,0.146,-0.207,-0.414 to 0.000,1.0
+as rated,H3,"M1 accuracy, P small vs B1 medium",P (qwen3:4b-instruct),B1 (qwen3:8b),less,100,0.57,0.42,29,14,0.9931,0.15,0.020 to 0.280,1.0
+contradictory rows left out,H1,M1 accuracy,A1 (qwen3:4b-instruct),B1 (qwen3:4b-instruct),two-sided,95,0.526,0.347,28,11,0.0095,0.179,0.053 to 0.305,0.0948
+contradictory rows left out,H2a,M3 spurious claims (traps),P (qwen3:4b-instruct),A1 (qwen3:4b-instruct),two-sided,25,0.28,0.44,1,5,0.2188,-0.16,-0.360 to 0.000,1.0
+contradictory rows left out,H2b,M3 spurious claims (traps),P (qwen3:4b-instruct),A2 (qwen3:4b-instruct),two-sided,25,0.24,0.32,2,4,0.6875,-0.08,-0.280 to 0.120,1.0
+contradictory rows left out,H1,M1 accuracy,A1 (qwen3:8b),B1 (qwen3:8b),two-sided,93,0.538,0.387,22,8,0.0161,0.151,0.043 to 0.258,0.1451
+contradictory rows left out,H2a,M3 spurious claims (traps),P (qwen3:8b),A1 (qwen3:8b),two-sided,23,0.217,0.652,1,11,0.0063,-0.435,-0.652 to -0.217,0.0698
+contradictory rows left out,H2b,M3 spurious claims (traps),P (qwen3:8b),A2 (qwen3:8b),two-sided,22,0.273,0.409,2,5,0.4531,-0.136,-0.364 to 0.091,1.0
+contradictory rows left out,H3,"M1 accuracy, P small vs B1 medium",P (qwen3:4b-instruct),B1 (qwen3:8b),less,92,0.576,0.38,29,11,0.9989,0.196,0.065 to 0.326,1.0
+"conclusion kept, trap mark dropped",H1,M1 accuracy,A1 (qwen3:4b-instruct),B1 (qwen3:4b-instruct),two-sided,100,0.52,0.35,29,12,0.0115,0.17,0.050 to 0.290,0.1151
+"conclusion kept, trap mark dropped",H2a,M3 spurious claims (traps),P (qwen3:4b-instruct),A1 (qwen3:4b-instruct),two-sided,29,0.241,0.379,1,5,0.2188,-0.138,-0.310 to 0.000,1.0
+"conclusion kept, trap mark dropped",H2b,M3 spurious claims (traps),P (qwen3:4b-instruct),A2 (qwen3:4b-instruct),two-sided,29,0.241,0.276,3,4,1.0,-0.034,-0.207 to 0.138,1.0
+"conclusion kept, trap mark dropped",H1,M1 accuracy,A1 (qwen3:8b),B1 (qwen3:8b),two-sided,100,0.54,0.42,22,10,0.0501,0.12,0.010 to 0.230,0.4008
+"conclusion kept, trap mark dropped",H2a,M3 spurious claims (traps),P (qwen3:8b),A1 (qwen3:8b),two-sided,29,0.207,0.621,2,14,0.0042,-0.414,-0.621 to -0.172,0.046
+"conclusion kept, trap mark dropped",H2b,M3 spurious claims (traps),P (qwen3:8b),A2 (qwen3:8b),two-sided,29,0.207,0.345,2,6,0.2891,-0.138,-0.345 to 0.034,1.0
+"conclusion kept, trap mark dropped",H3,"M1 accuracy, P small vs B1 medium",P (qwen3:4b-instruct),B1 (qwen3:8b),less,100,0.57,0.42,29,14,0.9931,0.15,0.020 to 0.280,1.0
+"trap mark kept, conclusion dropped",H1,M1 accuracy,A1 (qwen3:4b-instruct),B1 (qwen3:4b-instruct),two-sided,100,0.51,0.33,29,11,0.0064,0.18,0.060 to 0.300,0.0643
+"trap mark kept, conclusion dropped",H2a,M3 spurious claims (traps),P (qwen3:4b-instruct),A1 (qwen3:4b-instruct),two-sided,29,0.31,0.448,3,7,0.3438,-0.138,-0.345 to 0.069,1.0
+"trap mark kept, conclusion dropped",H2b,M3 spurious claims (traps),P (qwen3:4b-instruct),A2 (qwen3:4b-instruct),two-sided,29,0.31,0.345,4,5,1.0,-0.034,-0.241 to 0.172,1.0
+"trap mark kept, conclusion dropped",H1,M1 accuracy,A1 (qwen3:8b),B1 (qwen3:8b),two-sided,100,0.52,0.36,24,8,0.007,0.16,0.060 to 0.270,0.0643
+"trap mark kept, conclusion dropped",H2a,M3 spurious claims (traps),P (qwen3:8b),A1 (qwen3:8b),two-sided,29,0.31,0.724,1,13,0.0018,-0.414,-0.621 to -0.207,0.0201
+"trap mark kept, conclusion dropped",H2b,M3 spurious claims (traps),P (qwen3:8b),A2 (qwen3:8b),two-sided,29,0.31,0.517,3,9,0.146,-0.207,-0.414 to 0.000,1.0
+"trap mark kept, conclusion dropped",H3,"M1 accuracy, P small vs B1 medium",P (qwen3:4b-instruct),B1 (qwen3:8b),less,100,0.56,0.36,32,12,0.9994,0.2,0.080 to 0.320,1.0

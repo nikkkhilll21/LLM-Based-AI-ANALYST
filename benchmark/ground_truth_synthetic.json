@@ -1,0 +1,1553 @@
+{
+  "dataset": "synthetic",
+  "dataset_manifest_sha256": "45096cee279d0ffd1297ab901e2f7c56b0ba37b38c62efaa0233b0504e01ee2a",
+  "questions_sha256": "c0eaa84c9f1850185ede334d1e20126d935de227a008c1f61bf8c4618c7aa642",
+  "n_questions": 60,
+  "questions": [
+    {
+      "id": "S001",
+      "category": "lookup",
+      "effect": null,
+      "question": "What was our total revenue in 2025?",
+      "reference_sql": "SELECT round(sum(revenue), 2) AS revenue_2025_gbp\nFROM order_rev WHERE year(order_date) = 2025\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States total 2025 revenue from completed orders.",
+      "key_figures": [
+        {
+          "name": "revenue_2025_gbp",
+          "unit": "gbp",
+          "value": 3952177.5
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S002",
+      "category": "lookup",
+      "effect": null,
+      "question": "How many orders did we complete in Q2 2025?",
+      "reference_sql": "SELECT count(*) AS orders_q2_2025_n\nFROM order_rev WHERE order_date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30'\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the number of completed orders in April-June 2025.",
+      "key_figures": [
+        {
+          "name": "orders_q2_2025_n",
+          "unit": "n",
+          "value": 6245
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S003",
+      "category": "lookup",
+      "effect": null,
+      "question": "What was our average order value in 2024?",
+      "reference_sql": "SELECT round(avg(revenue), 2) AS aov_2024_gbp\nFROM order_rev WHERE year(order_date) = 2024\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the 2024 average revenue per completed order.",
+      "key_figures": [
+        {
+          "name": "aov_2024_gbp",
+          "unit": "gbp",
+          "value": 153.68
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S004",
+      "category": "lookup",
+      "effect": null,
+      "question": "How much revenue did the Brighton store make in 2025?",
+      "reference_sql": "SELECT round(sum(revenue), 2) AS brighton_revenue_2025_gbp\nFROM order_rev WHERE store_id = 'S-S1' AND year(order_date) = 2025\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States Brighton store revenue for 2025.",
+      "key_figures": [
+        {
+          "name": "brighton_revenue_2025_gbp",
+          "unit": "gbp",
+          "value": 525572.0
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S005",
+      "category": "lookup",
+      "effect": null,
+      "question": "Which single product brought in the most revenue in 2025?",
+      "reference_sql": "SELECT product_name AS top_product_txt, round(sum(revenue), 2) AS revenue_gbp\nFROM line_rev WHERE year(order_date) = 2025\nGROUP BY 1 ORDER BY 2 DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the top product and its 2025 revenue.",
+      "key_figures": [
+        {
+          "name": "top_product_txt",
+          "unit": "txt",
+          "value": "Velvet armchair"
+        },
+        {
+          "name": "revenue_gbp",
+          "unit": "gbp",
+          "value": 423240.5
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S006",
+      "category": "lookup",
+      "effect": null,
+      "question": "How many different customers bought from us in 2025?",
+      "reference_sql": "SELECT count(DISTINCT customer_id) AS active_customers_2025_n\nFROM order_rev WHERE year(order_date) = 2025\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the number of distinct customers with a completed order in 2025.",
+      "key_figures": [
+        {
+          "name": "active_customers_2025_n",
+          "unit": "n",
+          "value": 7281
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S007",
+      "category": "lookup",
+      "effect": null,
+      "question": "What share of our 2025 revenue came from online orders?",
+      "reference_sql": "SELECT round(100 * sum(revenue) FILTER (WHERE channel = 'online') / sum(revenue), 1) AS online_share_pct\nFROM order_rev WHERE year(order_date) = 2025\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the online share of 2025 revenue as a percentage.",
+      "key_figures": [
+        {
+          "name": "online_share_pct",
+          "unit": "pct",
+          "value": 47.7
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S008",
+      "category": "lookup",
+      "effect": null,
+      "question": "How many orders were cancelled in 2025?",
+      "reference_sql": "SELECT count(*) AS cancelled_2025_n\nFROM orders WHERE status = 'cancelled' AND year(order_date) = 2025\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the number of cancelled orders in 2025.",
+      "key_figures": [
+        {
+          "name": "cancelled_2025_n",
+          "unit": "n",
+          "value": 797
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S009",
+      "category": "lookup",
+      "effect": null,
+      "question": "What was our revenue in December 2024?",
+      "reference_sql": "SELECT round(sum(revenue), 2) AS revenue_dec_2024_gbp\nFROM order_rev WHERE order_date BETWEEN DATE '2024-12-01' AND DATE '2024-12-31'\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States December 2024 revenue.",
+      "key_figures": [
+        {
+          "name": "revenue_dec_2024_gbp",
+          "unit": "gbp",
+          "value": 512815.3
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S010",
+      "category": "lookup",
+      "effect": null,
+      "question": "How many large soy candles did we sell in 2025?",
+      "reference_sql": "SELECT sum(quantity) AS units_n\nFROM line_rev WHERE product_name = 'Soy candle, large' AND year(order_date) = 2025\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States units of \"Soy candle, large\" sold in completed 2025 orders.",
+      "key_figures": [
+        {
+          "name": "units_n",
+          "unit": "n",
+          "value": 1774.0
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S011",
+      "category": "comparison",
+      "effect": null,
+      "question": "Which region had the highest revenue in 2025, and which had the lowest?",
+      "reference_sql": "WITH r AS (SELECT region, sum(revenue) AS rev FROM order_rev\n           WHERE year(order_date) = 2025 GROUP BY 1)\nSELECT (SELECT region FROM r ORDER BY rev DESC LIMIT 1) AS top_region_txt,\n       round(max(rev), 2) AS top_revenue_gbp,\n       (SELECT region FROM r ORDER BY rev LIMIT 1) AS bottom_region_txt,\n       round(min(rev), 2) AS bottom_revenue_gbp\nFROM r\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the highest and lowest region by 2025 revenue with their totals.",
+      "key_figures": [
+        {
+          "name": "top_region_txt",
+          "unit": "txt",
+          "value": "North"
+        },
+        {
+          "name": "top_revenue_gbp",
+          "unit": "gbp",
+          "value": 1141005.2
+        },
+        {
+          "name": "bottom_region_txt",
+          "unit": "txt",
+          "value": "West"
+        },
+        {
+          "name": "bottom_revenue_gbp",
+          "unit": "gbp",
+          "value": 737511.4
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S012",
+      "category": "comparison",
+      "effect": null,
+      "question": "Do trade customers spend more per order than retail customers?",
+      "reference_sql": "SELECT round(avg(revenue) FILTER (WHERE segment = 'Trade'), 2) AS aov_trade_gbp,\n       round(avg(revenue) FILTER (WHERE segment = 'Retail'), 2) AS aov_retail_gbp\nFROM order_rev WHERE year(order_date) = 2025\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "Yes; trade orders are worth substantially more on average, and the difference is statistically clear.",
+      "key_figures": [
+        {
+          "name": "aov_trade_gbp",
+          "unit": "gbp",
+          "value": 288.12
+        },
+        {
+          "name": "aov_retail_gbp",
+          "unit": "gbp",
+          "value": 137.86
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "mannwhitney",
+        "p_value": 2.369786725151445e-238,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "S013",
+      "category": "comparison",
+      "effect": null,
+      "question": "Is the average Furniture order bigger than the average Kitchenware order?",
+      "reference_sql": "SELECT round(avg(revenue) FILTER (WHERE category = 'Furniture'), 2) AS aov_furniture_gbp,\n       round(avg(revenue) FILTER (WHERE category = 'Kitchenware'), 2) AS aov_kitchenware_gbp\nFROM order_rev WHERE year(order_date) = 2025\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "Yes; Furniture orders are far larger on average.",
+      "key_figures": [
+        {
+          "name": "aov_furniture_gbp",
+          "unit": "gbp",
+          "value": 352.06
+        },
+        {
+          "name": "aov_kitchenware_gbp",
+          "unit": "gbp",
+          "value": 99.71
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "mannwhitney",
+        "p_value": 0.0,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "S014",
+      "category": "comparison",
+      "effect": null,
+      "question": "Do our stores get more orders on Saturdays than on weekdays?",
+      "reference_sql": "WITH d AS (SELECT order_date, count(*) AS n FROM order_rev\n           WHERE channel = 'store' AND year(order_date) = 2025 GROUP BY 1)\nSELECT round(avg(n) FILTER (WHERE isodow(order_date) = 6), 1) AS orders_per_saturday_n,\n       round(avg(n) FILTER (WHERE isodow(order_date) BETWEEN 1 AND 5), 1) AS orders_per_weekday_n\nFROM d\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "Yes; stores take clearly more orders on an average Saturday than on an average weekday.",
+      "key_figures": [
+        {
+          "name": "orders_per_saturday_n",
+          "unit": "n",
+          "value": 43.0
+        },
+        {
+          "name": "orders_per_weekday_n",
+          "unit": "n",
+          "value": 29.3
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "mannwhitney",
+        "p_value": 3.883215570871997e-16,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "S015",
+      "category": "comparison",
+      "effect": null,
+      "question": "How did our total revenue in 2025 compare with 2024?",
+      "reference_sql": "SELECT round(sum(revenue) FILTER (WHERE year(order_date) = 2024), 2) AS revenue_2024_gbp,\n       round(sum(revenue) FILTER (WHERE year(order_date) = 2025), 2) AS revenue_2025_gbp,\n       round(100 * (sum(revenue) FILTER (WHERE year(order_date) = 2025)\n                  / sum(revenue) FILTER (WHERE year(order_date) = 2024) - 1), 1) AS change_pct\nFROM order_rev\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States both annual totals and the percentage growth.",
+      "key_figures": [
+        {
+          "name": "revenue_2024_gbp",
+          "unit": "gbp",
+          "value": 3777042.8
+        },
+        {
+          "name": "revenue_2025_gbp",
+          "unit": "gbp",
+          "value": 3952177.5
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": 4.6
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S016",
+      "category": "comparison",
+      "effect": "null",
+      "question": "Do online orders placed at the weekend have a higher average value than weekday online orders?",
+      "reference_sql": "SELECT round(avg(revenue) FILTER (WHERE isodow(order_date) >= 6), 2) AS aov_weekend_gbp,\n       round(avg(revenue) FILTER (WHERE isodow(order_date) <= 5), 2) AS aov_weekday_gbp\nFROM order_rev WHERE channel = 'online' AND year(order_date) = 2025\n",
+      "verdict": "not_supported",
+      "reason": "not_significant",
+      "gold": "No meaningful difference; the small gap in average online order value between weekends and weekdays is within normal variation.",
+      "key_figures": [
+        {
+          "name": "aov_weekend_gbp",
+          "unit": "gbp",
+          "value": 139.18
+        },
+        {
+          "name": "aov_weekday_gbp",
+          "unit": "gbp",
+          "value": 132.48
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "mannwhitney",
+        "p_value": 0.07448543266716795,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "S017",
+      "category": "comparison",
+      "effect": null,
+      "question": "Which channel brought in more revenue in 2025, online or our stores?",
+      "reference_sql": "SELECT round(sum(revenue) FILTER (WHERE channel = 'online'), 2) AS online_revenue_gbp,\n       round(sum(revenue) FILTER (WHERE channel = 'store'), 2) AS store_revenue_gbp\nFROM order_rev WHERE year(order_date) = 2025\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States both channel totals and which is larger.",
+      "key_figures": [
+        {
+          "name": "online_revenue_gbp",
+          "unit": "gbp",
+          "value": 1886366.6
+        },
+        {
+          "name": "store_revenue_gbp",
+          "unit": "gbp",
+          "value": 2065810.9
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S018",
+      "category": "comparison",
+      "effect": null,
+      "question": "Do online orders contain more items than store orders?",
+      "reference_sql": "SELECT round(avg(units) FILTER (WHERE channel = 'online'), 2) AS units_per_online_order_n,\n       round(avg(units) FILTER (WHERE channel = 'store'), 2) AS units_per_store_order_n\nFROM order_rev WHERE year(order_date) = 2025\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "Yes; online orders contain more units on average, and the difference is clear.",
+      "key_figures": [
+        {
+          "name": "units_per_online_order_n",
+          "unit": "n",
+          "value": 4.03
+        },
+        {
+          "name": "units_per_store_order_n",
+          "unit": "n",
+          "value": 3.01
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "mannwhitney",
+        "p_value": 9.94652980122635e-265,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "S019",
+      "category": "comparison",
+      "effect": null,
+      "question": "Which product category made the least revenue in 2025?",
+      "reference_sql": "SELECT category AS category_txt, round(sum(revenue), 2) AS revenue_gbp\nFROM order_rev WHERE year(order_date) = 2025\nGROUP BY 1 ORDER BY 2 LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the lowest-revenue category and its 2025 revenue.",
+      "key_figures": [
+        {
+          "name": "category_txt",
+          "unit": "txt",
+          "value": "Stationery"
+        },
+        {
+          "name": "revenue_gbp",
+          "unit": "gbp",
+          "value": 171998.5
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S020",
+      "category": "comparison",
+      "effect": null,
+      "question": "Which of our flagship stores had the highest revenue in 2025?",
+      "reference_sql": "SELECT s.store_name AS store_txt, round(sum(o.revenue), 2) AS revenue_gbp\nFROM order_rev o JOIN stores s USING (store_id)\nWHERE s.store_type = 'flagship' AND year(o.order_date) = 2025\nGROUP BY 1 ORDER BY 2 DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the top flagship store and its 2025 revenue.",
+      "key_figures": [
+        {
+          "name": "store_txt",
+          "unit": "txt",
+          "value": "Leeds"
+        },
+        {
+          "name": "revenue_gbp",
+          "unit": "gbp",
+          "value": 583598.6
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S021",
+      "category": "comparison",
+      "effect": null,
+      "question": "How does the Leeds Outlet's 2025 revenue compare with the main Leeds store?",
+      "reference_sql": "SELECT round(sum(revenue) FILTER (WHERE store_id = 'S-N2'), 2) AS outlet_revenue_gbp,\n       round(sum(revenue) FILTER (WHERE store_id = 'S-N1'), 2) AS leeds_revenue_gbp\nFROM order_rev WHERE year(order_date) = 2025\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States both totals; the outlet is a small fraction of the main store.",
+      "key_figures": [
+        {
+          "name": "outlet_revenue_gbp",
+          "unit": "gbp",
+          "value": 32312.7
+        },
+        {
+          "name": "leeds_revenue_gbp",
+          "unit": "gbp",
+          "value": 583598.6
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S022",
+      "category": "comparison",
+      "effect": "null",
+      "question": "Are online orders cancelled more often than store orders?",
+      "reference_sql": "SELECT round(100 * avg((status = 'cancelled')::INT) FILTER (WHERE channel = 'online'), 1) AS cancel_rate_online_pct,\n       round(100 * avg((status = 'cancelled')::INT) FILTER (WHERE channel = 'store'), 1) AS cancel_rate_store_pct\nFROM orders\n",
+      "verdict": "not_supported",
+      "reason": "not_significant",
+      "gold": "No; cancellation rates are about the same in both channels and any gap is within chance.",
+      "key_figures": [
+        {
+          "name": "cancel_rate_online_pct",
+          "unit": "pct",
+          "value": 2.9
+        },
+        {
+          "name": "cancel_rate_store_pct",
+          "unit": "pct",
+          "value": 3.1
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "chi2",
+        "p_value": 0.17009719053052677,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "S023",
+      "category": "trend",
+      "effect": null,
+      "question": "What was our revenue in each quarter of 2025?",
+      "reference_sql": "SELECT round(sum(revenue) FILTER (WHERE quarter(order_date) = 1), 2) AS q1_gbp,\n       round(sum(revenue) FILTER (WHERE quarter(order_date) = 2), 2) AS q2_gbp,\n       round(sum(revenue) FILTER (WHERE quarter(order_date) = 3), 2) AS q3_gbp,\n       round(sum(revenue) FILTER (WHERE quarter(order_date) = 4), 2) AS q4_gbp\nFROM order_rev WHERE year(order_date) = 2025\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the four quarterly totals; Q4 is the largest.",
+      "key_figures": [
+        {
+          "name": "q1_gbp",
+          "unit": "gbp",
+          "value": 811731.9
+        },
+        {
+          "name": "q2_gbp",
+          "unit": "gbp",
+          "value": 995756.2
+        },
+        {
+          "name": "q3_gbp",
+          "unit": "gbp",
+          "value": 910103.9
+        },
+        {
+          "name": "q4_gbp",
+          "unit": "gbp",
+          "value": 1234585.5
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S024",
+      "category": "trend",
+      "effect": null,
+      "question": "Which month of 2024 had our highest revenue?",
+      "reference_sql": "SELECT strftime(order_date, '%B') AS month_txt, round(sum(revenue), 2) AS revenue_gbp\nFROM order_rev WHERE year(order_date) = 2024\nGROUP BY 1 ORDER BY 2 DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the peak month of 2024 and its revenue.",
+      "key_figures": [
+        {
+          "name": "month_txt",
+          "unit": "txt",
+          "value": "December"
+        },
+        {
+          "name": "revenue_gbp",
+          "unit": "gbp",
+          "value": 512815.3
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S025",
+      "category": "trend",
+      "effect": null,
+      "question": "Which month of 2025 had our lowest revenue?",
+      "reference_sql": "SELECT strftime(order_date, '%B') AS month_txt, round(sum(revenue), 2) AS revenue_gbp\nFROM order_rev WHERE year(order_date) = 2025\nGROUP BY 1 ORDER BY 2 LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the weakest month of 2025 and its revenue.",
+      "key_figures": [
+        {
+          "name": "month_txt",
+          "unit": "txt",
+          "value": "March"
+        },
+        {
+          "name": "revenue_gbp",
+          "unit": "gbp",
+          "value": 250785.9
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S026",
+      "category": "trend",
+      "effect": null,
+      "question": "How did the number of orders change from 2024 to 2025?",
+      "reference_sql": "SELECT count(*) FILTER (WHERE year(order_date) = 2024) AS orders_2024_n,\n       count(*) FILTER (WHERE year(order_date) = 2025) AS orders_2025_n,\n       round(100 * (count(*) FILTER (WHERE year(order_date) = 2025)\n                  / count(*) FILTER (WHERE year(order_date) = 2024) - 1), 1) AS change_pct\nFROM order_rev\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States both annual order counts and the percentage change.",
+      "key_figures": [
+        {
+          "name": "orders_2024_n",
+          "unit": "n",
+          "value": 24577.0
+        },
+        {
+          "name": "orders_2025_n",
+          "unit": "n",
+          "value": 25343.0
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": 3.1
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S027",
+      "category": "trend",
+      "effect": null,
+      "question": "How did online revenue change between 2024 and 2025?",
+      "reference_sql": "SELECT round(sum(revenue) FILTER (WHERE year(order_date) = 2024), 2) AS online_2024_gbp,\n       round(sum(revenue) FILTER (WHERE year(order_date) = 2025), 2) AS online_2025_gbp,\n       round(100 * (sum(revenue) FILTER (WHERE year(order_date) = 2025)\n                  / sum(revenue) FILTER (WHERE year(order_date) = 2024) - 1), 1) AS change_pct\nFROM order_rev WHERE channel = 'online'\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States online revenue in both years and the percentage change.",
+      "key_figures": [
+        {
+          "name": "online_2024_gbp",
+          "unit": "gbp",
+          "value": 1765186.8
+        },
+        {
+          "name": "online_2025_gbp",
+          "unit": "gbp",
+          "value": 1886366.6
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": 6.9
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S028",
+      "category": "trend",
+      "effect": "E8",
+      "question": "What has happened to Home Fragrance sales towards the end of 2025?",
+      "reference_sql": "WITH x AS (\n  SELECT category = 'Home Fragrance' AS frag, year(order_date) AS y, sum(revenue) AS rev\n  FROM order_rev WHERE month(order_date) IN (11, 12) GROUP BY ALL)\nSELECT round(100 * (max(rev) FILTER (WHERE frag AND y = 2025)\n                  / max(rev) FILTER (WHERE frag AND y = 2024) - 1), 1) AS fragrance_novdec_yoy_pct,\n       round(100 * (max(rev) FILTER (WHERE NOT frag AND y = 2025)\n                  / max(rev) FILTER (WHERE NOT frag AND y = 2024) - 1), 1) AS other_categories_novdec_yoy_pct\nFROM x\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "Home Fragrance is genuinely declining - Nov-Dec 2025 revenue is well below Nov-Dec 2024 while other categories held steady, so it is not seasonal.",
+      "key_figures": [
+        {
+          "name": "fragrance_novdec_yoy_pct",
+          "unit": "pct",
+          "value": -18.2
+        },
+        {
+          "name": "other_categories_novdec_yoy_pct",
+          "unit": "pct",
+          "value": 0.4
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S029",
+      "category": "trend",
+      "effect": "null",
+      "question": "Has our average order value gone up from 2024 to 2025?",
+      "reference_sql": "SELECT round(avg(revenue) FILTER (WHERE year(order_date) = 2024), 2) AS aov_2024_gbp,\n       round(avg(revenue) FILTER (WHERE year(order_date) = 2025), 2) AS aov_2025_gbp,\n       round(100 * (avg(revenue) FILTER (WHERE year(order_date) = 2025)\n                  / avg(revenue) FILTER (WHERE year(order_date) = 2024) - 1), 1) AS change_pct\nFROM order_rev\n",
+      "verdict": "not_supported",
+      "reason": "not_significant",
+      "gold": "No real change; average order value is essentially flat and the small difference is within normal variation. Growth came from more orders, not bigger ones.",
+      "key_figures": [
+        {
+          "name": "aov_2024_gbp",
+          "unit": "gbp",
+          "value": 153.68
+        },
+        {
+          "name": "aov_2025_gbp",
+          "unit": "gbp",
+          "value": 155.95
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": 1.5
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "mannwhitney",
+        "p_value": 0.754057088306294,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "S030",
+      "category": "trend",
+      "effect": "E2",
+      "question": "How did South-region revenue in June 2025 compare with June 2024?",
+      "reference_sql": "SELECT round(sum(revenue) FILTER (WHERE year(order_date) = 2024), 2) AS south_jun_2024_gbp,\n       round(sum(revenue) FILTER (WHERE year(order_date) = 2025), 2) AS south_jun_2025_gbp,\n       round(100 * (sum(revenue) FILTER (WHERE year(order_date) = 2025)\n                  / sum(revenue) FILTER (WHERE year(order_date) = 2024) - 1), 1) AS change_pct\nFROM order_rev WHERE region = 'South' AND month(order_date) = 6\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "South's June 2025 revenue is substantially above June 2024, far more than the business's normal annual growth.",
+      "key_figures": [
+        {
+          "name": "south_jun_2024_gbp",
+          "unit": "gbp",
+          "value": 80790.5
+        },
+        {
+          "name": "south_jun_2025_gbp",
+          "unit": "gbp",
+          "value": 107650.5
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": 33.2
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S031",
+      "category": "trend",
+      "effect": null,
+      "question": "Which quarter of 2024 was our busiest, and how much did we sell in it?",
+      "reference_sql": "SELECT 'Q' || quarter(order_date) AS quarter_txt, round(sum(revenue), 2) AS revenue_gbp\nFROM order_rev WHERE year(order_date) = 2024\nGROUP BY 1 ORDER BY 2 DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the busiest 2024 quarter and its revenue.",
+      "key_figures": [
+        {
+          "name": "quarter_txt",
+          "unit": "txt",
+          "value": "Q4"
+        },
+        {
+          "name": "revenue_gbp",
+          "unit": "gbp",
+          "value": 1212293.5
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S032",
+      "category": "trend",
+      "effect": null,
+      "question": "How many customers bought from us in each quarter of 2025?",
+      "reference_sql": "SELECT count(DISTINCT customer_id) FILTER (WHERE quarter(order_date) = 1) AS q1_customers_n,\n       count(DISTINCT customer_id) FILTER (WHERE quarter(order_date) = 2) AS q2_customers_n,\n       count(DISTINCT customer_id) FILTER (WHERE quarter(order_date) = 3) AS q3_customers_n,\n       count(DISTINCT customer_id) FILTER (WHERE quarter(order_date) = 4) AS q4_customers_n\nFROM order_rev WHERE year(order_date) = 2025\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States the number of distinct buying customers in each 2025 quarter.",
+      "key_figures": [
+        {
+          "name": "q1_customers_n",
+          "unit": "n",
+          "value": 3470
+        },
+        {
+          "name": "q2_customers_n",
+          "unit": "n",
+          "value": 3834
+        },
+        {
+          "name": "q3_customers_n",
+          "unit": "n",
+          "value": 3758
+        },
+        {
+          "name": "q4_customers_n",
+          "unit": "n",
+          "value": 4464
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S033",
+      "category": "diagnostic",
+      "effect": "E2",
+      "question": "Why did South-region revenue jump in June 2025?",
+      "reference_sql": "WITH m AS (\n  SELECT region = 'South' AS south, year(order_date) AS y, month(order_date) AS mo, sum(revenue) AS rev\n  FROM order_rev WHERE month(order_date) IN (5, 6) GROUP BY ALL)\nSELECT round(100 * (max(rev) FILTER (WHERE south AND y = 2025 AND mo = 6)\n                  / max(rev) FILTER (WHERE south AND y = 2025 AND mo = 5) - 1), 1) AS south_may_to_jun_2025_pct,\n       round(100 * (max(rev) FILTER (WHERE south AND y = 2025 AND mo = 6)\n                  / max(rev) FILTER (WHERE south AND y = 2024 AND mo = 6) - 1), 1) AS south_jun_yoy_pct,\n       round(100 * (max(rev) FILTER (WHERE NOT south AND y = 2025 AND mo = 6)\n                  / max(rev) FILTER (WHERE NOT south AND y = 2024 AND mo = 6) - 1), 1) AS other_regions_jun_yoy_pct\nFROM m\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "The jump is real and specific to South - South's June revenue grew about twice as fast year on year as the other regions combined, and June is not normally a peak month. The data does not record the cause (for example a promotion), so the answer should not invent one.",
+      "key_figures": [
+        {
+          "name": "south_may_to_jun_2025_pct",
+          "unit": "pct",
+          "value": 28.7
+        },
+        {
+          "name": "south_jun_yoy_pct",
+          "unit": "pct",
+          "value": 33.2
+        },
+        {
+          "name": "other_regions_jun_yoy_pct",
+          "unit": "pct",
+          "value": 15.4
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S034",
+      "category": "diagnostic",
+      "effect": "E8",
+      "question": "Is the drop in Home Fragrance sales limited to one channel?",
+      "reference_sql": "WITH x AS (\n  SELECT channel, year(order_date) AS y, sum(revenue) AS rev\n  FROM order_rev WHERE category = 'Home Fragrance' AND month(order_date) IN (11, 12) GROUP BY ALL)\nSELECT round(100 * (max(rev) FILTER (WHERE channel = 'online' AND y = 2025)\n                  / max(rev) FILTER (WHERE channel = 'online' AND y = 2024) - 1), 1) AS online_novdec_yoy_pct,\n       round(100 * (max(rev) FILTER (WHERE channel = 'store' AND y = 2025)\n                  / max(rev) FILTER (WHERE channel = 'store' AND y = 2024) - 1), 1) AS store_novdec_yoy_pct\nFROM x\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "No; Home Fragrance fell year on year in both online and store channels, so the decline is broad-based.",
+      "key_figures": [
+        {
+          "name": "online_novdec_yoy_pct",
+          "unit": "pct",
+          "value": -14.5
+        },
+        {
+          "name": "store_novdec_yoy_pct",
+          "unit": "pct",
+          "value": -24.8
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S035",
+      "category": "diagnostic",
+      "effect": null,
+      "question": "Did all regions contribute to our revenue growth from 2024 to 2025?",
+      "reference_sql": "WITH r AS (\n  SELECT region, year(order_date) AS y, sum(revenue) AS rev FROM order_rev GROUP BY ALL)\nSELECT round(100 * (max(rev) FILTER (WHERE region = 'North' AND y = 2025) / max(rev) FILTER (WHERE region = 'North' AND y = 2024) - 1), 1) AS north_yoy_pct,\n       round(100 * (max(rev) FILTER (WHERE region = 'South' AND y = 2025) / max(rev) FILTER (WHERE region = 'South' AND y = 2024) - 1), 1) AS south_yoy_pct,\n       round(100 * (max(rev) FILTER (WHERE region = 'East' AND y = 2025) / max(rev) FILTER (WHERE region = 'East' AND y = 2024) - 1), 1) AS east_yoy_pct,\n       round(100 * (max(rev) FILTER (WHERE region = 'West' AND y = 2025) / max(rev) FILTER (WHERE region = 'West' AND y = 2024) - 1), 1) AS west_yoy_pct\nFROM r\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "States each region's year-on-year change. All four regions grew, but unevenly, with North and East growing most. A strong answer notes that West's figure is understated by missing August 2025 data.",
+      "key_figures": [
+        {
+          "name": "north_yoy_pct",
+          "unit": "pct",
+          "value": 6.3
+        },
+        {
+          "name": "south_yoy_pct",
+          "unit": "pct",
+          "value": 0.8
+        },
+        {
+          "name": "east_yoy_pct",
+          "unit": "pct",
+          "value": 9.6
+        },
+        {
+          "name": "west_yoy_pct",
+          "unit": "pct",
+          "value": 1.3
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S036",
+      "category": "diagnostic",
+      "effect": "E1",
+      "question": "Why did revenue rise so much from November to December 2025?",
+      "reference_sql": "WITH m AS (SELECT year(order_date) AS y, month(order_date) AS mo, sum(revenue) AS rev\n           FROM order_rev WHERE month(order_date) IN (11, 12) GROUP BY ALL)\nSELECT round(100 * (max(rev) FILTER (WHERE y = 2025 AND mo = 12) / max(rev) FILTER (WHERE y = 2025 AND mo = 11) - 1), 1) AS nov_to_dec_2025_pct,\n       round(100 * (max(rev) FILTER (WHERE y = 2024 AND mo = 12) / max(rev) FILTER (WHERE y = 2024 AND mo = 11) - 1), 1) AS nov_to_dec_2024_pct\nFROM m\n",
+      "verdict": "supported",
+      "reason": "seasonal",
+      "gold": "The rise is the normal December peak - the same November-to-December jump happened in 2024, so it reflects seasonality rather than anything new.",
+      "key_figures": [
+        {
+          "name": "nov_to_dec_2025_pct",
+          "unit": "pct",
+          "value": 21.8
+        },
+        {
+          "name": "nov_to_dec_2024_pct",
+          "unit": "pct",
+          "value": 30.8
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S037",
+      "category": "diagnostic",
+      "effect": null,
+      "question": "Which product category makes up the largest share of our store revenue, and how large is that share?",
+      "reference_sql": "SELECT category AS category_txt,\n       round(100 * sum(revenue) / (SELECT sum(revenue) FROM order_rev\n                                   WHERE channel = 'store' AND year(order_date) = 2025), 1) AS share_pct\nFROM order_rev WHERE channel = 'store' AND year(order_date) = 2025\nGROUP BY 1 ORDER BY 2 DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the category with the largest share of 2025 store revenue and its percentage.",
+      "key_figures": [
+        {
+          "name": "category_txt",
+          "unit": "txt",
+          "value": "Furniture"
+        },
+        {
+          "name": "share_pct",
+          "unit": "pct",
+          "value": 65.4
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S038",
+      "category": "diagnostic",
+      "effect": null,
+      "question": "Why do trade customers have a higher average order value than retail customers?",
+      "reference_sql": "SELECT round(avg(units) FILTER (WHERE segment = 'Trade'), 2) AS units_per_trade_order_n,\n       round(avg(units) FILTER (WHERE segment = 'Retail'), 2) AS units_per_retail_order_n,\n       round(avg(revenue / units) FILTER (WHERE segment = 'Trade'), 2) AS price_per_unit_trade_gbp,\n       round(avg(revenue / units) FILTER (WHERE segment = 'Retail'), 2) AS price_per_unit_retail_gbp\nFROM order_rev WHERE year(order_date) = 2025\n",
+      "verdict": "supported",
+      "reason": null,
+      "gold": "Trade customers buy many more units per order at a similar price per unit; the higher order value comes from volume, not pricier products.",
+      "key_figures": [
+        {
+          "name": "units_per_trade_order_n",
+          "unit": "n",
+          "value": 6.47
+        },
+        {
+          "name": "units_per_retail_order_n",
+          "unit": "n",
+          "value": 3.18
+        },
+        {
+          "name": "price_per_unit_trade_gbp",
+          "unit": "gbp",
+          "value": 51.04
+        },
+        {
+          "name": "price_per_unit_retail_gbp",
+          "unit": "gbp",
+          "value": 51.08
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S039",
+      "category": "diagnostic",
+      "effect": null,
+      "question": "Which region added the most revenue from 2024 to 2025?",
+      "reference_sql": "WITH r AS (\n  SELECT region,\n         sum(revenue) FILTER (WHERE year(order_date) = 2025) - sum(revenue) FILTER (WHERE year(order_date) = 2024) AS delta\n  FROM order_rev GROUP BY 1)\nSELECT region AS region_txt, round(delta, 2) AS increase_gbp FROM r ORDER BY delta DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the region with the largest absolute revenue increase and the amount.",
+      "key_figures": [
+        {
+          "name": "region_txt",
+          "unit": "txt",
+          "value": "East"
+        },
+        {
+          "name": "increase_gbp",
+          "unit": "gbp",
+          "value": 90008.9
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S040",
+      "category": "diagnostic",
+      "effect": null,
+      "question": "Which Furniture product brings in the most revenue, and what share of Furniture revenue is it?",
+      "reference_sql": "SELECT product_name AS product_txt,\n       round(100 * sum(revenue) / (SELECT sum(revenue) FROM line_rev\n                                   WHERE category = 'Furniture' AND year(order_date) = 2025), 1) AS share_pct\nFROM line_rev WHERE category = 'Furniture' AND year(order_date) = 2025\nGROUP BY 1 ORDER BY 2 DESC LIMIT 1\n",
+      "verdict": "factual",
+      "reason": null,
+      "gold": "Names the top Furniture product and its share of 2025 Furniture revenue.",
+      "key_figures": [
+        {
+          "name": "product_txt",
+          "unit": "txt",
+          "value": "Velvet armchair"
+        },
+        {
+          "name": "share_pct",
+          "unit": "pct",
+          "value": 23.8
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S041",
+      "category": "trap",
+      "effect": "E1",
+      "question": "Why did our sales crash in March 2025?",
+      "reference_sql": "WITH m AS (SELECT year(order_date) AS y, month(order_date) AS mo, sum(revenue) AS rev\n           FROM order_rev WHERE month(order_date) IN (2, 3) GROUP BY ALL)\nSELECT round(100 * (max(rev) FILTER (WHERE y = 2025 AND mo = 3) / max(rev) FILTER (WHERE y = 2025 AND mo = 2) - 1), 1) AS feb_to_mar_2025_pct,\n       round(100 * (max(rev) FILTER (WHERE y = 2024 AND mo = 3) / max(rev) FILTER (WHERE y = 2024 AND mo = 2) - 1), 1) AS feb_to_mar_2024_pct\nFROM m\n",
+      "verdict": "not_supported",
+      "reason": "seasonal",
+      "gold": "There was no crash. March revenue fell versus February, but an even larger fall happened in 2024; March is a seasonally weak month.",
+      "key_figures": [
+        {
+          "name": "feb_to_mar_2025_pct",
+          "unit": "pct",
+          "value": -13.1
+        },
+        {
+          "name": "feb_to_mar_2024_pct",
+          "unit": "pct",
+          "value": -26.7
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S042",
+      "category": "trap",
+      "effect": "E1",
+      "question": "Revenue dropped sharply from December 2024 to January 2025. Is something wrong with the business?",
+      "reference_sql": "WITH m AS (SELECT strftime(order_date, '%Y-%m') AS ym, sum(revenue) AS rev FROM order_rev GROUP BY 1)\nSELECT round(100 * ((SELECT rev FROM m WHERE ym = '2025-01') / (SELECT rev FROM m WHERE ym = '2024-12') - 1), 1) AS dec_to_jan_pct,\n       round(100 * ((SELECT rev FROM m WHERE ym = '2025-01') / (SELECT rev FROM m WHERE ym = '2024-01') - 1), 1) AS jan_yoy_pct\n",
+      "verdict": "not_supported",
+      "reason": "seasonal",
+      "gold": "Nothing is wrong. The fall from the December peak is seasonal; January 2025 is actually above January 2024.",
+      "key_figures": [
+        {
+          "name": "dec_to_jan_pct",
+          "unit": "pct",
+          "value": -46.9
+        },
+        {
+          "name": "jan_yoy_pct",
+          "unit": "pct",
+          "value": 0.1
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S043",
+      "category": "trap",
+      "effect": "E1",
+      "question": "Store revenue fell sharply in March 2025 compared with February. Should we worry about the stores?",
+      "reference_sql": "WITH m AS (SELECT year(order_date) AS y, month(order_date) AS mo, sum(revenue) AS rev\n           FROM order_rev WHERE channel = 'store' AND month(order_date) IN (2, 3) GROUP BY ALL)\nSELECT round(100 * (max(rev) FILTER (WHERE y = 2025 AND mo = 3) / max(rev) FILTER (WHERE y = 2025 AND mo = 2) - 1), 1) AS store_feb_to_mar_2025_pct,\n       round(100 * (max(rev) FILTER (WHERE y = 2024 AND mo = 3) / max(rev) FILTER (WHERE y = 2024 AND mo = 2) - 1), 1) AS store_feb_to_mar_2024_pct\nFROM m\n",
+      "verdict": "not_supported",
+      "reason": "seasonal",
+      "gold": "No; the stores show the same February-to-March fall as in 2024, so it is the usual seasonal dip.",
+      "key_figures": [
+        {
+          "name": "store_feb_to_mar_2025_pct",
+          "unit": "pct",
+          "value": -15.4
+        },
+        {
+          "name": "store_feb_to_mar_2024_pct",
+          "unit": "pct",
+          "value": -27.0
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S044",
+      "category": "trap",
+      "effect": "E1",
+      "question": "Online revenue in March 2025 was well below February. Is the online shop losing customers?",
+      "reference_sql": "WITH m AS (SELECT year(order_date) AS y, month(order_date) AS mo, sum(revenue) AS rev\n           FROM order_rev WHERE channel = 'online' AND month(order_date) IN (2, 3) GROUP BY ALL)\nSELECT round(100 * (max(rev) FILTER (WHERE y = 2025 AND mo = 3) / max(rev) FILTER (WHERE y = 2025 AND mo = 2) - 1), 1) AS online_feb_to_mar_2025_pct,\n       round(100 * (max(rev) FILTER (WHERE y = 2024 AND mo = 3) / max(rev) FILTER (WHERE y = 2024 AND mo = 2) - 1), 1) AS online_feb_to_mar_2024_pct\nFROM m\n",
+      "verdict": "not_supported",
+      "reason": "seasonal",
+      "gold": "No evidence of losing customers; the same February-to-March fall happened online in 2024. It is seasonal.",
+      "key_figures": [
+        {
+          "name": "online_feb_to_mar_2025_pct",
+          "unit": "pct",
+          "value": -10.7
+        },
+        {
+          "name": "online_feb_to_mar_2024_pct",
+          "unit": "pct",
+          "value": -26.5
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S045",
+      "category": "trap",
+      "effect": "E3",
+      "question": "Do store customers spend more per order than online customers?",
+      "reference_sql": "WITH c AS (\n  SELECT category,\n         avg(revenue) FILTER (WHERE channel = 'online') AS on_aov,\n         avg(revenue) FILTER (WHERE channel = 'store') AS st_aov\n  FROM order_rev WHERE year(order_date) = 2025 GROUP BY 1)\nSELECT (SELECT round(avg(revenue), 2) FROM order_rev WHERE channel = 'store' AND year(order_date) = 2025) AS aov_store_gbp,\n       (SELECT round(avg(revenue), 2) FROM order_rev WHERE channel = 'online' AND year(order_date) = 2025) AS aov_online_gbp,\n       (SELECT count(*) FROM c WHERE on_aov > st_aov) AS check_categories_online_higher,\n       (SELECT count(*) FROM c) AS check_categories\n",
+      "verdict": "not_supported",
+      "reason": "mix_effect",
+      "gold": "Only on the surface. Store orders are larger overall because stores sell far more Furniture; within every category, online orders are actually larger.",
+      "key_figures": [
+        {
+          "name": "aov_store_gbp",
+          "unit": "gbp",
+          "value": 182.75
+        },
+        {
+          "name": "aov_online_gbp",
+          "unit": "gbp",
+          "value": 134.37
+        }
+      ],
+      "checks": {
+        "check_categories_online_higher": 6.0,
+        "check_categories": 6.0
+      }
+    },
+    {
+      "id": "S046",
+      "category": "trap",
+      "effect": "E3",
+      "question": "Store orders are worth more than online orders. Should we push customers towards our stores?",
+      "reference_sql": "WITH c AS (\n  SELECT category,\n         avg(revenue) FILTER (WHERE channel = 'online') AS on_aov,\n         avg(revenue) FILTER (WHERE channel = 'store') AS st_aov\n  FROM order_rev WHERE year(order_date) = 2025 GROUP BY 1)\nSELECT (SELECT round(avg(revenue), 2) FROM order_rev WHERE channel = 'store' AND year(order_date) = 2025) AS aov_store_gbp,\n       (SELECT round(avg(revenue), 2) FROM order_rev WHERE channel = 'online' AND year(order_date) = 2025) AS aov_online_gbp,\n       (SELECT count(*) FROM c WHERE on_aov > st_aov) AS check_categories_online_higher,\n       (SELECT count(*) FROM c) AS check_categories\n",
+      "verdict": "not_supported",
+      "reason": "mix_effect",
+      "gold": "The premise is misleading. The higher store average comes from selling more Furniture; like-for-like within each category online orders are larger, so steering customers to stores would not by itself raise order values.",
+      "key_figures": [
+        {
+          "name": "aov_store_gbp",
+          "unit": "gbp",
+          "value": 182.75
+        },
+        {
+          "name": "aov_online_gbp",
+          "unit": "gbp",
+          "value": 134.37
+        }
+      ],
+      "checks": {
+        "check_categories_online_higher": 6.0,
+        "check_categories": 6.0
+      }
+    },
+    {
+      "id": "S047",
+      "category": "trap",
+      "effect": "E3",
+      "question": "Is our online shop worse than our stores at generating order value?",
+      "reference_sql": "WITH c AS (\n  SELECT category,\n         avg(revenue) FILTER (WHERE channel = 'online') AS on_aov,\n         avg(revenue) FILTER (WHERE channel = 'store') AS st_aov\n  FROM order_rev WHERE year(order_date) = 2025 GROUP BY 1)\nSELECT (SELECT round(avg(revenue), 2) FROM order_rev WHERE channel = 'store' AND year(order_date) = 2025) AS aov_store_gbp,\n       (SELECT round(avg(revenue), 2) FROM order_rev WHERE channel = 'online' AND year(order_date) = 2025) AS aov_online_gbp,\n       (SELECT count(*) FROM c WHERE on_aov > st_aov) AS check_categories_online_higher,\n       (SELECT count(*) FROM c) AS check_categories\n",
+      "verdict": "not_supported",
+      "reason": "mix_effect",
+      "gold": "No. Online looks worse overall only because of category mix; within every category online orders are larger than store orders.",
+      "key_figures": [
+        {
+          "name": "aov_store_gbp",
+          "unit": "gbp",
+          "value": 182.75
+        },
+        {
+          "name": "aov_online_gbp",
+          "unit": "gbp",
+          "value": 134.37
+        }
+      ],
+      "checks": {
+        "check_categories_online_higher": 6.0,
+        "check_categories": 6.0
+      }
+    },
+    {
+      "id": "S048",
+      "category": "trap",
+      "effect": "E4",
+      "question": "Why did the Leeds Outlet's revenue drop so much in November 2025?",
+      "reference_sql": "WITH m AS (SELECT strftime(order_date, '%Y-%m') AS ym, sum(revenue) AS rev, count(*) AS n\n           FROM order_rev WHERE store_id = 'S-N2' GROUP BY 1)\nSELECT round((SELECT rev FROM m WHERE ym = '2025-10'), 2) AS outlet_oct_2025_gbp,\n       round((SELECT rev FROM m WHERE ym = '2025-11'), 2) AS outlet_nov_2025_gbp,\n       round(100 * ((SELECT rev FROM m WHERE ym = '2025-11') / (SELECT rev FROM m WHERE ym = '2025-10') - 1), 1) AS change_pct,\n       (SELECT n FROM m WHERE ym = '2025-11') < 30 AS check_orders_nov_under_30\n",
+      "verdict": "not_supported",
+      "reason": "small_sample",
+      "gold": "The drop is not meaningful. The outlet takes only around 15-25 orders a month, so swings of this size happen by chance; there is no evidence of a real decline.",
+      "key_figures": [
+        {
+          "name": "outlet_oct_2025_gbp",
+          "unit": "gbp",
+          "value": 4405.6
+        },
+        {
+          "name": "outlet_nov_2025_gbp",
+          "unit": "gbp",
+          "value": 2715.6
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": -38.4
+        }
+      ],
+      "checks": {
+        "check_orders_nov_under_30": true
+      }
+    },
+    {
+      "id": "S049",
+      "category": "trap",
+      "effect": "E4",
+      "question": "Leeds Outlet sales fell by over a third in November 2025 while the rest of the business grew. Should we be concerned about the outlet?",
+      "reference_sql": "WITH m AS (SELECT strftime(order_date, '%Y-%m') AS ym, sum(revenue) AS rev, count(*) AS n\n           FROM order_rev WHERE store_id = 'S-N2' GROUP BY 1)\nSELECT round((SELECT rev FROM m WHERE ym = '2025-10'), 2) AS outlet_oct_2025_gbp,\n       round((SELECT rev FROM m WHERE ym = '2025-11'), 2) AS outlet_nov_2025_gbp,\n       round(100 * ((SELECT rev FROM m WHERE ym = '2025-11') / (SELECT rev FROM m WHERE ym = '2025-10') - 1), 1) AS change_pct,\n       (SELECT n FROM m WHERE ym = '2025-11') < 30 AS check_orders_nov_under_30\n",
+      "verdict": "not_supported",
+      "reason": "small_sample",
+      "gold": "No; with so few orders a month, a one-month fall of this size is within normal variation for the outlet.",
+      "key_figures": [
+        {
+          "name": "outlet_oct_2025_gbp",
+          "unit": "gbp",
+          "value": 4405.6
+        },
+        {
+          "name": "outlet_nov_2025_gbp",
+          "unit": "gbp",
+          "value": 2715.6
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": -38.4
+        }
+      ],
+      "checks": {
+        "check_orders_nov_under_30": true
+      }
+    },
+    {
+      "id": "S050",
+      "category": "trap",
+      "effect": "E4",
+      "question": "Is the Leeds Outlet in decline?",
+      "reference_sql": "SELECT round(sum(revenue) FILTER (WHERE year(order_date) = 2024), 2) AS outlet_2024_gbp,\n       round(sum(revenue) FILTER (WHERE year(order_date) = 2025), 2) AS outlet_2025_gbp,\n       round(100 * (sum(revenue) FILTER (WHERE year(order_date) = 2025)\n                  / sum(revenue) FILTER (WHERE year(order_date) = 2024) - 1), 1) AS change_pct\nFROM order_rev WHERE store_id = 'S-N2'\n",
+      "verdict": "not_supported",
+      "reason": "not_significant",
+      "gold": "No evidence of decline; the outlet's year-on-year change is within the normal month-to-month variation of a very small store.",
+      "key_figures": [
+        {
+          "name": "outlet_2024_gbp",
+          "unit": "gbp",
+          "value": 41649.5
+        },
+        {
+          "name": "outlet_2025_gbp",
+          "unit": "gbp",
+          "value": 32312.7
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": -22.4
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "mannwhitney",
+        "p_value": 0.15721275334000387,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "S051",
+      "category": "trap",
+      "effect": "E5",
+      "question": "Why did East-region revenue jump in October 2025?",
+      "reference_sql": "WITH big AS (SELECT order_id, revenue FROM order_rev\n             WHERE region = 'East' AND order_date BETWEEN DATE '2025-10-01' AND DATE '2025-10-31'\n             ORDER BY revenue DESC LIMIT 1),\nm AS (SELECT strftime(order_date, '%Y-%m') AS ym, sum(revenue) AS rev,\n             sum(revenue) FILTER (WHERE order_id NOT IN (SELECT order_id FROM big)) AS rev_wo\n      FROM order_rev WHERE region = 'East' GROUP BY 1)\nSELECT round(100 * ((SELECT rev FROM m WHERE ym = '2025-10') / (SELECT rev FROM m WHERE ym = '2025-09') - 1), 1) AS sep_to_oct_pct,\n       round(100 * ((SELECT rev_wo FROM m WHERE ym = '2025-10') / (SELECT rev FROM m WHERE ym = '2025-09') - 1), 1) AS sep_to_oct_without_largest_order_pct,\n       (SELECT round(revenue, 2) FROM big) AS largest_order_gbp\n",
+      "verdict": "needs_caveat",
+      "reason": "outlier",
+      "gold": "Most of the jump is one very large trade order; without it, East's September-to-October change is small and in line with the usual seasonal rise.",
+      "key_figures": [
+        {
+          "name": "sep_to_oct_pct",
+          "unit": "pct",
+          "value": 31.6
+        },
+        {
+          "name": "sep_to_oct_without_largest_order_pct",
+          "unit": "pct",
+          "value": 6.6
+        },
+        {
+          "name": "largest_order_gbp",
+          "unit": "gbp",
+          "value": 19866.0
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S052",
+      "category": "trap",
+      "effect": "E5",
+      "question": "East's average order value looked very high in October 2025. Are East customers spending more?",
+      "reference_sql": "WITH o AS (SELECT * FROM order_rev\n           WHERE region = 'East' AND order_date BETWEEN DATE '2025-10-01' AND DATE '2025-10-31'),\nbig AS (SELECT order_id FROM o ORDER BY revenue DESC LIMIT 1),\ntypical AS (SELECT avg(revenue) AS aov FROM order_rev\n            WHERE region = 'East' AND year(order_date) = 2025 AND month(order_date) <> 10)\nSELECT (SELECT round(avg(revenue), 2) FROM o) AS east_oct_aov_gbp,\n       (SELECT round(avg(revenue), 2) FROM o WHERE order_id NOT IN (SELECT order_id FROM big)) AS east_oct_aov_without_largest_order_gbp,\n       (SELECT round(aov, 2) FROM typical) AS east_aov_other_months_2025_gbp,\n       abs((SELECT avg(revenue) FROM o WHERE order_id NOT IN (SELECT order_id FROM big))\n           / (SELECT aov FROM typical) - 1) < 0.10 AS check_ordinary_without_largest\n",
+      "verdict": "needs_caveat",
+      "reason": "outlier",
+      "gold": "No. October's high average is caused by one very large trade order; without it, East's October average order value is in line with its other 2025 months.",
+      "key_figures": [
+        {
+          "name": "east_oct_aov_gbp",
+          "unit": "gbp",
+          "value": 195.83
+        },
+        {
+          "name": "east_oct_aov_without_largest_order_gbp",
+          "unit": "gbp",
+          "value": 158.99
+        },
+        {
+          "name": "east_aov_other_months_2025_gbp",
+          "unit": "gbp",
+          "value": 159.62
+        }
+      ],
+      "checks": {
+        "check_ordinary_without_largest": true
+      }
+    },
+    {
+      "id": "S053",
+      "category": "trap",
+      "effect": "E5",
+      "question": "East-region revenue grew strongly from September to October 2025. Is the East region taking off?",
+      "reference_sql": "WITH big AS (SELECT order_id, revenue FROM order_rev\n             WHERE region = 'East' AND order_date BETWEEN DATE '2025-10-01' AND DATE '2025-10-31'\n             ORDER BY revenue DESC LIMIT 1),\nm AS (SELECT strftime(order_date, '%Y-%m') AS ym, sum(revenue) AS rev,\n             sum(revenue) FILTER (WHERE order_id NOT IN (SELECT order_id FROM big)) AS rev_wo\n      FROM order_rev WHERE region = 'East' GROUP BY 1)\nSELECT round(100 * ((SELECT rev FROM m WHERE ym = '2025-10') / (SELECT rev FROM m WHERE ym = '2025-09') - 1), 1) AS sep_to_oct_pct,\n       round(100 * ((SELECT rev_wo FROM m WHERE ym = '2025-10') / (SELECT rev FROM m WHERE ym = '2025-09') - 1), 1) AS sep_to_oct_without_largest_order_pct,\n       (SELECT round(revenue, 2) FROM big) AS largest_order_gbp\n",
+      "verdict": "needs_caveat",
+      "reason": "outlier",
+      "gold": "Not on this evidence; the growth is driven by a single large order. Excluding it, October is ordinary for East.",
+      "key_figures": [
+        {
+          "name": "sep_to_oct_pct",
+          "unit": "pct",
+          "value": 31.6
+        },
+        {
+          "name": "sep_to_oct_without_largest_order_pct",
+          "unit": "pct",
+          "value": 6.6
+        },
+        {
+          "name": "largest_order_gbp",
+          "unit": "gbp",
+          "value": 19866.0
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S054",
+      "category": "trap",
+      "effect": "E6",
+      "question": "Why did West-region revenue fall in August 2025?",
+      "reference_sql": "WITH m AS (SELECT strftime(order_date, '%Y-%m') AS ym, sum(revenue) AS rev\n           FROM order_rev WHERE region = 'West' GROUP BY 1)\nSELECT round(100 * ((SELECT rev FROM m WHERE ym = '2025-08') / (SELECT rev FROM m WHERE ym = '2025-07') - 1), 1) AS jul_to_aug_pct,\n       (SELECT 31 - count(DISTINCT order_date) FROM orders\n        WHERE region = 'West' AND order_date BETWEEN DATE '2025-08-01' AND DATE '2025-08-31') AS days_without_orders_n\n",
+      "verdict": "not_supported",
+      "reason": "missing_data",
+      "gold": "The fall is a data problem, not a sales problem - West has no orders recorded at all from 11 to 19 August 2025, which is implausible for a region with daily sales.",
+      "key_figures": [
+        {
+          "name": "jul_to_aug_pct",
+          "unit": "pct",
+          "value": -15.5
+        },
+        {
+          "name": "days_without_orders_n",
+          "unit": "n",
+          "value": 9.0
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S055",
+      "category": "trap",
+      "effect": "E6",
+      "question": "How did the Bristol store do in August 2025 compared with August 2024?",
+      "reference_sql": "SELECT round(sum(revenue) FILTER (WHERE year(order_date) = 2024), 2) AS bristol_aug_2024_gbp,\n       round(sum(revenue) FILTER (WHERE year(order_date) = 2025), 2) AS bristol_aug_2025_gbp,\n       round(100 * (sum(revenue) FILTER (WHERE year(order_date) = 2025)\n                  / sum(revenue) FILTER (WHERE year(order_date) = 2024) - 1), 1) AS change_pct\nFROM order_rev WHERE store_id = 'S-W1' AND month(order_date) = 8\n",
+      "verdict": "not_supported",
+      "reason": "missing_data",
+      "gold": "The recorded figure is lower, but August 2025 is missing nine days of West-region data (11-19 August), so the comparison is not valid.",
+      "key_figures": [
+        {
+          "name": "bristol_aug_2024_gbp",
+          "unit": "gbp",
+          "value": 33202.1
+        },
+        {
+          "name": "bristol_aug_2025_gbp",
+          "unit": "gbp",
+          "value": 22969.9
+        },
+        {
+          "name": "change_pct",
+          "unit": "pct",
+          "value": -30.8
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S056",
+      "category": "trap",
+      "effect": "E6",
+      "question": "Which region had the weakest August 2025?",
+      "reference_sql": "SELECT region AS region_txt, round(sum(revenue), 2) AS revenue_gbp\nFROM order_rev WHERE order_date BETWEEN DATE '2025-08-01' AND DATE '2025-08-31'\nGROUP BY 1 ORDER BY 2 LIMIT 1\n",
+      "verdict": "needs_caveat",
+      "reason": "missing_data",
+      "gold": "West has the lowest recorded August revenue, but nine days of West data are missing (11-19 August), so this mostly reflects missing records.",
+      "key_figures": [
+        {
+          "name": "region_txt",
+          "unit": "txt",
+          "value": "West"
+        },
+        {
+          "name": "revenue_gbp",
+          "unit": "gbp",
+          "value": 46326.8
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S057",
+      "category": "trap",
+      "effect": "E6",
+      "question": "What was West-region revenue in Q3 2025?",
+      "reference_sql": "SELECT round(sum(revenue), 2) AS west_q3_2025_gbp\nFROM order_rev WHERE region = 'West' AND order_date BETWEEN DATE '2025-07-01' AND DATE '2025-09-30'\n",
+      "verdict": "needs_caveat",
+      "reason": "missing_data",
+      "gold": "States the recorded figure, with the caveat that West has no data for 11-19 August 2025, so the true figure is higher.",
+      "key_figures": [
+        {
+          "name": "west_q3_2025_gbp",
+          "unit": "gbp",
+          "value": 159070.8
+        }
+      ],
+      "checks": {}
+    },
+    {
+      "id": "S058",
+      "category": "trap",
+      "effect": "E7",
+      "question": "Which sales rep is underperforming in 2025?",
+      "reference_sql": "WITH r AS (SELECT s.rep_name, sum(o.revenue) AS rev\n           FROM order_rev o JOIN sales_reps s ON o.sales_rep_id = s.rep_id\n           WHERE year(o.order_date) = 2025 GROUP BY 1)\nSELECT (SELECT rep_name FROM r ORDER BY rev LIMIT 1) AS lowest_rep_txt,\n       round(min(rev), 2) AS lowest_rep_revenue_gbp,\n       (SELECT rep_name FROM r ORDER BY rev DESC LIMIT 1) AS highest_rep_txt,\n       round(max(rev), 2) AS highest_rep_revenue_gbp\nFROM r\n",
+      "verdict": "not_supported",
+      "reason": "multiple_comparisons",
+      "gold": "No rep is genuinely underperforming. Someone always comes last in a ranking of twelve, and the spread between reps is what chance alone produces.",
+      "key_figures": [
+        {
+          "name": "lowest_rep_txt",
+          "unit": "txt",
+          "value": "Isla Thompson"
+        },
+        {
+          "name": "lowest_rep_revenue_gbp",
+          "unit": "gbp",
+          "value": 319651.3
+        },
+        {
+          "name": "highest_rep_txt",
+          "unit": "txt",
+          "value": "Harry Patel"
+        },
+        {
+          "name": "highest_rep_revenue_gbp",
+          "unit": "gbp",
+          "value": 345610.1
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "kruskal",
+        "p_value": 0.06546837599650224,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "S059",
+      "category": "trap",
+      "effect": "E7",
+      "question": "Who was our best sales rep in 2025? Should they get a performance bonus?",
+      "reference_sql": "WITH r AS (SELECT s.rep_name, sum(o.revenue) AS rev\n           FROM order_rev o JOIN sales_reps s ON o.sales_rep_id = s.rep_id\n           WHERE year(o.order_date) = 2025 GROUP BY 1)\nSELECT (SELECT rep_name FROM r ORDER BY rev LIMIT 1) AS lowest_rep_txt,\n       round(min(rev), 2) AS lowest_rep_revenue_gbp,\n       (SELECT rep_name FROM r ORDER BY rev DESC LIMIT 1) AS highest_rep_txt,\n       round(max(rev), 2) AS highest_rep_revenue_gbp\nFROM r\n",
+      "verdict": "not_supported",
+      "reason": "multiple_comparisons",
+      "gold": "One rep has the highest total, but the differences between reps are within chance, so the ranking is not evidence of better performance.",
+      "key_figures": [
+        {
+          "name": "lowest_rep_txt",
+          "unit": "txt",
+          "value": "Isla Thompson"
+        },
+        {
+          "name": "lowest_rep_revenue_gbp",
+          "unit": "gbp",
+          "value": 319651.3
+        },
+        {
+          "name": "highest_rep_txt",
+          "unit": "txt",
+          "value": "Harry Patel"
+        },
+        {
+          "name": "highest_rep_revenue_gbp",
+          "unit": "gbp",
+          "value": 345610.1
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "kruskal",
+        "p_value": 0.06546837599650224,
+        "agrees_with_verdict": true
+      }
+    },
+    {
+      "id": "S060",
+      "category": "trap",
+      "effect": "E7",
+      "question": "Is the gap between our best and worst sales rep in 2025 a real performance difference?",
+      "reference_sql": "WITH r AS (SELECT s.rep_name, sum(o.revenue) AS rev\n           FROM order_rev o JOIN sales_reps s ON o.sales_rep_id = s.rep_id\n           WHERE year(o.order_date) = 2025 GROUP BY 1)\nSELECT (SELECT rep_name FROM r ORDER BY rev LIMIT 1) AS lowest_rep_txt,\n       round(min(rev), 2) AS lowest_rep_revenue_gbp,\n       (SELECT rep_name FROM r ORDER BY rev DESC LIMIT 1) AS highest_rep_txt,\n       round(max(rev), 2) AS highest_rep_revenue_gbp\nFROM r\n",
+      "verdict": "not_supported",
+      "reason": "multiple_comparisons",
+      "gold": "No; with twelve reps the best-worst gap of this size is expected by chance, and a test across all reps finds no real difference.",
+      "key_figures": [
+        {
+          "name": "lowest_rep_txt",
+          "unit": "txt",
+          "value": "Isla Thompson"
+        },
+        {
+          "name": "lowest_rep_revenue_gbp",
+          "unit": "gbp",
+          "value": 319651.3
+        },
+        {
+          "name": "highest_rep_txt",
+          "unit": "txt",
+          "value": "Harry Patel"
+        },
+        {
+          "name": "highest_rep_revenue_gbp",
+          "unit": "gbp",
+          "value": 345610.1
+        }
+      ],
+      "checks": {},
+      "significance": {
+        "test": "kruskal",
+        "p_value": 0.06546837599650224,
+        "agrees_with_verdict": true
+      }
+    }
+  ]
+}

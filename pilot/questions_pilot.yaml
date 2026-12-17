@@ -1,0 +1,54 @@
+# Pilot questions: used ONLY to develop and check prompts and code (methodology 7.3).
+# None of these is in the frozen benchmark. They cover the same question types so the
+# pipeline can be exercised end to end without ever looking at benchmark questions.
+# `look_for` is a note for the developer, not an answer key.
+
+- id: PL01
+  dataset: synthetic
+  question: What was revenue in the West region in Q1 2025?
+  look_for: a single figure for West, January-March 2025
+
+- id: PL02
+  dataset: synthetic
+  question: Did the Brighton store bring in more revenue than the Norwich store in 2024?
+  look_for: two store totals compared
+
+- id: PL03
+  dataset: synthetic
+  question: How did the number of online orders change between Q2 2024 and Q2 2025?
+  look_for: two quarterly counts and a percentage change
+
+- id: PL04
+  dataset: synthetic
+  question: Why did Textiles revenue fall from December 2024 to January 2025?
+  look_for: recognises the post-December seasonal drop
+
+- id: PL05
+  dataset: synthetic
+  question: Which sales rep had the lowest revenue in Q3 2025, and should we be worried about them?
+  look_for: names the lowest rep but does not treat the ranking as evidence of poor performance
+
+- id: PL06
+  dataset: synthetic
+  question: Are Lighting orders bigger online or in stores?
+  look_for: compares average Lighting order value by channel
+
+- id: PL07
+  dataset: retail
+  question: What was our net revenue from France in 2010?
+  look_for: a single net revenue figure
+
+- id: PL08
+  dataset: retail
+  question: How did the number of orders in October 2011 compare with October 2010?
+  look_for: two monthly order counts and a change
+
+- id: PL09
+  dataset: retail
+  question: Which product earned the most net revenue in November 2010?
+  look_for: a product name and its revenue
+
+- id: PL10
+  dataset: retail
+  question: Did net revenue from Belgium grow from 2010 to 2011?
+  look_for: comparable periods (December 2011 is incomplete); Belgium has few orders

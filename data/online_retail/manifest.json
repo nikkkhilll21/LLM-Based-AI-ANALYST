@@ -1,0 +1,27 @@
+{
+  "source": "UCI Machine Learning Repository, dataset 502 (Online Retail II)",
+  "citation": "Chen, D. (2019) Online Retail II [Dataset]. UCI Machine Learning Repository.",
+  "licence": "CC BY 4.0",
+  "url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "zip_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "xlsx_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "rows": 1044848,
+  "rows_per_sheet": {
+    "Year 2009-2010": 525461,
+    "Year 2010-2011": 519387
+  },
+  "first_timestamp": "2009-12-01 07:45:00",
+  "last_timestamp": "2011-12-09 12:50:00",
+  "loaded_as_is": true,
+  "sheet_overlap_rows_removed": 22523,
+  "sheet_overlap_note": "Both sheets contain 1-9 Dec 2010; identical rows from the second sheet removed.",
+  "known_issues_kept": [
+    "cancellation invoices (prefix C) with negative quantities",
+    "missing customer_id on about 23% of rows",
+    "non-product stock codes (POST, DOT, M, D, BANK CHARGES, AMAZONFEE, ...)",
+    "bad-debt adjustment invoices (prefix A)",
+    "zero or negative prices",
+    "exact duplicate lines within a sheet",
+    "December 2011 ends on the 9th (partial month)"
+  ]
+}

@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Figure 4.1</title>
+<style>
+:root{--blue:#2438b0;--ink:#15193d;--soft:#4a5075}
+*{box-sizing:border-box;margin:0}
+body{position:relative;width:760px;height:412px;background:#fff;color:var(--ink);font:13.5px/1.35 "Segoe UI",sans-serif}
+svg{position:absolute;inset:0}
+.b{position:absolute;border:2px solid var(--blue);background:#fff;padding:9px 10px}
+h2{font:600 17px/1.15 Bahnschrift,"Segoe UI",sans-serif;margin-bottom:5px}
+.ai{background:var(--blue);color:#fff}
+.b .foot{position:absolute;left:0;right:0;bottom:0;background:#fff;color:var(--ink);padding:4px 8px;font-size:13px}
+.io{position:absolute;display:grid;place-items:center;text-align:center;font:600 16px/1.2 Bahnschrift,"Segoe UI",sans-serif}
+.l{position:absolute;color:var(--soft);font-size:13px;line-height:1.2}
+.c{text-align:center}
+.key{position:absolute;left:620px;width:140px;display:flex;align-items:center;gap:8px}
+.key i{width:16px;height:16px;border:2px solid var(--blue)}
+</style>
+<svg width="760" height="412" fill="none" stroke="#15193d" stroke-width="1.8">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15193d" stroke="none"/></marker></defs>
+<g marker-end="url(#a)">
+<path d="M74 86V153"/><path d="M278 86V153"/><path d="M482 86V153"/>
+<path d="M142 205H210"/><path d="M346 220H414"/><path d="M550 220H618"/>
+<path d="M210 250H142" stroke-dasharray="5 4"/>
+<path d="M74 352V291"/><path d="M278 352V291"/><path d="M482 352V291"/>
+<path d="M686 290V351"/>
+</g></svg>
+<div class="b" style="left:8px;top:8px;width:540px;height:78px"><h2>1 Semantic layer</h2>Names and definitions of metrics and dimensions, and the business rules. Written once by hand for each dataset.</div>
+<div class="key" style="top:20px"><i class="ai"></i>Language model</div>
+<div class="key" style="top:48px"><i></i>Code or data</div>
+<div class="l" style="left:84px;top:102px;width:110px">names it may use</div>
+<div class="l" style="left:288px;top:102px;width:110px">definitions and business rules</div>
+<div class="l" style="left:492px;top:102px;width:110px">which columns to test</div>
+<div class="b ai" style="left:8px;top:155px;width:132px;height:134px"><h2>2 Planner</h2>Turns the question into an analysis plan</div>
+<div class="b" style="left:212px;top:155px;width:132px;height:134px"><h2>3 Executor</h2>Builds SQL from fixed templates and runs it</div>
+<div class="b" style="left:416px;top:155px;width:132px;height:134px"><h2>4 Statistical verifier</h2>Runs the checks and labels each claim</div>
+<div class="b ai" style="left:620px;top:155px;width:132px;height:134px"><h2>5 Narrator</h2>Writes the answer in plain English<div class="foot">Number check (V1)</div></div>
+<div class="l c" style="left:140px;top:184px;width:70px">plan</div>
+<div class="l c" style="left:140px;top:257px;width:72px">if rejected, one retry</div>
+<div class="l c" style="left:345px;top:198px;width:68px">result table</div>
+<div class="l c" style="left:549px;top:183px;width:68px">labelled claims</div>
+<div class="io" style="left:8px;top:354px;width:132px;height:48px">Owner's question</div>
+<div class="b io" style="left:212px;top:354px;width:336px;height:48px">Business data (DuckDB, read-only)</div>
+<div class="io" style="left:620px;top:354px;width:132px;height:48px">Answer</div>
+</html>

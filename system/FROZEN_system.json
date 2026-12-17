@@ -1,0 +1,40 @@
+{
+  "frozen_at_utc": "2026-12-01T15:02:38+00:00",
+  "models": [
+    "qwen3:4b-instruct",
+    "qwen3:8b"
+  ],
+  "ollama_version": "0.40.18",
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "think": false
+  },
+  "files": {
+    "aianalyst/__init__.py": "9e08ab17fe98f4146c4fd9698ef3af011ca7d030a530d1c0b2c4c3bf58abdcd1",
+    "aianalyst/benchmark/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "aianalyst/benchmark/build_ground_truth.py": "4ccc904df599fde467d2bb61c52f60e2d4872e1d9a73cf98a88279be5566bd2a",
+    "aianalyst/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "aianalyst/data/generate_synthetic.py": "32c66b8eba631d0dab4553cd77b2a3ed94490b6d348541355889f8d469b75e72",
+    "aianalyst/data/load_online_retail.py": "f35965ed47f10752507665a7b078b0d5113d3dd72b1852bf88bb4e5c81fc7f9d",
+    "aianalyst/llm.py": "3873e135520f7c51055b469fbf0f00aa0e1262c98e80369c65b63d19c01a2bb7",
+    "aianalyst/pipeline/__init__.py": "3bc40194b05223680092172260439839620ce18e43a936486808e47ef36d9308",
+    "aianalyst/pipeline/executor.py": "7e89373bfbb3ad6ee56ede4a439e6dc4acbebb1843dfa25a1048d3a45ea0506f",
+    "aianalyst/pipeline/grounding.py": "b73a15c45a8ea7ff3100d49a036c0bc534062438a47efd3b28ec8e50825cc6c3",
+    "aianalyst/pipeline/narrator.py": "262db41f1e9ca7e9f6d4d72c1f214cdd96d3f90bbf57bfc0bee9b67008b8c800",
+    "aianalyst/pipeline/plan.py": "75367f94d8a76726b16047e46633b3c038122efceb8886dfcaebd4590c43be93",
+    "aianalyst/pipeline/verifier.py": "9b79b6930550961877c51eab21ce3eb53053abdeb67afd189e4cd9e5ef281b90",
+    "aianalyst/run.py": "7f16a657840256f3925f1d604096f7c0995ed53eb238373ec611c4bcd7fe7665",
+    "aianalyst/semantic.py": "3924b597c67b1d1cd403606c2e5bc812b3c1a126d42a5d8eaf64c9d25a8bf070",
+    "aianalyst/sqlexec.py": "2b2185f78fd5c98cbaa5f2a0487124533a71761adb968b0b2c01dd4071378866",
+    "aianalyst/systems/__init__.py": "d2d2ce9c069c26bd87bb834574687dfe44876ed54a29c479a78b1303982934ef",
+    "aianalyst/systems/b0_direct.py": "e87ba654ca142e966c3a3dc4ce266b580dc2521d2dd86e14979809c767c9e272",
+    "aianalyst/systems/b1_text_to_sql.py": "a5c07556e38548d0945c8405e170d54841e2c7992b27383cdfa29ffb9a714550",
+    "aianalyst/systems/base.py": "b4b5f7fa617340e2945396e90e1e78a2e22ab5a69c84db1c6e3199bfaa76428d",
+    "aianalyst/systems/pipeline_systems.py": "e906020d8ade5b24941488f26f057c2cb94be274336a0e47991518f75c7ec70f",
+    "config/semantic_retail.yaml": "c262f24e4763f43f94acc10f1ad74dcd90e4805fcd141b5b2aff48a2e72c146e",
+    "config/semantic_synthetic.yaml": "1ac965e68f1a6b2dbc5a2800768d8d58f263f6426c77a8fd7a5ecb5e1fab84f6",
+    "requirements.txt": "d323666652dc5e71a7932adbb63400b4d784d6699613f76ae5c4b9b78fd23084"
+  }
+}

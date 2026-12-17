@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Analyst</title>
+<style>
+/* The look is a shop's carbon-copy invoice book: white, yellow, pink and blue copies of one answer.
+   One fixed palette (no dark version), so every screenshot comes out the same. */
+:root{
+  color-scheme:light;
+  --carbon:#2438b0; --deep:#1a2a8c; --ink:#14193d; --soft:#4d5478; --line:#c9cde0; --grid:#e4e6f0;
+  --white:#ffffff; --yellow:#ffe98a; --pink:#ffc9d6; --blue:#c4e2ff;
+  --serial:#c8102e; --good:#0a6b3b; --warn:#8a5200; --bad:#c8102e; --old:#a3a9c8; --sheet:var(--white);
+  --form:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--carbon)}
+body{margin:0;color:var(--ink);font:16px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+h1,h2,h3,h4,th{font-family:var(--form)}
+[hidden]{display:none!important}
+
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:18px clamp(16px,3vw,40px);color:#fff}
+header h1{font-size:30px;line-height:1;font-weight:700;font-stretch:condensed}
+#live{margin-left:auto;font-size:14px}
+.pick{display:inline-flex;border:2px solid currentColor}
+.pick button{border:0;background:none;padding:7px 14px;font-family:var(--form);font-size:16px;min-height:38px}
+.pick button+button{border-left:2px solid currentColor}
+#out .pick button+button,.fig .pick button+button{border-left-color:var(--carbon)}
+.pick button[aria-pressed=true]{background:#fff;color:var(--carbon)}
+#out .pick button[aria-pressed=true],.fig .pick button[aria-pressed=true]{background:var(--carbon);color:#fff}
+main{max-width:1360px;margin:0 auto;padding:6px clamp(16px,3vw,40px) 56px}
+#desk{display:grid;grid-template-columns:310px minmax(0,1fr);gap:40px;align-items:start}
+
+/* order pad */
+aside{color:#fff}
+aside label,.lab{display:block;font:600 18px/1.3 var(--form);margin-bottom:8px}
+#q{display:block;width:100%;min-height:112px;resize:vertical;border:0;padding:8px 14px;background:repeating-linear-gradient(#fff 0 31px,var(--line) 31px 32px) 0 5px local,#fff;color:var(--ink);font-size:17px;line-height:32px}
+.row{display:flex;gap:8px;margin-top:8px}
+select,input[type=search]{border:0;background:#fff;color:var(--ink);padding:8px 10px;min-height:44px;flex:1;width:100%}
+.go{border:0;background:var(--yellow);color:var(--ink);font:700 19px/1 var(--form);min-height:44px;padding:0 24px;flex:1}
+.go:hover{background:#fff}
+.go:disabled{background:var(--deep);color:#b9c1f0;cursor:not-allowed}
+.hint{font-size:14px;margin-top:8px;color:#dfe3ff}
+.saved{margin-top:24px;padding-top:20px;border-top:2px dashed #8e9be6}
+#list{margin-top:8px;overflow:auto;max-height:max(300px,calc(100vh - 500px));background:var(--deep)}
+#list button{display:grid;grid-template-columns:46px 1fr;width:100%;text-align:left;border:0;border-bottom:1px solid var(--carbon);background:none;color:#fff;padding:9px 10px;font-size:14.5px;line-height:1.4}
+#list b{font:400 14px/1.45 var(--form);color:#b9c4ff}
+#list button:hover{background:#2f45c9}
+#list button[aria-current=true]{background:#fff;color:var(--ink)}
+#list button[aria-current=true] b{color:var(--serial)}
+#list .none{padding:14px 12px}
+
+/* the copies */
+.tabs{display:flex;gap:4px;padding-left:34px;min-height:50px}
+.tab{border:0;padding:9px 18px 8px;font:600 17px/1.45 var(--form);background:var(--c);margin-top:8px;min-height:42px}
+.tab[aria-selected=true]{margin-top:0;font-weight:700}
+.sheet{position:relative;background:var(--sheet);padding:26px clamp(18px,3vw,40px) 34px 64px;min-height:430px;margin-right:27px;box-shadow:9px 9px 0 var(--b1),18px 18px 0 var(--b2),27px 27px 0 var(--b3)}
+.sheet::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:18px;background:radial-gradient(circle at 9px 9px,var(--carbon) 8px,transparent 8.6px) 0 60px/18px 190px repeat-y}
+.slip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;border-bottom:2px solid var(--carbon);padding-bottom:12px;margin-bottom:20px;color:var(--carbon);font-family:var(--form)}
+.no{color:var(--serial);font-size:26px;line-height:1}
+h2{font-size:clamp(24px,2.5vw,34px);line-height:1.12;font-weight:700;font-stretch:semi-condensed;text-wrap:balance;max-width:26em}
+h3{font-size:21px;line-height:1.2;font-weight:700}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 36px;align-items:start;margin-top:16px}
+.answer{font-size:19px;line-height:1.6;max-width:62ch;white-space:pre-wrap;overflow-wrap:anywhere}
+.stamp{border:4px solid currentColor;outline:1.5px solid currentColor;outline-offset:3px;padding:10px 18px 9px;margin:8px 10px;transform:rotate(-5deg);text-align:center;font:700 24px/1.1 var(--form);width:max-content;max-width:210px;text-wrap:balance}
+.stamp small{display:block;font-size:15px;font-weight:400;margin-top:5px}
+.supported{color:var(--good)}
+.weak{color:var(--warn)}
+.not_supported{color:var(--bad)}
+.why{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);max-width:74ch}
+.part{margin-top:26px}
+.part>h3{margin-bottom:12px}
+.tag{display:inline-flex;align-items:center;gap:7px;font:700 16px/1.2 var(--form);white-space:nowrap}
+.tag svg{flex:none}
+.claim{padding:18px 0;border-top:1px solid #c9ae3e}
+.claim:first-child{border-top:0;padding-top:0}
+.claim p{margin-top:5px;max-width:80ch;overflow-wrap:anywhere}
+.claim .say{font-weight:600}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));margin-top:12px;border:1.5px solid var(--ink);overflow:hidden}
+.checks li{padding:8px 8px 9px;font:400 14px/1.2 var(--form);box-shadow:1.5px 0 0 var(--ink),0 1.5px 0 var(--ink)}
+.checks b{display:block;font-weight:600;color:var(--ink)}
+.checks svg{display:block;margin-bottom:5px}
+.checks .na,.checks .na b{color:#6b5e1c;font-weight:400}
+.more{border:2px solid var(--ink);background:none;font:600 16px/1 var(--form);padding:0 16px;min-height:42px;margin-top:8px}
+.more:hover{background:#fff}
+dl{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:8px 24px;margin-top:14px}
+dt{font-family:var(--form)}
+dd{overflow-wrap:anywhere;font-weight:600}
+pre{margin:0;padding:14px 16px;background:#fff;overflow:auto;font:13.5px/1.55 "Cascadia Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.gold{background:#fff;padding:13px 16px;margin-bottom:8px}
+.other{display:grid;grid-template-columns:200px 1fr;gap:6px 28px;padding:15px 0;border-top:1px solid #d98aa0}
+.gold+.other{border-top:0}
+.other h3{font-size:18px}
+.other small{display:block;font-size:14px;line-height:1.35;margin-bottom:7px}
+.other p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--soft);font:13px var(--form)}
+.chart .val,.chart .name{fill:var(--ink);font-size:14.5px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px;margin:0 0 12px}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{width:13px;height:13px;flex:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:6px 10px;font-size:14px;line-height:1.4;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}
+.hit{fill:transparent}
+.hit:hover+g path,.hit:focus+g path{opacity:.8}
+.note{font-size:14.5px;color:var(--soft);margin-top:12px;max-width:80ch}
+details summary{cursor:pointer;width:fit-content;font-size:14.5px;margin-top:10px}
+table{border-collapse:collapse;font-size:14.5px;margin-top:8px;width:100%}
+th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.steps{margin-top:24px;display:grid;gap:14px;font-size:18px}
+.steps li{display:flex;gap:12px;align-items:center;color:var(--soft)}
+.steps li.now{color:var(--ink);font-weight:600}
+.box{width:20px;height:20px;border:2.5px solid var(--carbon);flex:none}
+.done .box{background:var(--carbon)}
+.now .box{background:linear-gradient(var(--carbon) 0 0) bottom/100% 50% no-repeat;animation:fill 1.4s ease-in-out infinite alternate}
+@keyframes fill{from{background-size:100% 10%}to{background-size:100% 90%}}
+@media (prefers-reduced-motion:reduce){.now .box{animation:none}}
+
+/* study results */
+.find{color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 56px;align-items:center;padding:14px 0 38px}
+.find h2{font-size:clamp(32px,4.1vw,54px);line-height:1.03;font-stretch:condensed}
+.find p{margin-top:16px;max-width:56ch}
+.code{margin-bottom:20px}
+.code h3{display:flex;justify-content:space-between;gap:16px;font-size:20px;margin-bottom:7px}
+.bars{display:flex;gap:2px}
+.bars button{flex:1;border:0;padding:0;background:var(--ink)}
+.bars .miss{background:#b6bbd4;align-self:flex-end;height:30%}
+.bars .nil{background:none}
+.bars button:hover{outline:2px solid var(--serial);outline-offset:1px}
+.find .bars{background:#fff;padding:12px 14px;height:104px}
+.find .bars .full{background:var(--serial)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.fig{background:#fff;padding:26px clamp(16px,2.4vw,32px) 28px}
+.fig.wide{grid-column:1/-1}
+.fig h3{font-size:24px}
+.sub{margin:4px 0 16px;color:var(--soft);max-width:80ch}
+.fig>.pick{color:var(--carbon);margin-bottom:14px}
+.line{display:grid;grid-template-columns:215px minmax(0,1fr) 40px;gap:14px;align-items:center;padding:5px 0}
+.line>b,.hrow>b{font:600 16px/1.2 var(--form)}
+.line .bars{height:50px;gap:0}
+.grp{display:flex;gap:1.5px;margin-right:10px}
+.grp:last-child{margin-right:0}
+.total,.hrow>em{font:700 18px/1 var(--form);text-align:right}
+.heads span{margin-right:10px;font:14px/1.2 var(--form);white-space:nowrap;border-top:2px solid var(--ink);padding-top:4px}
+.heads{display:flex}
+.heads span:last-child{margin-right:0}
+.hrow{display:grid;grid-template-columns:var(--w,205px) minmax(0,1fr) var(--e,0);column-gap:var(--gap,14px);align-items:center;padding:6px 0}
+.hrow>em{font-size:15px;font-weight:600}
+.track{position:relative;display:grid;gap:2px;align-self:stretch;align-content:center}
+.tick{position:absolute;top:-6px;bottom:-6px;width:1px;background:var(--grid)}
+.tick.zero{background:var(--ink)}
+.ln{position:relative;height:22px}
+.ln *{position:absolute}
+.ln .bar{left:0;top:4px;height:14px;border-radius:0 4px 4px 0}
+.ln .ci{top:10px;height:2px;background:var(--carbon)}
+.ln .pt{top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%}
+.ln .v{top:0;margin-left:6px;padding:0 2px;background:#fff;font:600 15px/22px var(--form);white-space:nowrap}
+.med{background:var(--carbon)}
+.sml{background:#fff;box-shadow:inset 0 0 0 2px var(--carbon)}
+.axis{position:relative;height:20px;font:13px/20px var(--form);color:var(--soft)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px}
+.two h4{margin-bottom:6px;font-size:17px;font-weight:600}
+
+/* one figure alone on white, for export to the thesis (scripts/export_figures.py) */
+html:has(body.only){background:#fff}
+body.only{overflow:hidden}
+.only header,.only .find,.only .fig:not(.this),.only .fig>h3,.only .sub,.only .fig>.pick{display:none}
+.only main{padding:0;max-width:none}
+.only .figs{display:block}
+.only .fig{padding:14px 18px}
+
+@media (max-width:980px){
+  #desk,.figs,.find{grid-template-columns:minmax(0,1fr)}
+  #desk{gap:28px}
+  #list{max-height:250px}
+  #live{margin-left:0}
+}
+@media (max-width:640px){
+  .sheet{padding:20px 16px 26px 38px;margin-right:12px;box-shadow:4px 4px 0 var(--b1),8px 8px 0 var(--b2),12px 12px 0 var(--b3)}
+  .sheet::before{left:9px}
+  .tabs{padding-left:0;gap:3px;margin-right:12px}
+  .tab{padding-left:4px;padding-right:4px;font-size:15px;flex:1 1 auto}
+  .lead,.other,dl,.two{grid-template-columns:minmax(0,1fr)}
+  dl{gap:2px}
+  dd{margin-bottom:8px}
+  .line{grid-template-columns:1fr auto}
+  .line .bars{grid-column:1/-1;grid-row:2}
+  .heads{display:none}
+  .grp{margin-right:4px;gap:1px}
+  .find .bars{padding:10px}
+  .hrow{grid-template-columns:minmax(0,1fr) var(--e,0)}
+  .hrow>b{grid-column:1/-1}
+  .hrow>b:empty{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Analyst</h1>
+  <div class="pick" id="views" role="group" aria-label="View"><button data-v="desk" aria-pressed="true">Ask a question</button><button data-v="study" aria-pressed="false">Study results</button></div>
+  <div class="pick" id="shops" role="group" aria-label="Business"></div>
+  <span id="live"></span>
+</header>
+<main>
+  <div id="desk">
+    <aside>
+      <form id="ask">
+        <label for="q">What do you want to know?</label>
+        <textarea id="q" maxlength="400"></textarea>
+        <div class="row"><select id="liveModel" aria-label="AI model for new questions"></select><button class="go" id="go">Ask</button></div>
+        <p class="hint" id="askHint"></p>
+      </form>
+      <section class="saved">
+        <span class="lab">Answers from the study</span>
+        <input type="search" id="find" placeholder="Search questions" aria-label="Search saved questions">
+        <div class="row"><select id="cat" aria-label="Type of question"></select></div>
+        <ul id="list"></ul>
+      </section>
+    </aside>
+    <div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Copies of this answer"></div>
+      <div class="sheet" id="out" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+  <div id="study" hidden></div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const sv = (tag, at = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; };
+const LABEL = { supported: "No problem found", weak: "Use with care", not_supported: "Don't read into this" };
+const RANK = { not_supported: 0, weak: 1, supported: 2 };
+const CATS = { "": "All types", trap: "Trap questions", lookup: "Lookups", comparison: "Comparisons", trend: "Trends", diagnostic: "Why questions" };
+const STAGES = [["plan", "Understanding the question"], ["check", "Calculating and checking in the database"], ["write", "Writing the answer"]];
+const COPIES = [["answer", "Answer", "white"], ["checks", "Checks", "yellow"], ["five", "Five systems", "pink"], ["work", "Workings", "blue"]];
+const S = { meta: null, study: null, shop: "synthetic", model: "qwen3:8b", id: null, req: 0, tab: "answer", now: null, live: false };
+const sentence = r => r[0].toUpperCase() + r.slice(1) + (r.endsWith(".") ? "" : ".");
+const byRank = claims => [...claims].sort((x, y) => RANK[x.label] - RANK[y.label]);
+
+function icon(kind) {
+  const s = sv("svg", { width: 18, height: 18, viewBox: "0 0 18 18", "aria-hidden": "true", fill: "none", stroke: "currentColor", "stroke-width": 2.6 });
+  const d = { supported: "M2.5 9.5 7 14 15.5 4", pass: "M2.5 9.5 7 14 15.5 4", weak: "M9 2v9M9 13.4v2.8", na: "M4 9h10" }[kind] || "M3 3l12 12M15 3 3 15";
+  s.append(sv("path", { d })); return s;
+}
+function tag(kind, text) { const t = el("span", "tag " + kind); t.append(icon(kind), text); return t; }
+
+// ---------------------------------------------------------------- chart of one answer
+function money(v, unit, short) {
+  if (v == null) return "no data";
+  const a = Math.abs(v), sign = v < 0 ? "−" : "";
+  if (unit === "pct") return sign + a.toFixed(1) + "%";
+  const p = unit === "gbp" ? "£" : "";
+  if (short && a >= 1e4) { const m = a >= 999500; return sign + p + (a / (m ? 1e6 : 1e3)).toFixed(m ? 2 : a < 1e5 ? 1 : 0).replace(/\.0+$/, "") + (m ? "M" : "K"); }
+  return sign + p + a.toLocaleString("en-GB", unit === "gbp" && !short ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: a < 100 ? 1 : 0 });
+}
+function ticks(lo, hi) {
+  const raw = (hi - lo) / 4 || 1, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find(m => m * mag >= raw) * mag, out = [];
+  for (let t = Math.floor(lo / step) * step; t < hi + step * .999; t += step) out.push(+t.toPrecision(10));
+  return out;
+}
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const tickName = l => { const m = /^(\d{4})-(\d{2})$/.exec(l); return m ? `${MONTHS[m[2] - 1]} ${m[1].slice(2)}` : l.length === 7 && l[5] === "Q" ? `Q${l[6]} ${l.slice(2, 4)}` : l.length > 6 && l.endsWith("day") ? l.slice(0, 3) : l; };
+function bar(x, y, w, h, side) { // rounded at the data end only
+  const r = Math.min(4, w / 2, h / 2); if (w <= 0 || h <= 0) return "";
+  if (side === "right") return `M${x} ${y}h${w - r}q${r} 0 ${r} ${r}v${h - 2 * r}q0 ${r} ${-r} ${r}h${r - w}z`;
+  if (side === "left") return `M${x + w} ${y}h${r - w}q${-r} 0 ${-r} ${r}v${h - 2 * r}q0 ${r} ${r} ${r}h${w - r}z`;
+  if (side === "up") return `M${x} ${y + h}v${r - h}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}v${h - r}z`;
+  return `M${x} ${y}v${h - r}q0 ${r} ${r} ${r}h${w - 2 * r}q${r} 0 ${r} ${-r}v${r - h}z`;
+}
+function drawChart(c) {
+  const part = el("section", "part"), two = c.series.length === 2;
+  part.append(el("h3", "", c.metric[0].toUpperCase() + c.metric.slice(1) + (two || c.kind === "columns" || c.series[0] === "Amount" ? "" : ", " + c.series[0])));
+  if (two) { const key = el("div", "key"); [["--old", c.series[1]], ["--carbon", c.series[0]]].forEach(([v, n]) => { const s = el("span"), i = el("i"); i.style.background = `var(${v})`; s.append(i, n); key.append(s); }); part.append(key); }
+  const box = el("div", "chart"), tip = el("div", "tip"); tip.hidden = true;
+  const vals = c.rows.flatMap(r => [r.value, r.previous]).filter(v => v != null), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  const css = getComputedStyle($("out")), W = Math.max(250, Math.min(860, $("out").clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight))); // drawn at real size, so text stays readable on a phone
+  const keys = two ? ["previous", "value"] : ["value"], fill = k => k === "value" ? "var(--carbon)" : "var(--old)";
+  let svg;
+  const hover = (hit, r, x, y) => {
+    const show = () => { tip.textContent = ""; tip.append(el("b", "", r.label)); (two ? [["value", c.series[0]], ["previous", c.series[1]]] : [["value", ""]]).forEach(([k, n]) => tip.append(el("div", "", (n ? n + ": " : "") + money(r[k], c.unit)))); tip.hidden = false; const f = box.clientWidth / W, half = tip.offsetWidth / 2; tip.style.left = Math.max(half, Math.min(box.clientWidth - half, x * f)) + "px"; tip.style.top = (y * f - 8) + "px"; };
+    hit.setAttribute("tabindex", 0); hit.setAttribute("aria-label", `${r.label}: ${money(r.value, c.unit)}${two ? ", before " + money(r.previous, c.unit) : ""}`);
+    hit.addEventListener("pointerenter", show); hit.addEventListener("focus", show);
+    hit.addEventListener("pointerleave", () => tip.hidden = true); hit.addEventListener("blur", () => tip.hidden = true);
+  };
+  if (c.kind === "bars") {
+    const left = Math.min(W * .4, 270, 24 + 7.4 * Math.max(...c.rows.map(r => r.label.length))), right = 74, bh = two ? 13 : 20, rowH = two ? 40 : 34, H = c.rows.length * rowH + 4;
+    const pad = lo < 0 ? 60 : 0, x = v => left + pad + (v - lo) / ((hi - lo) || 1) * (W - left - right - pad);
+    svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": c.metric });
+    c.rows.forEach((r, i) => {
+      const y = i * rowH, g = sv("g"), hit = sv("rect", { class: "hit", x: 0, y, width: W, height: rowH });
+      const cut = Math.floor((left - 14) / (r.label === r.label.toUpperCase() ? 8.3 : 7.4)), name = r.label.length > cut ? r.label.slice(0, cut - 1) + "…" : r.label;
+      g.append(sv("text", { class: "name", x: left - 12, y: y + rowH / 2 + 5, "text-anchor": "end" }, name));
+      keys.forEach((k, j) => { const v = r[k]; if (v == null) return; const by = y + (rowH - bh * keys.length - 2 * (keys.length - 1)) / 2 + j * (bh + 2), neg = v < 0, x0 = x(0), x1 = x(v);
+        g.append(sv("path", { d: bar(Math.min(x0, x1), by, Math.abs(x1 - x0), bh, neg ? "left" : "right"), fill: fill(k) }));
+        if (k === "value") g.append(sv("text", { class: "val", x: neg ? x1 - 6 : x1 + 7, y: by + bh / 2 + 5, "text-anchor": neg ? "end" : "start" }, money(v, c.unit, true))); });
+      g.style.pointerEvents = "none"; svg.append(hit, g); hover(hit, r, x(Math.max(0, r.value ?? 0)), y + 4);
+    });
+    svg.append(sv("line", { x1: x(0), x2: x(0), y1: 0, y2: H, stroke: "var(--ink)" }));
+  } else {
+    const t = ticks(lo, hi), left = 62, y0 = 14, plot = 210, H = 258, min = t[0], max = t[t.length - 1], y = v => y0 + (max - v) / (max - min) * plot;
+    svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": c.metric });
+    t.forEach(v => { svg.append(sv("line", { x1: left, x2: W, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--ink)" : "var(--grid)" }), sv("text", { x: left - 8, y: y(v) + 4, "text-anchor": "end" }, money(v, c.unit, true))); });
+    const band = (W - left) / c.rows.length, bw = Math.min(24, (band - 6) / keys.length), every = Math.ceil(c.rows.length / Math.floor((W - left) / 52));
+    c.rows.forEach((r, i) => {
+      const cx = left + band * (i + .5), g = sv("g"), hit = sv("rect", { class: "hit", x: left + band * i, y: y0, width: band, height: plot });
+      keys.forEach((k, j) => { const v = r[k]; if (v == null) return; const bx = cx - (bw * keys.length + 2 * (keys.length - 1)) / 2 + j * (bw + 2); g.append(sv("path", { d: bar(bx, Math.min(y(0), y(v)), bw, Math.abs(y(v) - y(0)), v < 0 ? "down" : "up"), fill: fill(k) })); });
+      if (i % every === 0) g.append(sv("text", { x: cx, y: H - 12, "text-anchor": "middle" }, tickName(r.label)));
+      g.style.pointerEvents = "none"; svg.append(hit, g); hover(hit, r, cx, y(Math.max(0, r.value ?? 0)));
+    });
+  }
+  box.append(svg, tip); part.append(box);
+  if (c.hidden) part.append(el("p", "note", `${c.hidden.toLocaleString("en-GB")} more not shown.`));
+  if (c.note) part.append(el("p", "note", c.note));
+  const d = el("details"), tb = el("table"), hr = el("tr"); d.append(el("summary", "", "Show the numbers as a table"));
+  hr.append(el("th", "", "")); (two ? c.series : ["Amount"]).forEach(s => hr.append(el("th", "n", s))); tb.append(hr);
+  c.rows.forEach(r => { const tr = el("tr"); tr.append(el("td", "", r.label), el("td", "n", money(r.value, c.unit))); if (two) tr.append(el("td", "n", money(r.previous, c.unit))); tb.append(tr); });
+  d.append(tb); part.append(d); return part;
+}
+
+// ---------------------------------------------------------------- the four copies of an answer
+function modelPick() {
+  const seg = el("div", "pick"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "AI model");
+  S.meta.models.forEach(m => { const b = el("button", "", m.name); b.type = "button"; b.setAttribute("aria-pressed", m.id === S.model); b.onclick = () => { S.model = m.id; if (S.id) open(S.id); if (!$("study").hidden) study(); }; seg.append(b); });
+  return seg;
+}
+function slip(r) {
+  const s = el("div", "slip"); s.append(el("span", "", S.meta.shops.find(x => x.id === S.shop).name));
+  if (S.live) s.append(el("span", "", `New answer, ${r.model}, ${Math.round(r.seconds)} seconds`)); else s.append(modelPick(), el("span", "no", "No. " + r.id));
+  return s;
+}
+function claimView(c) {
+  const e = el("div", "claim"), g = el("ul", "checks"); e.append(tag(c.label, LABEL[c.label]), el("p", "say", c.text));
+  c.reasons.forEach(r => e.append(el("p", "", sentence(r))));
+  c.checks.forEach(k => { const said = { pass: "passed", fail: "failed" }[k.status] || "not needed", li = el("li", { pass: "supported", fail: "not_supported" }[k.status] || "na"); li.title = k.detail || said; li.append(icon(k.status), el("b", "", k.name), said); g.append(li); });
+  e.append(g); return e;
+}
+const PAGES = {
+  answer(r, o) {
+    const lead = el("div", "lead"), all = byRank(r.claims), top = all[0];
+    lead.append(el("p", "answer", r.answer)); o.append(el("h2", "", r.question), lead);
+    if (top) {
+      const n = all.filter(c => c.label === top.label).length, st = el("div", "stamp " + top.label, LABEL[top.label]);
+      st.append(el("small", "", all.length === 1 ? "1 figure checked" : `${n} of ${all.length} figures`)); lead.append(st);
+      if (top.reasons.length) { const w = el("p", "why"); w.append(el("b", "", "Why: "), top.reasons.map(sentence).join(" ")); o.append(w); }
+    }
+    if (r.error && S.live) o.append(el("p", "note", "The question may need something the system cannot look up, such as time of day or profit. Try naming a measure and a period."));
+    if (r.chart) o.append(drawChart(r.chart));
+  },
+  checks(r, o) {
+    const all = byRank(r.claims), box = el("div"); o.append(box);
+    if (!all.length) { box.append(el("p", "", "There was no figure to check, because the question could not be turned into a calculation.")); return; }
+    all.slice(0, 4).forEach(x => box.append(claimView(x)));
+    if (all.length > 4) { const b = el("button", "more", `Show ${all.length - 4} more`); b.onclick = () => { b.remove(); all.slice(4).forEach(x => box.append(claimView(x))); }; o.append(b); }
+  },
+  five(r, o) {
+    const g = el("div", "gold"); g.append(el("b", "", "Correct answer: "), r.gold); o.append(g);
+    r.others.forEach(x => { const e = el("div", "other"), l = el("div"); l.append(el("h3", "", x.name), el("small", "", x.what)); if (x.correct != null) l.append(x.correct ? tag("supported", "Marked correct") : tag("not_supported", "Marked wrong")); e.append(l, el("p", "", x.answer)); o.append(e); });
+  },
+  work(r, o) {
+    if (!r.plan.length) { o.append(el("p", "", "The AI did not produce a usable plan for this question.")); return; }
+    const dl = el("dl"); r.plan.forEach(([k, v]) => dl.append(el("dt", "", k), el("dd", "", v))); o.append(el("h3", "", "How the question was understood"), dl);
+    if (r.sql) { const a = el("div", "part"); a.append(el("h3", "", "The database query"), el("pre", "", r.sql)); o.append(a); }
+  },
+};
+function paper(front, behind) { const o = $("out"); o.style.setProperty("--sheet", `var(--${front})`); [0, 1, 2].forEach(k => o.style.setProperty("--b" + (k + 1), behind[k] ? `var(--${behind[k]})` : "transparent")); return o; }
+function render(r, live) { S.now = r; S.live = live; show(S.tab === "five" && !r.others ? "answer" : S.tab); }
+function show(tab) {
+  S.tab = tab; const r = S.now, copies = COPIES.filter(c => c[0] !== "five" || r.others), i = copies.findIndex(c => c[0] === tab);
+  $("tabs").replaceChildren(...copies.map(([id, name, c], k) => {
+    const b = el("button", "tab", name); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", id === tab); b.style.setProperty("--c", `var(--${c})`);
+    b.onclick = () => { show(id); $("tabs").children[k].focus({ preventScroll: true }); }; return b;
+  }));
+  const o = paper(copies[i][2], copies.slice(1).map((_, k) => copies[(i + k + 1) % copies.length][2]));
+  o.replaceChildren(slip(r)); PAGES[tab](r, o);
+}
+function blank() { S.now = null; $("tabs").replaceChildren(); const o = paper("white", ["yellow", "pink", "blue"]); o.replaceChildren(); return o; }
+function message(title, text) { const p = el("p", "answer", text); p.style.marginTop = "14px"; blank().append(el("h2", "", title), p); }
+
+// ---------------------------------------------------------------- study results
+const pc = v => Math.round(v * 100) + "%";
+const PRINT = new URLSearchParams(location.search).has("figure"); // a figure for the thesis uses the names of its Table 4.6
+const FORMAL = { B0: "Direct LLM", B1: "Text-to-SQL agent", A1: "Pipeline without verifier", A2: "Rules as instructions", P: "Full pipeline" };
+const SIZES = [["qwen3:4b-instruct", "sml", PRINT ? "Small model (4B)" : "Small AI (4B)"], ["qwen3:8b", "med", PRINT ? "Medium model (8B)" : "Medium AI (8B)"]];
+function figure(id, title, sub, wide) { const f = el("section", "fig" + (wide ? " wide" : "")); f.id = "fig-" + id; f.append(el("h3", "", title), el("p", "sub", sub)); return f; }
+function sizeKey(dots) { const k = el("div", "key"); SIZES.forEach(([, c, n]) => { const s = el("span"), i = el("i", c); if (dots) i.style.borderRadius = "50%"; s.append(i, n); k.append(s); }); return k; }
+const place = (e, left, width) => { e.style.left = left * 100 + "%"; if (width != null) e.style.width = width * 100 + "%"; return e; };
+function barLine(cls, at, text, title) { const l = el("div", "ln"); l.title = title || ""; l.append(place(el("i", "bar " + cls), 0, at), place(el("span", "v", text), at)); return l; }
+function dotLine(cls, at, ci, text, title) { const l = el("div", "ln"); l.title = title; l.append(place(el("i", "ci"), ci[0], ci[1] - ci[0]), place(el("i", "pt " + cls), at)); if (text) l.append(place(el("span", "v", text), ci[1])); return l; }
+function rows(opt, items, axis) { // items: [name, lines, right-hand text]; opt.ticks: positions 0..1
+  const box = el("div"); box.style.setProperty("--w", opt.w || "205px"); box.style.setProperty("--e", opt.e || "0px"); if (!opt.e) box.style.setProperty("--gap", "14px");
+  items.forEach(([name, lines, end]) => { const r = el("div", "hrow"), t = el("div", "track"); (opt.ticks || []).forEach(x => t.append(place(el("i", "tick" + (x === opt.zero ? " zero" : "")), x))); t.append(...lines); r.append(el("b", "", name), t, el("em", "", end || "")); box.append(r); });
+  if (axis) { const r = el("div", "hrow"), a = el("div", "axis"); axis.forEach((x, k) => a.append(place(el("span", "", x), opt.ticks[k]))); r.append(el("b"), a); box.append(r); }
+  return box;
+}
+function cell(q, v, go) { const b = el("button", v == null ? "nil" : v ? "full" : "miss"); b.type = "button"; b.tabIndex = -1; b.title = `${q.id}: ${q.text}`; b.setAttribute("aria-label", b.title); b.onclick = () => go(q); return b; }
+function study() {
+  const R = S.study; if (PRINT) R.systems.forEach(x => x.name = FORMAL[x.id]);
+  const sys = R.systems.map(x => ({ ...x, name: `${x.id}  ${x.name}` })), G = R.grid[S.model], name = s => sys.find(x => x.id === s).name, rate = (s, m) => R.rates.find(x => x.system === s && x.model === m);
+  const go = q => { S.shop = q.shop; S.tab = "answer"; view("desk"); shops(); list(); open(q.id); scrollTo(0, 0); };
+  // headline: the trap questions each version fell for
+  const traps = R.questions.map((q, i) => [q, i]).filter(([, i]) => G.P.fell[i] != null), fell = s => traps.filter(([, i]) => G[s].fell[i]).length;
+  const hero = el("section", "find"), words = el("div"), pic = el("div"), t = R.tests.find(x => x.id === "H2a" && x.outcome.startsWith("M3") && x.a.includes(S.model));
+  words.append(el("h2", "", `With the checks, the AI fell for ${fell("P")} of ${traps.length} trap questions. Without them, ${fell("A1")}.`),
+    el("p", "", `${S.meta.models.find(m => m.id === S.model).name}. A trap question invites a conclusion the data does not support. The gap is not statistically proven once all 11 planned tests are counted (adjusted p = ${t.p_holm.toFixed(2)}).`));
+  ["A1", "P"].forEach(s => { const c = el("div", "code"), h = el("h3"), b = el("div", "bars"); h.append(name(s), el("span", "", `fell for ${fell(s)}`)); traps.forEach(([q, i]) => b.append(cell(q, G[s].fell[i], go))); c.append(h, b); pic.append(c); });
+  pic.append(el("p", "", "Each bar is one trap question. Tall and red means the AI fell for it. Click a bar to read the answer."));
+  hero.append(words, pic);
+
+  const cats = [["lookup", "lookups"], ["comparison", "comparisons"], ["trend", "trends"], ["diagnostic", "diagnostic"], ["trap", PRINT ? "traps" : "trap questions"]], count = c => R.questions.filter(q => q.category === c).length;
+  const grid = figure("grid", "Every question, every system", "A tall bar is a correct answer, a pale stub is a wrong one. Click a bar to open that question.", true); grid.append(modelPick());
+  sys.forEach(s => { const l = el("div", "line"), b = el("div", "bars"), v = G[s.id].correct;
+    cats.forEach(([c]) => { const p = el("div", "grp"); p.style.flex = count(c); R.questions.forEach((q, i) => { if (q.category === c) p.append(cell(q, v[i], go)); }); b.append(p); });
+    l.append(el("b", "", s.name), b, el("span", "total", v.filter(Boolean).length)); grid.append(l); });
+  const last = el("div", "line"), heads = el("div", "heads"); cats.forEach(([c, n]) => { const x = el("span", "", `${count(c)} ${n}`); x.style.flex = count(c); heads.append(x); }); last.append(el("b"), heads, el("span")); grid.append(last);
+
+  const acc = figure("accuracy", "How often the conclusion was right", "Share of 100 questions. The line is the 95% confidence interval.");
+  acc.append(sizeKey(true), rows({ ticks: [0, .25, .5, .75, 1] }, sys.map(s => [s.name, SIZES.map(([m, c, n]) => { const x = rate(s.id, m); return dotLine(c, x.accuracy, x.accuracy_ci, pc(x.accuracy), `${n}: ${pc(x.accuracy)} (${x.accuracy_ci.map(pc).join(" to ")})`); })]), ["0%", "25%", "50%", "75%", "100%"]));
+
+  const tr = figure("traps", "Falling for traps, and warning too much", "Lower is better on both sides. A good system avoids traps without crying wolf."), two = el("div", "two"); tr.append(sizeKey(), two);
+  [["traps", "Fell for the trap (29 questions)"], ["alarms", "Unneeded warning (70 questions)"]].forEach(([k, h]) => { const d = el("div"); two.append(d); d.append(el("h4", "", h), rows({ w: PRINT ? "150px" : "128px", ticks: [0, .3125, .625, .9375] }, sys.map(s => [s.name, SIZES.map(([m, c, n]) => barLine(c, rate(s.id, m)[k] / .8, pc(rate(s.id, m)[k]), n))]), ["0%", "25%", "50%", "75%"])); });
+
+  const what = { M1: PRINT ? "accuracy" : "right conclusion", M2: "invented numbers", M3: "fell for traps", M4: "unneeded warnings" }, at = v => (v + .6) / 1.2, pts = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v * 100));
+  const tests = figure("tests", "The 11 planned comparisons", "Difference between two systems in percentage points, with its 95% confidence interval. None stays below p = 0.05 after the correction for 11 tests.");
+  const order = Object.keys(what).flatMap(k => R.tests.filter(x => x.outcome.startsWith(k)).sort((x, y) => x.id.localeCompare(y.id)));
+  if (PRINT) order.sort((x, y) => x.id.localeCompare(y.id)); // the order of Table 5.2
+  const items = order.map(x => { const k = x.outcome.slice(0, 2); const [a, b] = [x.a, x.b].map(y => y.split(" ")[0]);
+    return [x.id === "H3" ? `H3: ${a} small vs ${b} medium, ${what[k]}` : `${x.id}: ${a} vs ${b}, ${what[k]}`, [dotLine(x.a.includes("4b") ? "sml" : "med", at(x.diff), x.ci.map(at), "", `${pts(x.diff)} points (${x.ci.map(pts).join(" to ")}), p = ${x.p}`)], x.p_holm.toFixed(2)]; });
+  tests.append(sizeKey(true), rows({ w: "236px", e: "52px", ticks: [0, 1 / 6, 1 / 3, .5, 2 / 3, 5 / 6, 1], zero: .5 }, [["", [], "adj. p"], ...items], ["−60", "−40", "−20", "0", "+20", "+40", "+60"]),
+    el("p", "note", R.systems.map(s => `${s.id} = ${PRINT || s.name.startsWith("AI") ? s.name : s.name[0].toLowerCase() + s.name.slice(1)}`).join(", ") + `. H3 is one-sided: it asks whether ${PRINT ? "the full pipeline with the small model" : "the small full system"} is worse, and finds no sign of that.`));
+
+  const figs = el("div", "figs"); figs.append(grid, acc, tr, tests);
+  if (R.errors.length) {
+    const er = figure("errors", "Where our full system went wrong", `The ${R.errors.reduce((x, y) => x + y.n, 0)} wrong answers of the medium AI. Most start with the plan, before any check runs.`), mx = Math.max(...R.errors.map(x => x.n));
+    er.append(rows({ w: "250px", ticks: [0], zero: 0 }, R.errors.map(x => [x.group, [barLine("med", x.n / mx * .88, x.n)]]))); figs.append(er);
+  }
+  $("study").replaceChildren(hero, figs);
+}
+async function view(v) {
+  ["desk", "study"].forEach(x => $(x).hidden = x !== v); document.querySelectorAll("#views button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); $("shops").hidden = v !== "desk";
+  if (v === "study") { if (!S.study) S.study = await api("/api/results"); study(); }
+}
+document.querySelectorAll("#views button").forEach(b => b.onclick = () => view(b.dataset.v));
+
+// ---------------------------------------------------------------- loading, searching, asking
+async function api(path, opt) { const r = await fetch(path, opt), j = await r.json(); if (!r.ok) throw Error(j.error || "Request failed"); return j; }
+async function open(id) {
+  S.id = id; const n = ++S.req; document.querySelectorAll("#list button").forEach(b => b.setAttribute("aria-current", b.dataset.id === id));
+  try { const r = await api(`/api/example?dataset=${S.shop}&id=${id}&model=${encodeURIComponent(S.model)}`); if (n === S.req) render(r, false); }
+  catch (e) { if (n === S.req) message("This saved answer could not be opened", "Check that the program window is still running, then try again."); }
+}
+function list() {
+  const shop = S.meta.shops.find(s => s.id === S.shop), f = $("find").value.toLowerCase(), c = $("cat").value, ul = $("list"); ul.textContent = "";
+  const hits = shop.questions.filter(q => (!c || q.category === c) && (q.id + " " + q.text).toLowerCase().includes(f));
+  hits.forEach(q => { const li = el("li"), b = el("button"); b.append(el("b", "", q.id), el("span", "", q.text)); b.dataset.id = q.id; b.setAttribute("aria-current", q.id === S.id); b.onclick = () => open(q.id); li.append(b); ul.append(li); });
+  if (!hits.length) ul.append(el("li", "none", "No saved question matches. Try another word or type."));
+}
+function shops() {
+  $("q").placeholder = S.shop === "retail" ? "Which country spent the most in 2010?" : "Why did sales drop in March 2025?";
+  $("shops").replaceChildren(...S.meta.shops.map(s => { const b = el("button", "", s.name); b.setAttribute("aria-pressed", s.id === S.shop); b.onclick = () => { S.shop = s.id; S.id = null; shops(); list(); start(); }; return b; }));
+}
+function start() { const q = S.meta.shops.find(s => s.id === S.shop).questions, first = q.find(x => x.id === "S054") || q.find(x => x.category === "trap") || q[0]; if (first) return open(first.id); message("No saved answers found", "Put the run logs into the runs folder, or ask a new question."); }
+function liveState() {
+  const on = S.meta.live.length; $("live").textContent = on ? "Local AI is ready" : "Local AI is off: saved answers only";
+  $("liveModel").replaceChildren(...S.meta.live.map(m => { const o = el("option", "", m.name); o.value = m.id; return o; })); $("liveModel").hidden = !on; $("go").disabled = !on;
+  $("askHint").textContent = on ? "Runs on this computer only. Without a graphics card an answer takes a few minutes." : "To ask new questions, start Ollama and reload this page.";
+}
+$("ask").onsubmit = async ev => {
+  ev.preventDefault(); const question = $("q").value.trim(); if (!question) { $("q").focus(); return; }
+  const n = ++S.req; S.id = null; S.tab = "answer"; list(); $("go").disabled = true;
+  const ol = el("ol", "steps"), items = STAGES.map(([, t]) => { const li = el("li"); li.append(el("span", "box"), t); ol.append(li); return li; }), time = el("p", "note");
+  blank().append(el("h2", "", question), ol, time);
+  const t0 = Date.now(), mark = s => { const i = STAGES.findIndex(x => x[0] === s); items.forEach((li, j) => li.className = j < i ? "done" : j === i ? "now" : ""); }; mark("plan");
+  const clock = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); time.textContent = s < 60 ? `${s} seconds` : `${Math.floor(s / 60)} min ${s % 60} s`; }, 1000);
+  try {
+    const { job } = await api("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, dataset: S.shop, model: $("liveModel").value }) });
+    for (;;) {
+      await new Promise(r => setTimeout(r, 900)); const j = await api("/api/job?id=" + job); mark(j.stage);
+      if (j.done) { if (n === S.req) j.result ? render(j.result, true) : message("No answer this time", j.failed); break; }
+    }
+  } catch (e) { if (n === S.req) message("The question was not sent", e.message); }
+  clearInterval(clock); $("go").disabled = false;
+};
+$("q").onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("ask").requestSubmit(); };
+$("find").oninput = list; $("cat").onchange = list;
+$("cat").append(...Object.entries(CATS).map(([v, t]) => { const o = el("option", "", t); o.value = v; return o; }));
+let sized; addEventListener("resize", () => { clearTimeout(sized); sized = setTimeout(() => { if (S.now && !$("desk").hidden) show(S.tab); }, 150); });
+
+api("/api/meta").then(async m => {
+  S.meta = m; liveState();
+  // ?id=S054&tab=checks, ?view=study and ?figure=traps open one thing directly (used by scripts/export_figures.py)
+  const u = new URLSearchParams(location.search), id = u.get("id"), fig = u.get("figure");
+  if (u.get("model")) S.model = u.get("model");
+  if (PAGES[u.get("tab")]) S.tab = u.get("tab");
+  if (id) S.shop = id[0] === "R" ? "retail" : "synthetic";
+  shops(); list(); await (id ? open(id) : start());
+  if (fig || u.get("view") === "study") await view("study");
+  if (fig) { document.body.classList.add("only"); $("fig-" + fig).classList.add("this"); }
+  document.body.dataset.height = Math.ceil(fig ? $("fig-" + fig).getBoundingClientRect().height : document.documentElement.scrollHeight);
+}).catch(() => location.protocol.startsWith("http")
+  ? message("The page could not load its data", "Check that the program window is still running, then reload.")
+  : message("Start the program first", "This file is only the page. Double-click start_ui.bat in the project folder and the working version opens in your browser."));
+</script>
+</body>
+</html>

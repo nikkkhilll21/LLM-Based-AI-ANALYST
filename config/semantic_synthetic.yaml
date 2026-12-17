@@ -1,0 +1,151 @@
+# Semantic layer: synthetic SME retailer.
+# Confirmed once by the business owner (here: the author). Used by the pipeline (A1, P);
+# the baselines see only `tables`, `business_rules` and (B0) `export_sql`.
+dataset: synthetic
+database: data/synthetic/sme.duckdb
+currency: GBP
+description: >
+  Sales records of a small UK homeware retailer from January 2024 to December 2025:
+  an online shop, five physical stores in four regions (North, South, East, West),
+  six product categories and twelve sales reps.
+
+# Raw tables, described in plain words (seen by every system).
+tables:
+  orders: >
+    One row per order. status is 'completed', 'cancelled' or 'returned'. channel is 'online'
+    or 'store'. region is the customer's region. store_id 'WEB' is the online shop.
+    sales_rep_id links to sales_reps.rep_id.
+  order_lines: Products in each order, with quantity and unit_price (GBP).
+  products: Product catalogue with category and list_price (GBP).
+  customers: Customers with home region and segment ('Retail' or 'Trade').
+  stores: Stores, including the online shop (WEB) and the small Leeds Outlet (S-N2).
+  sales_reps: Sales reps who are credited with orders.
+
+business_rules:
+  - "Revenue = quantity x unit_price summed over order lines, counting only orders with status 'completed'."
+  - "Cancelled and returned orders are excluded from revenue, order counts, customer counts and averages."
+  - "Average order value = revenue / number of completed orders."
+  - "Every order contains products from a single category."
+
+# B0 only: a denormalised export of the raw data, as an owner would download it.
+# Business rules are NOT applied here.
+export_sql: |
+  SELECT o.order_id, o.order_date, o.status, o.region, o.channel, s.store_name,
+         r.rep_name AS sales_rep, c.segment AS customer_segment, o.customer_id,
+         p.product_name, p.category, l.quantity, l.unit_price
+  FROM orders o
+  JOIN order_lines l USING (order_id)
+  JOIN products p USING (product_id)
+  JOIN customers c USING (customer_id)
+  JOIN stores s ON s.store_id = o.store_id
+  JOIN sales_reps r ON r.rep_id = o.sales_rep_id
+
+# Governed views (pipeline only). Business rules are applied here, once.
+views:
+  sales_lines:
+    description: One row per product line of a completed order.
+    time_column: order_date
+    unit_column: order_id
+    sql: |
+      SELECT o.order_id, CAST(o.order_date AS DATE) AS order_date, o.customer_id, o.region,
+             o.channel, s.store_name AS store, r.rep_name AS sales_rep, c.segment,
+             p.product_name AS product, p.category, l.quantity,
+             l.quantity * l.unit_price AS revenue
+      FROM orders o
+      JOIN order_lines l USING (order_id)
+      JOIN products p USING (product_id)
+      JOIN customers c USING (customer_id)
+      JOIN stores s ON s.store_id = o.store_id
+      JOIN sales_reps r ON r.rep_id = o.sales_rep_id
+      WHERE o.status = 'completed'
+  sales_orders:
+    description: One row per completed order, with its revenue and units.
+    time_column: order_date
+    unit_column: order_id
+    sql: |
+      SELECT order_id, order_date, customer_id, region, channel, store, sales_rep, segment,
+             any_value(category) AS category, sum(revenue) AS revenue, sum(quantity) AS units
+      FROM sales_lines
+      GROUP BY order_id, order_date, customer_id, region, channel, store, sales_rep, segment
+  all_orders:
+    description: One row per order of any status (for cancellation rates).
+    time_column: order_date
+    unit_column: order_id
+    sql: |
+      SELECT o.order_id, CAST(o.order_date AS DATE) AS order_date, o.region, o.channel,
+             s.store_name AS store, c.segment, (o.status = 'cancelled')::INT AS is_cancelled
+      FROM orders o
+      JOIN customers c USING (customer_id)
+      JOIN stores s ON s.store_id = o.store_id
+
+metrics:
+  revenue:
+    description: Revenue from completed orders (GBP).
+    view: sales_orders
+    sql: sum(revenue)
+    unit: gbp
+    kind: sum
+    value_column: revenue
+  order_count:
+    description: Number of completed orders.
+    view: sales_orders
+    sql: count(*)
+    unit: n
+    kind: count
+  average_order_value:
+    description: Average revenue per completed order (GBP).
+    view: sales_orders
+    sql: avg(revenue)
+    unit: gbp
+    kind: mean
+    value_column: revenue
+  units:
+    description: Units sold in completed orders.
+    view: sales_lines
+    sql: sum(quantity)
+    unit: n
+    kind: sum
+    value_column: quantity
+  units_per_order:
+    description: Average units per completed order.
+    view: sales_orders
+    sql: avg(units)
+    unit: n
+    kind: mean
+    value_column: units
+  customers:
+    description: Number of distinct customers with a completed order.
+    view: sales_orders
+    sql: count(DISTINCT customer_id)
+    unit: n
+    kind: distinct
+  cancellation_rate:
+    description: Percentage of all orders that were cancelled.
+    view: all_orders
+    sql: 100 * avg(is_cancelled)
+    unit: pct
+    kind: rate
+    value_column: is_cancelled
+
+dimensions:
+  region: {column: region, description: "Customer region: North, South, East, West", views: [sales_lines, sales_orders, all_orders]}
+  channel: {column: channel, description: "'online' or 'store'", views: [sales_lines, sales_orders, all_orders]}
+  store: {column: store, description: "Store name, e.g. Leeds, Leeds Outlet, Online shop", views: [sales_lines, sales_orders, all_orders]}
+  category: {column: category, description: Product category, views: [sales_lines, sales_orders]}
+  segment: {column: segment, description: "Customer segment: Retail or Trade", views: [sales_lines, sales_orders, all_orders]}
+  sales_rep: {column: sales_rep, description: Sales rep name, views: [sales_lines, sales_orders]}
+  product: {column: product, description: Product name, views: [sales_lines]}
+
+# Dimensions the verifier checks for mix effects (Simpson's paradox, V6).
+confounders: [category, channel, region, segment]
+
+# Worked examples for the planner. Generic patterns, deliberately not benchmark questions.
+planner_examples:
+  - question: How much revenue did the Leeds store make in May 2025?
+    plan: {intent: fact, metric: revenue, breakdown: null, versus_rest: null, filters: [{dimension: store, values: [Leeds]}], period: {start: "2025-05-01", end: "2025-05-31"}, compare_to: null, rank: null}
+  - question: Do customers in the South place bigger orders than customers elsewhere?
+    plan: {intent: judgement, metric: average_order_value, breakdown: region, versus_rest: South, filters: [], period: {start: "2024-01-01", end: "2025-12-31"}, compare_to: null, rank: null}
+  - question: Why did revenue in the North drop in July 2024 compared with June 2024?
+    plan: {intent: judgement, metric: revenue, breakdown: null, versus_rest: null, filters: [{dimension: region, values: [North]}], period: {start: "2024-07-01", end: "2024-07-31"}, compare_to: {start: "2024-06-01", end: "2024-06-30"}, rank: null}
+  - question: Which store had the most orders in Q4 2024?
+    plan: {intent: fact, metric: order_count, breakdown: store, versus_rest: null, filters: [], period: {start: "2024-10-01", end: "2024-12-31"}, compare_to: null, rank: top}

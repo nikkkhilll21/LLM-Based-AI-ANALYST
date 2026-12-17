@@ -1,0 +1,3 @@
+# Keep every file byte for byte. Git would otherwise change line endings on Windows, and the
+# SHA-256 hashes that prove the benchmark was frozen would no longer match.
+* -text
