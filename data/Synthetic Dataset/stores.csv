@@ -1,0 +1,7 @@
+store_id,store_name,region,store_type
+S-N1,Leeds,North,flagship
+S-N2,Leeds Outlet,North,outlet
+S-S1,Brighton,South,flagship
+S-E1,Norwich,East,flagship
+S-W1,Bristol,West,flagship
+WEB,Online shop,All,online

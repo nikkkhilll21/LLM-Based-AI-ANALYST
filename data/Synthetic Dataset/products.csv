@@ -1,0 +1,49 @@
+product_id,product_name,category,list_price
+P001,Oak side table,Furniture,149.0
+P002,Velvet armchair,Furniture,289.0
+P003,"Bookshelf, 5-tier",Furniture,119.0
+P004,Bedside cabinet,Furniture,99.0
+P005,Rattan stool,Furniture,69.0
+P006,Writing desk,Furniture,219.0
+P007,Coat stand,Furniture,79.0
+P008,Storage bench,Furniture,159.0
+P009,Ceramic mug set,Kitchenware,18.0
+P010,Cast iron skillet,Kitchenware,39.0
+P011,Chef's knife,Kitchenware,45.0
+P012,Glass storage jars,Kitchenware,22.0
+P013,Bamboo chopping board,Kitchenware,16.0
+P014,Enamel teapot,Kitchenware,28.0
+P015,Salad bowl,Kitchenware,19.0
+P016,Utensil set,Kitchenware,24.0
+P017,"Soy candle, large",Home Fragrance,24.0
+P018,"Soy candle, small",Home Fragrance,12.0
+P019,Reed diffuser,Home Fragrance,22.0
+P020,Wax melts,Home Fragrance,8.0
+P021,Room spray,Home Fragrance,14.0
+P022,Incense set,Home Fragrance,10.0
+P023,Candle gift box,Home Fragrance,30.0
+P024,Essential oil trio,Home Fragrance,18.0
+P025,Wool throw,Textiles,55.0
+P026,Linen cushion cover,Textiles,22.0
+P027,Cotton bath towel,Textiles,18.0
+P028,Table runner,Textiles,20.0
+P029,Bed linen set,Textiles,65.0
+P030,"Jute rug, small",Textiles,45.0
+P031,"Tea towels, 3-pack",Textiles,12.0
+P032,Blackout curtain,Textiles,48.0
+P033,Table lamp,Lighting,59.0
+P034,Floor lamp,Lighting,129.0
+P035,Pendant shade,Lighting,45.0
+P036,LED string lights,Lighting,19.0
+P037,Desk lamp,Lighting,39.0
+P038,Wall sconce,Lighting,69.0
+P039,Lantern,Lighting,34.0
+P040,Bulb pack,Lighting,12.0
+P041,Notebook A5,Stationery,8.0
+P042,Fountain pen,Stationery,15.0
+P043,Desk organiser,Stationery,14.0
+P044,"Greeting cards, 5-pack",Stationery,9.0
+P045,Wrapping paper,Stationery,5.0
+P046,Weekly planner,Stationery,16.0
+P047,Pencil set,Stationery,6.0
+P048,Photo album,Stationery,18.0
